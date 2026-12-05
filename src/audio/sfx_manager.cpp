@@ -703,7 +703,8 @@ SFXBuffer* SFXManager::loadSingleSfx(const XMLNode* node,
  */
 SFXBase* SFXManager::createSoundSource(SFXBuffer* buffer,
                                        const bool add_to_SFX_list,
-                                       const bool owns_buffer)
+                                       const bool owns_buffer,
+                                       const bool voice)
 {
     bool positional = false;
 
@@ -731,7 +732,8 @@ SFXBase* SFXManager::createSoundSource(SFXBuffer* buffer,
         }
     }
 
-    sfx->setMasterVolume(m_master_gain);
+    sfx->setVoice(voice);
+    sfx->setMasterVolume(voice ? float(UserConfigParams::m_voice_volume) : m_master_gain);
 
     if (add_to_SFX_list)
     {
@@ -1010,7 +1012,7 @@ void SFXManager::setMasterSFXVolume(float gain)
         for (std::vector<SFXBase*>::iterator i =m_all_sfx.getData().begin();
                                              i!=m_all_sfx.getData().end(); i++)
         {
-            (*i)->setMasterVolume(m_master_gain);
+            if (!(*i)->isVoice()) (*i)->setMasterVolume(m_master_gain);
         }   // for i in m_all_sfx
         m_all_sfx.unlock();
     }
@@ -1027,6 +1029,17 @@ void SFXManager::setMasterSFXVolume(float gain)
     }
 
 }   // setMasterSFXVolume
+
+//-----------------------------------------------------------------------------
+void SFXManager::setMasterVoiceVolume(float gain)
+{
+    gain = std::max(0.0f, std::min(1.0f, gain));
+    UserConfigParams::m_voice_volume = gain;
+    m_all_sfx.lock();
+    for (SFXBase* sound : m_all_sfx.getData())
+        if (sound->isVoice()) sound->setMasterVolume(gain);
+    m_all_sfx.unlock();
+}
 
 //-----------------------------------------------------------------------------
 const std::string SFXManager::getErrorString(int err)

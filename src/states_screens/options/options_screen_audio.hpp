@@ -26,6 +26,7 @@
 namespace GUIEngine { class Widget; }
 
 struct Input;
+class SFXBase;
 
 /**
   * \brief Audio options screen
@@ -37,9 +38,17 @@ class OptionsScreenAudio : public GUIEngine::Screen, public GUIEngine::ScreenSin
 
 private:
     float computeVolume(int numerator, int denominator);
+    SFXBase* m_voice_sample = nullptr;
+    void previewVoice();
+    static bool m_audit_enabled;
+    float m_audit_time = 0.0f;
+    int m_audit_step = 0;
 
 public:
     friend class GUIEngine::ScreenSingleton<OptionsScreenAudio>;
+    static void enableAudit() { m_audit_enabled = true; }
+    static bool isAuditEnabled() { return m_audit_enabled; }
+    virtual void onUpdate(float dt) OVERRIDE;
 
     /** \brief implement callback from parent class GUIEngine::Screen */
     virtual void loadedFromFile() OVERRIDE;

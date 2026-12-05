@@ -2573,7 +2573,7 @@ bool Kart::playCustomSFX(unsigned int type)
     if (clips.empty()) return false;
     World* world = World::getWorld();
     if (!world || isGhostKart() || RewindManager::get()->isRewinding() ||
-        !SFXManager::get()->sfxAllowed()) return true;
+        !SFXManager::get()->sfxAllowed() || UserConfigParams::m_voice_volume <= 0.0f) return true;
 
     const bool result = type == SFXManager::CUSTOM_WIN || type == SFXManager::CUSTOM_LOSE;
     if (m_finished_race && !result) return true;
@@ -2589,13 +2589,24 @@ bool Kart::playCustomSFX(unsigned int type)
     // Cycle each bank independently: no immediate repeats and no gameplay RNG changes.
     const unsigned int index = m_voice_next_clip[type] % clips.size();
     const std::string& file = clips[index];
-    const std::string key = "kart-voice:" + file;
+    bool positional = !m_controller->isLocalPlayerController();
+#ifndef SERVER_ONLY
+    for (unsigned int i = 0; i < Camera::getNumCameras(); i++)
+        if (Camera::getCamera(i)->getKart() == this) positional = false;
+#endif
+    const std::string key = std::string("kart-voice:") + (positional ? "3d:" : "2d:") + file;
     SFXManager* manager = SFXManager::get();
     if (!manager->soundExist(key))
-        manager->addSingleSfx(key, file, true, 0.45f, 24.0f, 0.85f);
+        manager->addSingleSfx(key, file, positional, 0.45f, 24.0f, 0.85f);
     SFXBuffer* buffer = manager->getBuffer(key);
     if (!buffer || !buffer->isLoaded()) return false;
-    if (!m_voice_sound) m_voice_sound = manager->createSoundSource(buffer);
+    if (m_voice_sound && m_voice_positional != positional)
+    {
+        m_voice_sound->deleteSFX();
+        m_voice_sound = nullptr;
+    }
+    m_voice_positional = positional;
+    if (!m_voice_sound) m_voice_sound = manager->createSoundSource(buffer, true, false, true);
     if (!m_voice_sound) return false;
     m_voice_sound->stop();
     m_voice_sound->play(getSmoothedXYZ(), buffer);
@@ -3246,7 +3257,9 @@ SFXBase* Kart::getNextEmitter()
  */
 void Kart::updateGraphics(float dt)
 {
-    if (m_voice_sound) m_voice_sound->setPosition(getSmoothedXYZ());
+    if (m_voice_sound && m_voice_positional &&
+        m_voice_sound->getStatus() == SFXBase::SFX_PLAYING)
+        m_voice_sound->setPosition(getSmoothedXYZ());
 #ifndef SERVER_ONLY
     if (m_node && isSquashed() &&
         m_node->getScale() != core::vector3df(1.0f, 0.5f, 1.0f))

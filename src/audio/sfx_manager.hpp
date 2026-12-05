@@ -283,7 +283,9 @@ public:
 
     SFXBase*                 createSoundSource(SFXBuffer* info,
                                                const bool add_to_SFX_list=true,
-                                               const bool owns_buffer=false);
+                                               const bool owns_buffer=false,
+                                               const bool voice=false);
+    void setMasterVoiceVolume(float gain);
     SFXBase*                 createSoundSource(const std::string &name,
                                                const bool addToSFXList=true);
 

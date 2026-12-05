@@ -57,6 +57,25 @@ immediate repeats; a 2.5-second cooldown prevents chatter. Damage can interrupt
 an attack line, and race results can interrupt either. Network rewind replays
 stay silent. Karts without a voice bank retain their existing audio behaviour.
 
+### Voice volume
+
+Open **Options > Audio > Character Voices**. The **Voice volume** control runs
+from 0 (mute) to 100, defaults to 80, and is saved with the player preferences.
+**Test voice** plays a sample at the selected level. Sound Effects must be
+enabled, but their volume slider no longer lowers the separate voice mixer.
+
+The local player's voice is centred without distance attenuation; nearby AI
+voices remain positional. Inactive voices do not send position updates to the
+audio thread. This fixes the initial voice mix being too quiet behind effects.
+
+The volume fix was verified by capturing the actual OpenAL mix to WAV with
+effects gain at zero: 40% voice output has half the amplitude of 80%, 0% is
+silent, and the settings slider/preview produce speech and persist the level.
+The [audio settings screenshot](previews/voice-volume-settings.png) shows the UI.
+`tools/mod/check_voice_volume.py` validates those WAV captures and saved settings.
+The optional `--audio-settings-audit` developer flag exercises the real controls;
+always use an isolated `STK_CONFIG_HOME` for that check.
+
 The recordings come from the [RTS Museum's English Sergeant catalog](https://www.rtsmuseum.com/dow/en/units/space_marines-troops-sergeant).
 Source URLs, hashes, durations and event assignments are recorded in
 `data/karts/ultramarine_trike/voice-sources.json`. These are original third-party

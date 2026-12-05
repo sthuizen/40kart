@@ -423,7 +423,7 @@ void SFXOpenAL::play(const Vec3 &position, SFXBuffer* buffer)
  */
 void SFXOpenAL::reallyPlayNow(const Vec3 &position, SFXBuffer* buffer)
 {
-    reallySetPosition(position);
+    if (m_positional) reallySetPosition(position);
     reallyPlayNow(buffer);
 }   // reallyPlayNow(Vec3)
 

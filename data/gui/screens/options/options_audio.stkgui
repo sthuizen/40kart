@@ -75,6 +75,17 @@
                     </div>
                 </div>
 
+                <spacer width="5" height="3%"/>
+                <label width="100%" I18N="In the audio options screen" text="Character Voices"/>
+                <div width="75%" height="fit" layout="horizontal-row">
+                    <label proportion="1" height="100%" text_align="right" text="Voice volume"/>
+                    <div proportion="1" height="fit" layout="horizontal-row">
+                        <spacer width="40" height="100%"/>
+                        <gauge id="voice_volume" proportion="1" min_value="0" max_value="100"/>
+                    </div>
+                </div>
+                <spacer width="5" height="2%"/>
+                <button id="voice_test" width="40%" height="fit" align="center" text="Test voice"/>
                 <spacer width="5" height="2%"/>
 
             </box>

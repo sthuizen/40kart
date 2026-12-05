@@ -423,6 +423,13 @@ namespace UserConfigParams
                             &m_audio_group,
                             "Number of steps for volume adjustment") );
 
+    PARAM_PREFIX IntUserConfigParam m_voice_numerator
+            PARAM_DEFAULT(IntUserConfigParam(80, "voice_numerator", &m_audio_group,
+            "Character voice volume percentage, 0 to 100"));
+    PARAM_PREFIX FloatUserConfigParam m_voice_volume
+            PARAM_DEFAULT(FloatUserConfigParam(0.8f, "voice_volume", &m_audio_group,
+            "Character voice gain, independent of the effects volume"));
+
     // ---- Race setup
     PARAM_PREFIX GroupUserConfigParam        m_race_setup_group
         PARAM_DEFAULT( GroupUserConfigParam("RaceSetup",

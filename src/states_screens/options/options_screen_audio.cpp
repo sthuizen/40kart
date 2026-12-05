@@ -23,8 +23,13 @@
 #include "audio/music_manager.hpp"
 #include "audio/sfx_manager.hpp"
 #include "audio/sfx_base.hpp"
+#include "audio/sfx_buffer.hpp"
+#include "io/file_manager.hpp"
+#include "graphics/irr_driver.hpp"
+#include "main_loop.hpp"
 
 using namespace GUIEngine;
+bool OptionsScreenAudio::m_audit_enabled = false;
 
 // -----------------------------------------------------------------------------
 
@@ -61,6 +66,12 @@ void OptionsScreenAudio::init()
     gauge->setMax(UserConfigParams::m_volume_denominator);
     gauge->setValue(UserConfigParams::m_music_numerator);
 
+    gauge = getWidget<SpinnerWidget>("voice_volume");
+    gauge->setMax(100);
+    gauge->setValue(UserConfigParams::m_voice_numerator);
+    gauge->setActive(UserConfigParams::m_sfx);
+    getWidget<Widget>("voice_test")->setActive(UserConfigParams::m_sfx);
+
     // ---- music volume
     CheckBoxWidget* sfx = this->getWidget<CheckBoxWidget>("sfx_enabled");
 
@@ -81,6 +92,11 @@ void OptionsScreenAudio::init()
 void OptionsScreenAudio::tearDown()
 {
     Screen::tearDown();
+    if (m_voice_sample)
+    {
+        m_voice_sample->deleteSFX();
+        m_voice_sample = nullptr;
+    }
     // save changes when leaving screen
     user_config->saveConfig();
 }   // tearDown
@@ -128,6 +144,17 @@ void OptionsScreenAudio::eventCallback(Widget* widget, const std::string& name, 
         // play a sample sound to show the user what this volume is like
         sample_sound->play();
     }
+    else if (name == "voice_volume")
+    {
+        SpinnerWidget* w = dynamic_cast<SpinnerWidget*>(widget);
+        UserConfigParams::m_voice_numerator = w->getValue();
+        SFXManager::get()->setMasterVoiceVolume(w->getValue() / 100.0f);
+        previewVoice();
+    }
+    else if (name == "voice_test")
+    {
+        previewVoice();
+    }
     else if(name == "music_enabled")
     {
         CheckBoxWidget* w = dynamic_cast<CheckBoxWidget*>(widget);
@@ -152,6 +179,8 @@ void OptionsScreenAudio::eventCallback(Widget* widget, const std::string& name, 
 
         UserConfigParams::m_sfx = w->getState();
         SFXManager::get()->toggleSound(UserConfigParams::m_sfx);
+        getWidget<SpinnerWidget>("voice_volume")->setActive(UserConfigParams::m_sfx);
+        getWidget<Widget>("voice_test")->setActive(UserConfigParams::m_sfx);
 
         if (UserConfigParams::m_sfx)
         {
@@ -164,6 +193,70 @@ void OptionsScreenAudio::eventCallback(Widget* widget, const std::string& name, 
         }
     }
 }   // eventCallback
+
+void OptionsScreenAudio::previewVoice()
+{
+    SFXManager* manager = SFXManager::get();
+    if (!manager->sfxAllowed() || UserConfigParams::m_voice_volume <= 0.0f) return;
+    if (!m_voice_sample)
+    {
+        const std::string key = "ultramarine-voice-preview";
+        if (!manager->soundExist(key))
+        {
+            const std::string path = file_manager->getAsset(
+                "karts/ultramarine_trike/voices/selection-6.ogg");
+            if (path.empty()) return;
+            manager->addSingleSfx(key, path, false, 0.0f, 1.0f, 0.85f);
+        }
+        SFXBuffer* buffer = manager->getBuffer(key);
+        if (!buffer || !buffer->isLoaded()) return;
+        m_voice_sample = manager->createSoundSource(buffer, true, false, true);
+    }
+    if (m_voice_sample)
+    {
+        m_voice_sample->stop();
+        m_voice_sample->play();
+    }
+}
+
+// Opt-in integration check of the actual widgets, persistence and preview path.
+void OptionsScreenAudio::onUpdate(float dt)
+{
+    if (!m_audit_enabled) return;
+    m_audit_time += dt;
+    SpinnerWidget* gauge = getWidget<SpinnerWidget>("voice_volume");
+    if (m_audit_step == 0 && m_audit_time > 0.25f)
+    {
+        gauge->setValue(0);
+        eventCallback(gauge, "voice_volume", PLAYER_ID_GAME_MASTER);
+        Log::info("VoiceSettingsAudit", "Mute: %f", float(UserConfigParams::m_voice_volume));
+        m_audit_step++;
+    }
+    else if (m_audit_step == 1 && m_audit_time > 0.75f)
+    {
+        gauge->setValue(75);
+        eventCallback(gauge, "voice_volume", PLAYER_ID_GAME_MASTER);
+        Log::info("VoiceSettingsAudit", "Slider: %f", float(UserConfigParams::m_voice_volume));
+        m_audit_step++;
+    }
+    else if (m_audit_step == 2 && m_audit_time > 1.1f)
+    {
+        irr_driver->requestScreenshot();
+        m_audit_step++;
+    }
+    else if (m_audit_step == 3 && m_audit_time > 3.5f)
+    {
+        eventCallback(getWidget<Widget>("voice_test"), "voice_test", PLAYER_ID_GAME_MASTER);
+        Log::info("VoiceSettingsAudit", "Test voice button");
+        m_audit_step++;
+    }
+    else if (m_audit_step == 4 && m_audit_time > 6.0f)
+    {
+        user_config->saveConfig();
+        main_loop->abort();
+        m_audit_step++;
+    }
+}
 
 float OptionsScreenAudio::computeVolume(int numerator, int denominator)
 {

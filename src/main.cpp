@@ -198,6 +198,9 @@ extern "C" {
 #include <IEventReceiver.h>
 
 #include "main_loop.hpp"
+#ifndef SERVER_ONLY
+#include "states_screens/options/options_screen_audio.hpp"
+#endif
 #include "achievements/achievements_manager.hpp"
 #include "addons/addons_manager.hpp"
 #include "addons/news_manager.hpp"
@@ -1094,6 +1097,10 @@ int handleCmdLinePreliminary()
         UserConfigParams::m_enable_sound = false;
     if (CommandLine::has("--kart-voice-audit"))
         ProfileWorld::enableVoiceAudit();
+#ifndef SERVER_ONLY
+    if (CommandLine::has("--audio-settings-audit"))
+        OptionsScreenAudio::enableAudit();
+#endif
 
     if (CommandLine::has("--seed", &n))
     {
@@ -2565,6 +2572,11 @@ int main(int argc, char *argv[])
         }
 #endif
 
+#ifndef SERVER_ONLY
+        if (OptionsScreenAudio::isAuditEnabled())
+            OptionsScreenAudio::getInstance()->push();
+        else
+#endif
         if (STKHost::existHost())
         {
             if (!GUIEngine::isNoGraphics())

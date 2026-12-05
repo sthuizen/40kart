@@ -41,7 +41,10 @@ class Vec3;
  */
 class SFXBase : public NoCopy
 {
+    bool m_voice = false;
 public:
+    void setVoice(bool voice) { m_voice = voice; }
+    bool isVoice() const { return m_voice; }
     /** Status of a sound effect. */
     enum SFXStatus : int
     {

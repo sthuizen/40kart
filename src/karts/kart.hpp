@@ -258,6 +258,7 @@ protected:
     btTransform  m_reset_transform;
 
     SFXBase* m_voice_sound = nullptr;
+    bool m_voice_positional = true;
     std::vector<unsigned int> m_voice_next_clip;
     int m_voice_next_ticks = -1;
     int m_voice_priority = 0;
