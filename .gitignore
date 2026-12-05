@@ -23,6 +23,9 @@ data/karts
 !data/karts/
 data/karts/*
 !data/karts/ultramarine_trike/
+!data/karts/ork_scrapbuggy/
+!data/karts/eldar_gravbike/
+!data/karts/necron_skimmer/
 data/library
 data/models
 data/music

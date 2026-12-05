@@ -1,0 +1,162 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Necron Lord mechanical responses",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/necrons-troops-necron_lord",
+  "source_language": "Non-verbal mechanical responses",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "combat-1"
+    ],
+    "name": [
+      "unit_complete-1",
+      "selection-1"
+    ],
+    "shoot": [
+      "attack-1",
+      "charge-1",
+      "combat-1"
+    ],
+    "win": [
+      "unit_complete-1",
+      "combat-1"
+    ],
+    "lose": [
+      "morale-1",
+      "under_fire-1"
+    ],
+    "explode": [
+      "under_fire-1",
+      "morale-1"
+    ],
+    "crash": [
+      "under_fire-1",
+      "morale-1"
+    ],
+    "plunger": [
+      "morale-1",
+      "under_fire-1"
+    ],
+    "squash": [
+      "under_fire-1",
+      "morale-1"
+    ],
+    "goo": [
+      "morale-1",
+      "under_fire-1"
+    ],
+    "attach": [
+      "under_fire-1",
+      "morale-1"
+    ],
+    "zipper": [
+      "move-1",
+      "charge-1"
+    ],
+    "nitro": [
+      "charge-1",
+      "move-1"
+    ],
+    "shield": [
+      "combat-1",
+      "selection-1"
+    ],
+    "swatter": [
+      "charge-1",
+      "attack-1"
+    ],
+    "switch": [
+      "selection-1",
+      "move-1"
+    ],
+    "bowling": [
+      "attack-1",
+      "combat-1"
+    ],
+    "cake": [
+      "charge-1",
+      "attack-1"
+    ],
+    "rubberball": [
+      "combat-1",
+      "attack-1"
+    ],
+    "anvil": [
+      "attack-1",
+      "charge-1"
+    ],
+    "parachute": [
+      "combat-1",
+      "attack-1"
+    ],
+    "bubblegum": [
+      "selection-1",
+      "combat-1"
+    ],
+    "pass": [
+      "move-1",
+      "selection-1"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "390ad35d700ea588c6555f340a382bb948178fd0866a98de9beff82f4eb34d01",
+      "duration_seconds": 1.297
+    },
+    {
+      "file": "voices/charge-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/charge-1.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "a0055d23db10a1204b8abbafff4d227fedf94d0e1878d2ea1f1db331a86cd426",
+      "duration_seconds": 2.038
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "4395541813cbd9db4fb81e2bd474d6e9b7cd99234841cd7b33b7efd59bdf9085",
+      "duration_seconds": 1.47
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "0245f24c83672693397a4b225972720bcc0583d1facf01a6d2fca7fd58dbbe8b",
+      "duration_seconds": 2.142
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "c56119979b8eeb96aa2894eaafe301d2277cb366781c796a229897eaf2e7a3fa",
+      "duration_seconds": 1.424
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "fbb29061480892199c138c8c63617d074d817488dcd35968db7b6b8c7470eb55",
+      "duration_seconds": 2.06
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "6ce1f961e5d7519283f85f85131f717e346957e170b0f354b17a7fba692820c8",
+      "duration_seconds": 1.297
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/necrons-troops-necron_lord/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "7dd0138327a4405b1d495eb27bf50c654f6ef36be404f0947b9ab25a468743bd",
+      "duration_seconds": 1.911
+    }
+  ]
+}

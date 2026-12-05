@@ -198,6 +198,13 @@ bool SFXBuffer::loadVorbisBuffer(const std::string &name, ALuint buffer)
 
     // always 16 bit data
     long len = (long)ov_pcm_total(&oggFile, -1) * info->channels * 2;
+    if (len <= 0)
+    {
+        ov_clear(&oggFile);
+        fclose(file);
+        Log::error("SFXBuffer", "Empty Vorbis sound effect: %s", name.c_str());
+        return false;
+    }
 
     std::unique_ptr<char []> data = std::unique_ptr<char []>(new char[len]);
 
@@ -205,11 +212,32 @@ bool SFXBuffer::loadVorbisBuffer(const std::string &name, ALuint buffer)
     long todo = len;
     char *bufpt = data.get();
 
-    while (todo)
+    while (todo > 0)
     {
-        int read = ov_read(&oggFile, bufpt, todo, ogg_endianness, 2, 1, &bs);
+        const int request = todo > 16384 ? 16384 : (int)todo;
+        const long read = ov_read(&oggFile, bufpt, request, ogg_endianness, 2, 1, &bs);
+        if (read == 0) break; // EOF can precede the advertised granule count.
+        if (read < 0)
+        {
+            ov_clear(&oggFile);
+            fclose(file);
+            Log::error("SFXBuffer", "Vorbis decode error %ld in %s", read, name.c_str());
+            return false;
+        }
         todo -= read;
         bufpt += read;
+    }
+    // Submit only initialized PCM and use its actual duration. In particular,
+    // don't spin forever when an otherwise playable file has a short tail.
+    if (todo > 0)
+        Log::debug("SFXBuffer", "Vorbis EOF after %ld of %ld bytes: %s",
+                   len - todo, len, name.c_str());
+    len -= todo;
+    if (len == 0)
+    {
+        ov_clear(&oggFile);
+        fclose(file);
+        return false;
     }
 
     alBufferData(buffer, (info->channels == 1) ? AL_FORMAT_MONO16

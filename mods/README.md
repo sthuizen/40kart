@@ -1,7 +1,7 @@
 # Warhammer kart mod
 
-A very serious, full-sized Space Marine on an absurdly undersized three-wheeler.
-This is the first playable character for the light-hearted Warhammer kart mod.
+A light-hearted faction racer: oversized drivers on absurdly undersized vehicles.
+An Ultramarine, Ork Warboss, Eldar Farseer and Necron Overlord are playable.
 
 ![Ultramarine on his tiny combat trike](previews/ultramarine-trike.png)
 
@@ -10,14 +10,91 @@ This is the first playable character for the light-hearted Warhammer kart mod.
 From the repository root:
 
 ```bash
-./tools/mod/play.sh --kart=ultramarine_trike --track=macragge_outpost --race-now
+./tools/mod/race_factions.sh ultramarine_trike
 ```
 
-Alternatively, start `play.sh` normally and select **Ultramarine** from the
-standard or **warhammer** kart group. The kart uses the existing heavy class,
-with a small engine sound. Select **Macragge Motor Pool** from the standard or
+Alternatively, start `play.sh` normally and select a character from the
+standard or **warhammer** kart group. Select **Macragge Motor Pool** from the standard or
 **warhammer** track group to race on the themed course. Pickups, weapons and
 their HUD art use the 40K arsenal described below.
+
+## Faction roster
+
+![Ork, Eldar and Necron on their tiny vehicles](previews/warhammer-roster.png)
+
+| Driver | Tiny vehicle | Existing handling class | Voice bank |
+| --- | --- | --- | --- |
+| Ultramarine | Combat trike | Heavy | 36 Space Marine Sergeant clips |
+| Ork Warboss | Checkered red scrap buggy, toothy bumper, four chunky tyres | Heavy | 42 Warboss clips |
+| Eldar Farseer | Wraithbone grav-bike, swept wings and jade spirit stones | Light | 53 Farseer clips |
+| Necron Overlord | Crescent command skimmer with green power conduits | Medium | 8 Necron Lord mechanical responses |
+
+The three new drivers are .923, .972 and .947 units high, close to the Marine's
+.926. Each has its own original model, flat 128px outlined portrait, matching
+minimap icon, seven-bone rig, steering lean, victory gesture, disappointed nod
+and jump pose. The Ork's wheels turn independently. Both hover vehicles have
+four invisible physical wheel contacts and visibly float above the road.
+
+[Four-faction race and leaderboard portraits](previews/four-factions-in-game.jpg)
+
+Race all four factions with any one under player control:
+
+```bash
+./tools/mod/race_factions.sh ork_scrapbuggy
+./tools/mod/race_factions.sh eldar_gravbike
+./tools/mod/race_factions.sh necron_skimmer
+```
+
+Local shortcuts **Play Ork**, **Play Eldar**, **Play Necron** and **Play Macragge**
+are in the workspace's `warhammer-kart/` folder. Their app-launcher entries begin
+with **Warhammer Kart**. Each starts a normal three-lap Macragge race against the
+other three factions. Player voice preferences, including the independent Voice
+volume control, apply normally.
+
+Faction recordings are from the public Dawn of War catalogs for the
+[Ork Warboss](https://www.rtsmuseum.com/dow/en/units/orks-troops-warboss),
+[Eldar Farseer](https://www.rtsmuseum.com/dow/en/units/eldar-troops-farseer), and
+[Necron Lord](https://www.rtsmuseum.com/dow/en/units/necrons-troops-necron_lord).
+Each driver has 23 event banks with rotating choices: attack/charge responses
+for abilities, movement for boosts, damage/under-fire for hits, morale for losses,
+and ready/confident command responses for wins. Necron sounds are the original
+non-verbal mechanical responses. No synthesized or cloned speech is used.
+The catalog URL, original URL, source hash, processing and event mapping are
+recorded in each kart's `voice-sources.json`; third-party audio is separately
+attributed and is not covered by the code or original-art licenses.
+
+New model sources are `mods/source/{ork_scrapbuggy,eldar_gravbike,necron_skimmer}.blend`,
+with matching `-icon.svg` portraits. Each source contains labelled mesh pieces,
+palette materials, rig and animation markers; studio floor/lights/camera must
+not be exported. Recreate the assets and fetch/cache their recordings with:
+
+```bash
+./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_roster.py
+python tools/mod/fetch_roster_voices.py
+python tools/mod/check_roster.py
+```
+
+Generation overwrites these original source scenes and generated runtime art;
+save manual edits separately. All meshes and icons are authored procedurally,
+without downloaded commercial models. The voice fetcher supports `--only` with
+any new kart ID and caches original downloads outside the repository.
+
+Validation includes forward and reverse four-faction races with zero rescues,
+graphical inspection, and a separate live audio audit for each driver. Audits
+use two racers so homing weapons have a target, with random inventory and nitro
+use disabled to keep the scripted cues reproducible. With
+effects muted and Voice volume at 80%, actual OpenAL WAV captures verify audible
+output, rotating attacks, duplicate suppression, ability and damage responses,
+and result > damage > attack priority. Run `python tools/mod/audit_roster_voices.py`
+(or add `--only` and a kart ID), then `python tools/mod/check_roster.py --live`.
+These use isolated test profiles and the silent OpenAL wave backend; the logs
+and captures stay under `../logs/` and `../.local/`.
+
+The Eldar victory recording also exercises a Vorbis short-tail regression:
+its header advertises 396900 PCM bytes but the decoder returns 396254. The SFX
+loader now stops at EOF and submits only decoded PCM, keeping the game responsive
+and using the actual decoded duration. A decode error fails cleanly.
 
 ## Macragge Motor Pool
 

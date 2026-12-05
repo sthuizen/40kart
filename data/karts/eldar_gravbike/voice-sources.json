@@ -1,0 +1,497 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Eldar Farseer",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/eldar-troops-farseer",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "unit_complete-2"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "unit_complete-2",
+      "selection-3"
+    ],
+    "lose": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "explode": [
+      "under_fire-1",
+      "under_fire-2",
+      "damage-1"
+    ],
+    "crash": [
+      "damage-2",
+      "damage-3",
+      "damage-4"
+    ],
+    "plunger": [
+      "under_fire-3",
+      "under_fire-4",
+      "morale-2"
+    ],
+    "squash": [
+      "damage-3",
+      "damage-4",
+      "morale-3"
+    ],
+    "goo": [
+      "under_fire-2",
+      "damage-1",
+      "morale-2"
+    ],
+    "attach": [
+      "under_fire-1",
+      "under_fire-3",
+      "under_fire-4"
+    ],
+    "zipper": [
+      "move-1",
+      "move-2",
+      "move-3"
+    ],
+    "nitro": [
+      "charge-1",
+      "charge-2",
+      "move-4"
+    ],
+    "shield": [
+      "selection-4",
+      "combat-1",
+      "combat-2"
+    ],
+    "swatter": [
+      "attack-4",
+      "charge-3",
+      "combat-3"
+    ],
+    "switch": [
+      "selection-5",
+      "selection-6",
+      "move-5"
+    ],
+    "bowling": [
+      "attack-5",
+      "attack-6",
+      "combat-4"
+    ],
+    "cake": [
+      "attack-7",
+      "attack-8",
+      "combat-5"
+    ],
+    "rubberball": [
+      "attack-9",
+      "attack-10",
+      "combat-6"
+    ],
+    "anvil": [
+      "attack-11",
+      "attack-12",
+      "combat-7"
+    ],
+    "parachute": [
+      "combat-8",
+      "attack-2",
+      "selection-7"
+    ],
+    "bubblegum": [
+      "combat-9",
+      "selection-8",
+      "attack-3"
+    ],
+    "pass": [
+      "move-6",
+      "move-7",
+      "selection-9"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "29f081785710ed06bdec8e6c9d9d46e3af4210891b88512dc3a855abf6013b82",
+      "duration_seconds": 1.879
+    },
+    {
+      "file": "voices/attack-10.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-10.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "42c678c65f51cad728f5589d446bb56d0c650f4490f9ee2cb8dfe21716b0c35c",
+      "duration_seconds": 2.192
+    },
+    {
+      "file": "voices/attack-11.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-11.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "34997028a0a463d376bcf70ed966de4f78e7744c10f5c9164ecacb873e2af289",
+      "duration_seconds": 2.793
+    },
+    {
+      "file": "voices/attack-12.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-12.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "a89b73d66bf8ae011c9a71664c2bccce7744bbebec1636fb60a0f2df955ea5d6",
+      "duration_seconds": 2.994
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "0b068ceec3fce93a5e4cba08dc673d084052d1e546b79e5a89e9abea72f5bd21",
+      "duration_seconds": 1.869
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "a31c5ba2801cdfe20f9ec1b604242e7a98a9a86e7a3d4d55e2883bcea56f6d97",
+      "duration_seconds": 2.798
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-4.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "a6c11fcf31c888b37a6c48a7d325a3abc25e171d1fd686fa21017fe7fc105e04",
+      "duration_seconds": 2.021
+    },
+    {
+      "file": "voices/attack-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-5.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "30158617e0c20c0f1db255379d9206e308c314629091ae5a7f123ff62e99075a",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/attack-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-6.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "64506fef50001e5fedf99e62ef104140f9ff7745a4c5902005e8b1ded6b2087b",
+      "duration_seconds": 1.776
+    },
+    {
+      "file": "voices/attack-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-7.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "2933f8a31ffb259e8d1192f7a494ddfe5ef82dc0cc0cd22f313d9c8dba81d357",
+      "duration_seconds": 2.352
+    },
+    {
+      "file": "voices/attack-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-8.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "6938229eeb7e09a8c4c16b9996211557e3abcfe3f3d51581faa4977e4bd17538",
+      "duration_seconds": 2.433
+    },
+    {
+      "file": "voices/attack-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/attack-9.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "77f29b8aa7cedc73e9111d870ab8c438510c89392bf2d94ea05e27d0d9131c9a",
+      "duration_seconds": 2.096
+    },
+    {
+      "file": "voices/charge-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/charge-1.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "ae37f56618ad4ab2dcdf9eeda1a75fb0efe4e975d5b501f9216226937fbadd6c",
+      "duration_seconds": 1.351
+    },
+    {
+      "file": "voices/charge-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/charge-2.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "d8e63713daec91da1ea445fe56db8c5a2b343bbecb3b99eb67958979b8bdacf9",
+      "duration_seconds": 1.993
+    },
+    {
+      "file": "voices/charge-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/charge-3.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "ec390e7abf1f1ee8fd44d63265185ae3a548e9ac8fcb198d90733316f008d234",
+      "duration_seconds": 2.294
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "49ac623024ba098571bb3200d9cf2de65f151cb885bcd0c8fda085bf4ffa0266",
+      "duration_seconds": 1.705
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "81d2bdb1cf8677aef9a89c3be6fb913fa213e3767f74888a7522317af32e79bc",
+      "duration_seconds": 2.264
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "3d2d502a272b352d616d49184633daeeb6d0b7256b731cccb27aa33e44ea06ca",
+      "duration_seconds": 2.762
+    },
+    {
+      "file": "voices/combat-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-4.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "b7cf783b61043f68e31f133896d2d2305a7dfd5f38a8164ca9b754e5b0a5ebb0",
+      "duration_seconds": 1.688
+    },
+    {
+      "file": "voices/combat-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-5.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "13404a0a3170a14a611b3fd60675732092f0bf93108ce8e25fc89cef00ebad1f",
+      "duration_seconds": 1.168
+    },
+    {
+      "file": "voices/combat-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-6.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "156ecbed1895e9baad40a99a5690ea1dc086edbf71f5ebad48f6e835ce8ccd34",
+      "duration_seconds": 1.415
+    },
+    {
+      "file": "voices/combat-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-7.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "40c3eff0772336ddd9e31e025e1eaa691ef22db9dd328862eded8feda2ab743d",
+      "duration_seconds": 1.274
+    },
+    {
+      "file": "voices/combat-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-8.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "a7e7b01262bbf7cc2e66f3fb515ae60d27bc204458d59750fab41648f391c7fe",
+      "duration_seconds": 1.597
+    },
+    {
+      "file": "voices/combat-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/combat-9.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "cb2c827707b832b7d151168edfa2b9b1927d7ef1a012e158bee7c36a6fa092a6",
+      "duration_seconds": 0.427
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/damage-1.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "4cf3d32006833f2acd9c482c1b1e9c5ac590e2f9ea8c26355ce10285138f2cb6",
+      "duration_seconds": 0.751
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "d5e5c6cf6635fa54ac85facfe054ef9b161b8b17ac7e097402d4e91d6701c81b",
+      "duration_seconds": 0.485
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "a02da0f271a6ecf178b46e151ed167c951bfd49c6956a344dee4b4cac898b456",
+      "duration_seconds": 0.366
+    },
+    {
+      "file": "voices/damage-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/damage-4.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "86be828e96eb519e06f02d431ae93c9f2d214af97a0bbfa61c0c62fcdbd9b984",
+      "duration_seconds": 0.509
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "db79a3e143757b23ca1ac8c2fc265e243d1c5dbda5c319c195e29013ca1cbc07",
+      "duration_seconds": 3.1
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/morale-2.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "97d61cb8a784d19e7982c4135f27182400ac8a08bc6ea9efa9a0b174b9925e1d",
+      "duration_seconds": 2.273
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/morale-3.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "3b62e59b0e78883f126ed5d79d79759122f49dc955ca9daee51318b71ee3cde6",
+      "duration_seconds": 2.564
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "626e6816e16e235ec09f56a0fd8731807e20e2ecccb83534dd51125956f51c06",
+      "duration_seconds": 1.321
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "b43f76fc8bbf7404670c3dcd28f1d323caceb648d5a475ed69e6076f7f8a8046",
+      "duration_seconds": 1.922
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "b5c3102a45efec3d649106bc8b623839b76dcb71ee2e43724a3d4e646ee2c0c4",
+      "duration_seconds": 1.191
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "3a1e77aba174c80817d37e9b292aae82c461fd887dfe14d7a1f226ccb8279106",
+      "duration_seconds": 1.672
+    },
+    {
+      "file": "voices/move-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-5.mp3",
+      "catalog_event": "move",
+      "source_sha256": "16833d81476eeb0a115a4d672742f846b4e9629ddface9d1e2ccd1c94b24ec50",
+      "duration_seconds": 2.073
+    },
+    {
+      "file": "voices/move-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-6.mp3",
+      "catalog_event": "move",
+      "source_sha256": "c356cc3a7ea3fc53d65a9641166264ff32afafedb2fe75c4c520967a1c51e0ef",
+      "duration_seconds": 2.261
+    },
+    {
+      "file": "voices/move-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/move-7.mp3",
+      "catalog_event": "move",
+      "source_sha256": "78ffad263456d4cec05bb712a02afa9687f16a2cc0bb244c88271ebc53ad3282",
+      "duration_seconds": 4.3
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "dc6918da4477e8bb1724afa5c175dbe9bebf1a6f632081201b09afe0c10c8686",
+      "duration_seconds": 2.585
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "c149b888c1363831e483d5a9690a0c12645594d9660a11afe52267ad4c10b657",
+      "duration_seconds": 3.5
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "303d9e7a9a020e1a9a807d50e9f69eea5a717b99ca4a8006643566063e970496",
+      "duration_seconds": 2.491
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "96dbde54b3fbe952df6ec215e62ee3065489ce8cbe68068882e616a90b40d49c",
+      "duration_seconds": 3.4
+    },
+    {
+      "file": "voices/selection-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-5.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "eccccb3917e04e9748fa2a3df98ace77cce37dad1b8a88a3f6e9d146c8d816bb",
+      "duration_seconds": 2.043
+    },
+    {
+      "file": "voices/selection-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-6.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "d6031fc03c33ebccf5195e90041b5511fa9df04bfdd0e319a141aaec488e0bef",
+      "duration_seconds": 2.065
+    },
+    {
+      "file": "voices/selection-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-7.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "b5ff60f7cb57d6ec8622bca8871a843c7894997fbe4fe29f10b7ca7007777be1",
+      "duration_seconds": 0.881
+    },
+    {
+      "file": "voices/selection-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-8.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "63e0af92b2faa0428e54e418dcc1abaa398fee4f885079dfc87791773ac6a402",
+      "duration_seconds": 2.062
+    },
+    {
+      "file": "voices/selection-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/selection-9.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "bd455a70ee1b6e60c782a3e81b7dd14894b0c490632e481d176eeca53abf3836",
+      "duration_seconds": 4.0
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "c7aa255c0cd3fe89e22bb52138e1b0848127c9f47a5bf68d9492a97288c6e2ec",
+      "duration_seconds": 3.1
+    },
+    {
+      "file": "voices/under_fire-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/under_fire-2.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "36b5426323b9f4f3d033e4402500032c110788bf50419e51404c6c521a33aff1",
+      "duration_seconds": 1.253
+    },
+    {
+      "file": "voices/under_fire-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/under_fire-3.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "fa8a46e1f2b08edd3de68e325503a5bf93ad6b44348dac68ee894f4ba8f4a26f",
+      "duration_seconds": 2.518
+    },
+    {
+      "file": "voices/under_fire-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/under_fire-4.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "5a85955c79b900fbf659abf78a440f4c75736d8d6601becb242786707399f5d1",
+      "duration_seconds": 1.313
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "46128a7d903187411e087b6058d26812b909d73fa78c915c2adff5dd0d569bf8",
+      "duration_seconds": 4.5
+    },
+    {
+      "file": "voices/unit_complete-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/eldar-troops-farseer/unit_complete-2.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "143e5e22ad432d51b296371c22b0201d4bdab0582d87075d41b81fe95abf5d64",
+      "duration_seconds": 1.538
+    }
+  ]
+}

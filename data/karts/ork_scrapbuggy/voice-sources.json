@@ -1,0 +1,420 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Ork Warboss",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/orks-troops-warboss",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "selection-3"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "selection-3",
+      "selection-4"
+    ],
+    "lose": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "explode": [
+      "damage-1",
+      "damage-2",
+      "under_fire-1"
+    ],
+    "crash": [
+      "damage-3",
+      "damage-4",
+      "damage-5"
+    ],
+    "plunger": [
+      "under_fire-1",
+      "damage-2",
+      "morale-2"
+    ],
+    "squash": [
+      "damage-4",
+      "damage-5",
+      "morale-3"
+    ],
+    "goo": [
+      "morale-2",
+      "damage-3",
+      "damage-1"
+    ],
+    "attach": [
+      "under_fire-1",
+      "morale-1",
+      "damage-5"
+    ],
+    "zipper": [
+      "move-1",
+      "move-2",
+      "move-3"
+    ],
+    "nitro": [
+      "move-4",
+      "move-5",
+      "move-6"
+    ],
+    "shield": [
+      "combat-1",
+      "selection-5",
+      "combat-2"
+    ],
+    "swatter": [
+      "attack-4",
+      "combat-3",
+      "combat-4"
+    ],
+    "switch": [
+      "selection-6",
+      "combat-5",
+      "move-2"
+    ],
+    "bowling": [
+      "attack-1",
+      "combat-6",
+      "attack-3"
+    ],
+    "cake": [
+      "attack-2",
+      "combat-7",
+      "attack-4"
+    ],
+    "rubberball": [
+      "attack-5",
+      "combat-8",
+      "combat-9"
+    ],
+    "anvil": [
+      "combat-3",
+      "attack-5",
+      "combat-4"
+    ],
+    "parachute": [
+      "combat-10",
+      "attack-1",
+      "combat-11"
+    ],
+    "bubblegum": [
+      "combat-12",
+      "combat-13",
+      "attack-3"
+    ],
+    "pass": [
+      "move-6",
+      "selection-7",
+      "selection-8"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "fed00ea056e775485faba6a0913de96f508a0d4289b8eef0b09eade0fe603cd0",
+      "duration_seconds": 2.226
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "b6ab10c9995ddc8db687b5e59e4dc723e8a225f5132485213f751700dac5c005",
+      "duration_seconds": 3.1
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "0d064eb0f90965fc908c5e89a2cec569815e8642da359e82183df90096a9c12d",
+      "duration_seconds": 2.282
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/attack-4.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "5ecfdeb09b5667e619eade73d9aa012f214a44d2246b5c9faffeaa7cf74ceaf3",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/attack-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/attack-5.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "7a08c7645e6d987a507dd97f20d326c29a31e4050592a780a42d1d5cf628fc02",
+      "duration_seconds": 2.734
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "c1310a85b2124594226082d5fd797b3f843e67c4933e6d92a5501750d760cef6",
+      "duration_seconds": 2.267
+    },
+    {
+      "file": "voices/combat-10.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-10.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "089f0cd79638814482d18ef0b684770f63687199a4c938311947a478ab9d3b7f",
+      "duration_seconds": 1.125
+    },
+    {
+      "file": "voices/combat-11.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-11.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "96d14f1ab385b4bf2fd6abd2da00a4c8a2c8abf40a3e7380622d36cd78dd9b80",
+      "duration_seconds": 1.643
+    },
+    {
+      "file": "voices/combat-12.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-12.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "393c5719d94c7dd7161d580303cb0d1dacdd22211fbfd9147333b7d980fe161f",
+      "duration_seconds": 0.956
+    },
+    {
+      "file": "voices/combat-13.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-13.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "ea40531fe255bfb828bb74bf470758f8dd7873109ce50bf30331f9c6e6b2493c",
+      "duration_seconds": 2.098
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "35eb9b2aa4a5049fa80853757ef8dcb16001cdb19812d58318b3396068e8d4fb",
+      "duration_seconds": 1.759
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "d396e3ddb394e35efbda5f3f862e7f80dfd2582ed82adfd9a96ef24db5416a4c",
+      "duration_seconds": 2.192
+    },
+    {
+      "file": "voices/combat-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-4.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "a3e2eec64cf608f7cbfb083427ac31cbd1810a192071e81d5b661e25adbb2ceb",
+      "duration_seconds": 2.305
+    },
+    {
+      "file": "voices/combat-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-5.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "eca7d399a562ee0dcea1a744815207fd4fb1377f7522c4f4e6c8046ff076b7fc",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/combat-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-6.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "9989ab039b1201018c802422f0c4427ab3ca8f7567a2de3a24365c794e5ed871",
+      "duration_seconds": 2.679
+    },
+    {
+      "file": "voices/combat-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-7.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "61c19556bfb85d16b4c598621fca92a118b1e4473be92cf84d7b710bda22274b",
+      "duration_seconds": 2.562
+    },
+    {
+      "file": "voices/combat-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-8.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "10f9b2118f9e7426b668ad64f6c81241b0d4b831999ae419d851c5d28d84b795",
+      "duration_seconds": 2.688
+    },
+    {
+      "file": "voices/combat-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/combat-9.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "10663cab63d2bd65cb9eba7b547e4b43edc8838dae6e73b5fadfcf9d4fe71d66",
+      "duration_seconds": 1.723
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/damage-1.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "9145b871b67d185eff5e75c526f712a5ecd437facf47a9322edf50e1444ad870",
+      "duration_seconds": 0.962
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "a01050fdae5b9232ea48335f9bce249f586cdc14cf510b077482eb7c1ee995e6",
+      "duration_seconds": 0.866
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "b98bf090d330c8fe79206a7f5924aa545ad798f13b35c38cdfaad014d9863f87",
+      "duration_seconds": 0.958
+    },
+    {
+      "file": "voices/damage-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/damage-4.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "f784ad5f55d33273f6f3d860b690839b7b7ee482842406f872ac9e499635e9ac",
+      "duration_seconds": 1.318
+    },
+    {
+      "file": "voices/damage-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/damage-5.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "30df671736c39e4f409046b50b49fd7a9465c6ac5dbe68cc401996e640140fd5",
+      "duration_seconds": 1.112
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "431c27f54e67d9738a424dd6b081833b6c52173b3f4e27950774406faa851a61",
+      "duration_seconds": 1.946
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/morale-2.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "e614ffd65c5d82d29240f8fd01962cc571ea46431bddab17c6f087028d897a58",
+      "duration_seconds": 1.881
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/morale-3.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "0c705586ad55181c2c35da1fa3ca23ccf2aa4da46b229a43c10f5c82ebb7c067",
+      "duration_seconds": 2.801
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "0eadd0adde8100f341023cbc0722e2537592bcfc74fd09d963af6e0d93cc6bd0",
+      "duration_seconds": 2.386
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "e768da569024903cbb78bea43af84ba911680b4c9d371247985f1f5555ce96de",
+      "duration_seconds": 2.881
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "544dcafea92fdbe57498c1e9dbd3709e0a8f54718d53e8dafe3be4ca2b273403",
+      "duration_seconds": 3.5
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "ecc9dd4413ee7cba48b6213c77479c1bddbcaa435bee52604e7a0fc474814b00",
+      "duration_seconds": 2.796
+    },
+    {
+      "file": "voices/move-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-5.mp3",
+      "catalog_event": "move",
+      "source_sha256": "2898d686ef418a60a7f59c1abe9c1047455269ac7fc61835d532abb00e96f815",
+      "duration_seconds": 1.8
+    },
+    {
+      "file": "voices/move-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/move-6.mp3",
+      "catalog_event": "move",
+      "source_sha256": "a7e4d442c5e725c34ab840149f9bcb1f1ca177a6d119b1fe8fb33d24fa132c57",
+      "duration_seconds": 2.644
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "bc67d4b7b434391201772e190c90c56306ad8a43b3a92613751e95786aef3240",
+      "duration_seconds": 2.165
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "0adec05eac56843bf637977cbf905c2621eac69a3b358281cf0ca578b5827136",
+      "duration_seconds": 2.446
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "c14547cb7e39468cd78e9a5409b5a74540aca06f5ef6ae85e89849462c3e24ed",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "f01a9e9d8d16f0d052896a15da4daad4ed67f6027242c862bf2706381e640a37",
+      "duration_seconds": 2.285
+    },
+    {
+      "file": "voices/selection-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-5.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "408a52e5e6736368171480b688551279f29630eaa8c61f5e5eea8dfbd031218f",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/selection-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-6.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "eed98f6fc3b21c003353170db94d4dda582b3c83dc5be46d969e6f9edffde5f2",
+      "duration_seconds": 2.747
+    },
+    {
+      "file": "voices/selection-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-7.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "bb3108a7bbbdb8c4dc286d6dea6d10b3e0d74b9e393bbb2cc3681c8b1dca6b43",
+      "duration_seconds": 3.4
+    },
+    {
+      "file": "voices/selection-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/selection-8.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "07646555317469ec8437921eb19240532a904dbe119fecede7ab73659cd2a632",
+      "duration_seconds": 3.8
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "9e6c53f2fcd27b66497c55413f559f976c26b724eadf8a795606ac2ae4dd2e67",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/orks-troops-warboss/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "7304fbd0368423fbb8a170fb21d8d1f916bad99d1b82685564249505802a7fe9",
+      "duration_seconds": 3.1
+    }
+  ]
+}

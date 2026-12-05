@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kart name="Ork Warboss" version="3" model-file="ork_scrapbuggy.spm" icon-file="icon.png" minimap-icon-file="minimap.png" shadow-file="shadow.png" type="heavy" groups="standard warhammer" rgb="0.65 0.035 0.025">
+  <sounds engine="large" />
+  <voices file="voices.xml" />
+  <animations left="0" straight="20" right="40" start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120" start-losing="140" start-losing-loop="155" end-losing="180" start-jump="200" start-jump-loop="215" end-jump="230" speed="25" />
+  <wheels>
+    <front-left position="-0.153000 0.094500 0.171000" min-suspension="-0.0315" max-suspension="0.09" model="wheel_front_left.spm" />
+    <front-right position="0.153000 0.094500 0.171000" min-suspension="-0.0315" max-suspension="0.09" model="wheel_front_right.spm" />
+    <rear-left position="-0.153000 0.094500 -0.162000" min-suspension="-0.0315" max-suspension="0.09" model="wheel_rear_left.spm" />
+    <rear-right position="0.153000 0.094500 -0.162000" min-suspension="-0.0315" max-suspension="0.09" model="wheel_rear_right.spm" />
+  </wheels>
+  <nitro-emitter>
+    <nitro-emitter-a position="-0.0765 0.1890 -0.2475" />
+    <nitro-emitter-b position="0.0765 0.1890 -0.2475" />
+  </nitro-emitter>
+  <exhaust file="ultramarine_trike_exhaust.xml" />
+</kart>

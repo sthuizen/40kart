@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<voices>
+  <horn>
+    <clip file="voices/selection-1.ogg" />
+    <clip file="voices/selection-2.ogg" />
+  </horn>
+  <name>
+    <clip file="voices/unit_complete-1.ogg" />
+    <clip file="voices/selection-3.ogg" />
+  </name>
+  <shoot>
+    <clip file="voices/attack-1.ogg" />
+    <clip file="voices/attack-2.ogg" />
+    <clip file="voices/attack-3.ogg" />
+  </shoot>
+  <win>
+    <clip file="voices/unit_complete-1.ogg" />
+    <clip file="voices/selection-3.ogg" />
+    <clip file="voices/selection-4.ogg" />
+  </win>
+  <lose>
+    <clip file="voices/morale-1.ogg" />
+    <clip file="voices/morale-2.ogg" />
+    <clip file="voices/morale-3.ogg" />
+  </lose>
+  <explode>
+    <clip file="voices/damage-1.ogg" />
+    <clip file="voices/damage-2.ogg" />
+    <clip file="voices/under_fire-1.ogg" />
+  </explode>
+  <crash>
+    <clip file="voices/damage-3.ogg" />
+    <clip file="voices/damage-4.ogg" />
+    <clip file="voices/damage-5.ogg" />
+  </crash>
+  <plunger>
+    <clip file="voices/under_fire-1.ogg" />
+    <clip file="voices/damage-2.ogg" />
+    <clip file="voices/morale-2.ogg" />
+  </plunger>
+  <squash>
+    <clip file="voices/damage-4.ogg" />
+    <clip file="voices/damage-5.ogg" />
+    <clip file="voices/morale-3.ogg" />
+  </squash>
+  <goo>
+    <clip file="voices/morale-2.ogg" />
+    <clip file="voices/damage-3.ogg" />
+    <clip file="voices/damage-1.ogg" />
+  </goo>
+  <attach>
+    <clip file="voices/under_fire-1.ogg" />
+    <clip file="voices/morale-1.ogg" />
+    <clip file="voices/damage-5.ogg" />
+  </attach>
+  <zipper>
+    <clip file="voices/move-1.ogg" />
+    <clip file="voices/move-2.ogg" />
+    <clip file="voices/move-3.ogg" />
+  </zipper>
+  <nitro>
+    <clip file="voices/move-4.ogg" />
+    <clip file="voices/move-5.ogg" />
+    <clip file="voices/move-6.ogg" />
+  </nitro>
+  <shield>
+    <clip file="voices/combat-1.ogg" />
+    <clip file="voices/selection-5.ogg" />
+    <clip file="voices/combat-2.ogg" />
+  </shield>
+  <swatter>
+    <clip file="voices/attack-4.ogg" />
+    <clip file="voices/combat-3.ogg" />
+    <clip file="voices/combat-4.ogg" />
+  </swatter>
+  <switch>
+    <clip file="voices/selection-6.ogg" />
+    <clip file="voices/combat-5.ogg" />
+    <clip file="voices/move-2.ogg" />
+  </switch>
+  <bowling>
+    <clip file="voices/attack-1.ogg" />
+    <clip file="voices/combat-6.ogg" />
+    <clip file="voices/attack-3.ogg" />
+  </bowling>
+  <cake>
+    <clip file="voices/attack-2.ogg" />
+    <clip file="voices/combat-7.ogg" />
+    <clip file="voices/attack-4.ogg" />
+  </cake>
+  <rubberball>
+    <clip file="voices/attack-5.ogg" />
+    <clip file="voices/combat-8.ogg" />
+    <clip file="voices/combat-9.ogg" />
+  </rubberball>
+  <anvil>
+    <clip file="voices/combat-3.ogg" />
+    <clip file="voices/attack-5.ogg" />
+    <clip file="voices/combat-4.ogg" />
+  </anvil>
+  <parachute>
+    <clip file="voices/combat-10.ogg" />
+    <clip file="voices/attack-1.ogg" />
+    <clip file="voices/combat-11.ogg" />
+  </parachute>
+  <bubblegum>
+    <clip file="voices/combat-12.ogg" />
+    <clip file="voices/combat-13.ogg" />
+    <clip file="voices/attack-3.ogg" />
+  </bubblegum>
+  <pass>
+    <clip file="voices/move-6.ogg" />
+    <clip file="voices/selection-7.ogg" />
+    <clip file="voices/selection-8.ogg" />
+  </pass>
+</voices>

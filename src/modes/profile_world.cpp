@@ -164,6 +164,16 @@ bool ProfileWorld::isRaceOver()
  */
 void ProfileWorld::update(int ticks)
 {
+    if (m_voice_audit)
+    {
+        // Keep AI movement and a homing target, but let only the scripted
+        // audit fire abilities. Random traps/boosts would pre-empt its cues.
+        for (auto& kart : m_karts)
+        {
+            kart->getPowerup()->set(PowerupManager::POWERUP_NOTHING, 0);
+            kart->setEnergy(0.0f);
+        }
+    }
     StandardRace::update(ticks);
     if (m_voice_audit) updateVoiceAudit();
     if (m_arsenal_audit_enabled) updateArsenalAudit();
@@ -221,7 +231,11 @@ void ProfileWorld::updateArsenalAudit()
 // Use --profile-time=68 --kart-voice-audit with a voice-enabled camera kart.
 void ProfileWorld::updateVoiceAudit()
 {
-    if (m_voice_audit_step >= 17 || getTime() < 1.0f + 4.0f * m_voice_audit_step)
+    // Allow a longer victory response to finish before testing another result.
+    // Equal-priority results correctly do not interrupt each other in play.
+    const float result_gap = m_voice_audit_step >= 15 ? 2.0f : 0.0f;
+    if (m_voice_audit_step >= 17 ||
+        getTime() < 1.0f + 4.0f * m_voice_audit_step + result_gap)
         return;
     AbstractKart* kart = m_karts.back().get();
     const unsigned int step = m_voice_audit_step++;
