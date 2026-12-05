@@ -1092,6 +1092,8 @@ int handleCmdLinePreliminary()
 
     if (CommandLine::has("--no-sound"))
         UserConfigParams::m_enable_sound = false;
+    if (CommandLine::has("--kart-voice-audit"))
+        ProfileWorld::enableVoiceAudit();
 
     if (CommandLine::has("--seed", &n))
     {
@@ -1897,7 +1899,8 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
 
     CommandLine::reportInvalidParameters();
 
-    if (ProfileWorld::isProfileMode() || GUIEngine::isNoGraphics())
+    if ((ProfileWorld::isProfileMode() && !ProfileWorld::isVoiceAuditEnabled()) ||
+        GUIEngine::isNoGraphics())
     {
         UserConfigParams::m_sfx = false;  // Disable sound effects
         UserConfigParams::m_music = false;// and music when profiling

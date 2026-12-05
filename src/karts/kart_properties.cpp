@@ -84,7 +84,7 @@ KartProperties::KartProperties(const std::string &filename)
     m_shadow_z_offset = 0.0f;
 
     m_groups.clear();
-    m_custom_sfx_id.resize(SFXManager::NUM_CUSTOMS);
+    m_custom_sfx_files.resize(SFXManager::NUM_CUSTOMS);
 
     // Set all other values to undefined, so that it can later be tested
     // if everything is defined properly.
@@ -618,29 +618,37 @@ void KartProperties::getAllData(const XMLNode * root, bool called_from_stk_confi
             }
         }
 
-#ifdef WILL_BE_ENABLED_ONCE_DONE_PROPERLY
-        // Load custom kart SFX files (TODO: enable back when it's implemented properly)
-        for (int i = 0; i < SFXManager::NUM_CUSTOMS; i++)
-        {
-            std::string tempFile;
-            // Get filename associated with each custom sfx tag in sfx config
-            if (sounds_node->get(SFXManager::get()->getCustomTagName(i), tempFile))
-            {
-                // determine absolute filename
-                // FIXME: will not work with add-on packs (is data dir the same)?
-                tempFile = file_manager->getKartFile(tempFile, getIdent());
-
-                // Create sfx in sfx manager and store id
-                m_custom_sfx_id[i] = SFXManager::get()->addSingleSfx(tempFile, 1, 0.2f,1.0f);
-            }
-            else
-            {
-                // if there is no filename associated with a given tag
-                m_custom_sfx_id[i] = -1;
-            }   // if custom sound
-        }   // for i<SFXManager::NUM_CUSTOMS
-#endif
     }   // if sounds-node exist
+
+    if (const XMLNode* voices = root->getNode("voices"))
+    {
+        std::string filename;
+        voices->get("file", &filename);
+        std::unique_ptr<XMLNode> bank(file_manager->createXMLTree(m_root + filename));
+        if (bank && bank->getName() == "voices")
+        {
+            m_custom_sfx_files.assign(SFXManager::NUM_CUSTOMS, {});
+            for (unsigned int i = 0; i < SFXManager::NUM_CUSTOMS; i++)
+            {
+                const XMLNode* event = bank->getNode(SFXManager::getCustomTagName(i));
+                if (!event) continue;
+                std::vector<XMLNode*> clips;
+                event->getNodes("clip", clips);
+                for (const XMLNode* clip : clips)
+                {
+                    std::string file;
+                    clip->get("file", &file);
+                    if (!file.empty() && file_manager->fileExists(m_root + file))
+                        m_custom_sfx_files[i].push_back(m_root + file);
+                    else
+                        Log::warn("KartVoice", "Missing voice clip '%s' for '%s'",
+                                  file.c_str(), m_ident.c_str());
+                }
+            }
+            Log::debug("KartVoice", "Loaded bank %s (%zu shooting clips)",
+                       (m_root + filename).c_str(), m_custom_sfx_files[SFXManager::CUSTOM_SHOOT].size());
+        }
+    }
 
     if(m_kart_model)
         m_kart_model->loadInfo(*root);

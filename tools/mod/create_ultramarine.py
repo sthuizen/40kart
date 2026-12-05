@@ -7,6 +7,8 @@ Blender coordinates: +Y forwards, +Z up. STK export maps those to +Z and +Y.
 from pathlib import Path
 import math
 import runpy
+import subprocess
+import xml.etree.ElementTree as ET
 
 import bpy
 from mathutils import Vector
@@ -15,6 +17,7 @@ CODE = Path(__file__).resolve().parents[2]
 OUT = CODE / "data/karts/ultramarine_trike"
 PREVIEW = CODE / "mods/previews"
 SOURCE = CODE / "mods/source/ultramarine_trike.blend"
+ASSET_SCALE = 0.45  # Helmet top 0.93, comparable to the existing driver roster.
 for directory in (OUT, PREVIEW, SOURCE.parent):
     directory.mkdir(parents=True, exist_ok=True)
 runpy.run_path(str(Path(__file__).with_name("blender_init.py")))
@@ -368,6 +371,15 @@ for name, frame in {"left": 1, "straight": 21, "right": 41, "start-winning": 61,
     scene.timeline_markers.new(name, frame=frame)
 scene.frame_set(21)
 
+# Keep the driver-to-trike joke, but fit the complete asset to the race roster.
+rig.scale = (ASSET_SCALE,) * 3
+for objects in wheel_parts.values():
+    for obj in objects:
+        obj.location *= ASSET_SCALE
+        obj.scale *= ASSET_SCALE
+centers = {name: tuple(v * ASSET_SCALE for v in center) for name, center in centers.items()}
+bpy.context.view_layer.update()
+
 
 def select(objects):
     bpy.ops.object.select_all(action="DESELECT")
@@ -393,6 +405,7 @@ OUT.joinpath("kart.xml").write_text('''<?xml version="1.0"?>
       shadow-file="shadow.png" type="heavy" groups="standard warhammer"
       rgb="0.08 0.25 0.80">
   <sounds engine="small"/>
+  <voices file="voices.xml"/>
   <animations left="0" straight="20" right="40" speed="25"
       start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120"
       start-losing="140" start-losing-loop="155" end-losing="180"
@@ -410,6 +423,14 @@ OUT.joinpath("kart.xml").write_text('''<?xml version="1.0"?>
   <exhaust file="ultramarine_trike_exhaust.xml"/>
 </kart>
 ''')
+kart_tree = ET.parse(OUT / "kart.xml")
+for node in kart_tree.iter():
+    if "position" in node.attrib:
+        node.set("position", " ".join(f"{float(v) * ASSET_SCALE:.6f}" for v in node.get("position").split()))
+    if node.tag in ("front-left", "front-right", "rear-left", "rear-right"):
+        node.set("min-suspension", f"{-0.07 * ASSET_SCALE:.6f}")
+        node.set("max-suspension", f"{0.20 * ASSET_SCALE:.6f}")
+kart_tree.write(OUT / "kart.xml", encoding="utf-8", xml_declaration=True)
 OUT.joinpath("materials.xml").write_text('''<?xml version="1.0"?>
 <materials>
   <material name="trike_palette.png" shader="solid"/>
@@ -454,10 +475,10 @@ scene.camera = camera
 
 
 def point_camera(location, target, size):
-    camera.location = location
-    camera.rotation_euler = (Vector(target) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.location = Vector(location) * ASSET_SCALE
+    camera.rotation_euler = (Vector(target) * ASSET_SCALE - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = size
+    camera.data.ortho_scale = size * ASSET_SCALE
 
 
 for name, location, energy, size, color in (
@@ -472,16 +493,13 @@ for name, location, energy, size, color in (
     light.data.color = color
     light.rotation_euler = (Vector((0, 0, 1)) - light.location).to_track_quat("-Z", "Y").to_euler()
 scene.render.resolution_percentage = 100
-scene.render.resolution_x = scene.render.resolution_y = 256
-point_camera((-3.4, 5.5, 2.7), (0, 0, 1.05), 2.38)
-scene.render.filepath = str(OUT / "icon.png")
-bpy.ops.render.render(write_still=True)
-scene.render.resolution_x = scene.render.resolution_y = 128
-point_camera((0, 5, 2.1), (0, -0.03, 1.76), 0.76)
-scene.render.filepath = str(OUT / "minimap.png")
-bpy.ops.render.render(write_still=True)
+# The race HUD uses a flat illustrated head, not a full-kart studio photograph.
+for filename in ("icon.png", "minimap.png"):
+    subprocess.run(["inkscape", str(CODE / "mods/source/ultramarine-icon.svg"),
+                    "--export-width=128", "--export-height=128",
+                    "--export-filename=" + str(OUT / filename)], check=True)
 
-bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.035))
+bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.035 * ASSET_SCALE))
 floor = bpy.context.object
 floor.name = "Studio floor (not exported)"
 floor_mat = bpy.data.materials.new("Studio warm grey")
@@ -503,8 +521,8 @@ for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type == "VIEW_3D":
             area.spaces.active.shading.color_type = "MATERIAL"
-            area.spaces.active.region_3d.view_location = (0, 0, 1)
-            area.spaces.active.region_3d.view_distance = 4.5
+            area.spaces.active.region_3d.view_location = (0, 0, ASSET_SCALE)
+            area.spaces.active.region_3d.view_distance = 4.5 * ASSET_SCALE
             area.spaces.active.region_3d.view_rotation = camera.rotation_euler.to_quaternion()
 palette.pack()
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))

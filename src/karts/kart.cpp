@@ -21,6 +21,7 @@
 
 #include "audio/sfx_manager.hpp"
 #include "audio/sfx_base.hpp"
+#include "audio/sfx_buffer.hpp"
 #include "challenges/challenge_status.hpp"
 #include "challenges/unlock_manager.hpp"
 #include "config/player_manager.hpp"
@@ -150,27 +151,13 @@ Kart::Kart (const std::string& ident, unsigned int world_kart_id,
         m_previous_xyz_times.push_back(0.0f);
     }
 
-    // Initialize custom sound vector (TODO: add back when properly done)
-    // m_custom_sounds.resize(SFXManager::NUM_CUSTOMS);
+    m_voice_next_clip.assign(SFXManager::NUM_CUSTOMS, 0);
 
     // Set position and heading:
     m_reset_transform         = init_transform;
     m_last_factor_engine_sound = 0.0f;
 
     m_kart_model->setKart(this);
-
-    // Create SFXBase for each custom sound (TODO: add back when properly done)
-    /*
-    for (int n = 0; n < SFXManager::NUM_CUSTOMS; n++)
-    {
-        int id = m_kart_properties->getCustomSfxId((SFXManager::CustomSFX)n);
-
-        // If id == -1 the custom sound was not defined in the .irrkart config file
-        if (id != -1)
-        {
-            m_custom_sounds[n] = SFXManager::get()->newSFX(id);
-        }
-    }*/
 
     m_horn_sound = SFXManager::get()->getBuffer("horn");
     m_crash_sounds[0] = SFXManager::get()->getBuffer("crash");
@@ -267,13 +254,8 @@ void Kart::changeKart(const std::string& new_ident,
  */
 Kart::~Kart()
 {
-    // Delete all custom sounds (TODO: add back when properly done)
-    /*
-    for (int n = 0; n < SFXManager::NUM_CUSTOMS; n++)
-    {
-        if (m_custom_sounds[n] != NULL)
-            SFXManager::get()->deleteSFX(m_custom_sounds[n]);
-    }*/
+    if (m_voice_sound)
+        m_voice_sound->deleteSFX();
 
     if (m_engine_sound)
         m_engine_sound->deleteSFX();
@@ -383,6 +365,9 @@ void Kart::reset()
     m_brake_ticks          = 0;
     m_ticks_last_crash     = 0;
     m_ticks_last_zipper    = 0;
+    m_voice_next_ticks = -1;
+    m_voice_priority = 0;
+    if (m_voice_sound) m_voice_sound->stop();
     m_speed                = 0.0f;
     m_current_lean         = 0.0f;
     m_falling_time         = 0.0f;
@@ -638,6 +623,7 @@ void Kart::blockViewWithPlunger()
     {
         m_view_blocked_by_plunger = (int16_t)
             stk_config->time2Ticks(m_kart_properties->getPlungerInFaceTime());
+        playCustomSFX(SFXManager::CUSTOM_PLUNGER);
     }
     if(isShielded())
     {
@@ -1074,6 +1060,8 @@ void Kart::finishedRace(float time, bool from_server)
     {
         // Save for music handling in race result gui
         setRaceResult();
+        playCustomSFX((is_linear_race ? getPosition() == 1 : m_race_result)
+                         ? SFXManager::CUSTOM_WIN : SFXManager::CUSTOM_LOSE);
         if (!isGhostKart())
         {
             if (m_saved_controller == NULL)
@@ -1909,6 +1897,7 @@ bool Kart::setSquash(float time, float slowdown)
     m_max_speed->setSlowdown(MaxSpeed::MS_DECREASE_SQUASH, slowdown,
                              stk_config->time2Ticks(0.1f),
                              stk_config->time2Ticks(time));
+    if (time > 0) playCustomSFX(SFXManager::CUSTOM_SQUASH);
     return true;
 }   // setSquash
 
@@ -2279,6 +2268,7 @@ void Kart::updateNitro(int ticks)
 
     if (m_controls.getNitro() && m_min_nitro_ticks <= 0 && m_collected_energy > 0)
     {
+        playCustomSFX(SFXManager::CUSTOM_NITRO);
         m_min_nitro_ticks = m_kart_properties->getNitroMinConsumptionTicks();
         float min_consumption = m_min_nitro_ticks * m_consumption_per_tick;
         m_energy_to_min_ratio = std::min<float>(1, m_collected_energy/min_consumption);
@@ -2570,68 +2560,51 @@ void Kart::beep()
 } // beep
 
 // -----------------------------------------------------------------------------
-/*
-    playCustomSFX()
-
-    This function will play a particular character voice for this kart.  It
-    returns whether or not a character voice sample exists for the particular
-    event.  If there is no voice sample, a default can be played instead.
-
-    Use entries from the CustomSFX enumeration as a parameter (see
-    SFXManager::get().hpp).  eg. playCustomSFX(SFXManager::CUSTOM_CRASH)
-
-    Obviously we don't want a certain character voicing multiple phrases
-    simultaneously.  It just sounds bad.  There are two ways of avoiding this:
-
-    1.  If there is already a voice sample playing for the character
-        don't play another until it is finished.
-
-    2.  If there is already a voice sample playing for the character
-        stop the sample, and play the new one.
-
-    Currently we're doing #2.
-
-    rforder
-
-*/
+/** Plays a rotating, event-specific character voice on a dedicated channel.
+ *  Results interrupt damage; damage interrupts routine chatter. Otherwise an
+ *  active phrase and the cooldown suppress further lines. A true return value
+ *  also means a configured cue was intentionally suppressed, so callers should
+ *  not play a fallback horn over it. Unconfigured karts return false.
+ */
 
 bool Kart::playCustomSFX(unsigned int type)
 {
-    // (TODO: add back when properly done)
-    return false;
+    const auto& clips = m_kart_properties->getCustomSfxFiles(type);
+    if (clips.empty()) return false;
+    World* world = World::getWorld();
+    if (!world || isGhostKart() || RewindManager::get()->isRewinding() ||
+        !SFXManager::get()->sfxAllowed()) return true;
 
-    /*
-    bool ret = false;
+    const bool result = type == SFXManager::CUSTOM_WIN || type == SFXManager::CUSTOM_LOSE;
+    if (m_finished_race && !result) return true;
+    const bool hit = type == SFXManager::CUSTOM_EXPLODE || type == SFXManager::CUSTOM_GOO ||
+        type == SFXManager::CUSTOM_ATTACH || type == SFXManager::CUSTOM_PLUNGER ||
+        type == SFXManager::CUSTOM_SQUASH;
+    const int priority = result ? 3 : hit ? 2 : 1;
+    const int ticks = world->getTicksSinceStart();
+    const bool playing = m_voice_sound && m_voice_sound->getStatus() == SFXBase::SFX_PLAYING;
+    if ((playing || ticks < m_voice_next_ticks) && priority <= m_voice_priority)
+        return true;
 
-    // Stop all other character voices for this kart before playing a new one
-    // we don't want overlapping phrases coming from the same kart
-    for (unsigned int n = 0; n < SFXManager::NUM_CUSTOMS; n++)
-    {
-        if (m_custom_sounds[n] != NULL)
-        {
-            // If the sound we're trying to play is already playing
-            // don't stop it, we'll just let it finish.
-            if (type != n) m_custom_sounds[n]->stop();
-        }
-    }
-
-    if (type < SFXManager::NUM_CUSTOMS)
-    {
-        if (m_custom_sounds[type] != NULL)
-        {
-            ret = true;
-            //printf("Kart SFX: playing %s for %s.\n",
-            //    SFXManager::get()->getCustomTagName(type),
-            //    m_kart_properties->getIdent().c_str());
-            // If it's already playing, let it finish
-            if (m_custom_sounds[type]->getStatus() != SFXManager::SFX_PLAYING)
-            {
-                m_custom_sounds[type]->play();
-            }
-        }
-    }
-    return ret;
-     */
+    // Cycle each bank independently: no immediate repeats and no gameplay RNG changes.
+    const unsigned int index = m_voice_next_clip[type] % clips.size();
+    const std::string& file = clips[index];
+    const std::string key = "kart-voice:" + file;
+    SFXManager* manager = SFXManager::get();
+    if (!manager->soundExist(key))
+        manager->addSingleSfx(key, file, true, 0.45f, 24.0f, 0.85f);
+    SFXBuffer* buffer = manager->getBuffer(key);
+    if (!buffer || !buffer->isLoaded()) return false;
+    if (!m_voice_sound) m_voice_sound = manager->createSoundSource(buffer);
+    if (!m_voice_sound) return false;
+    m_voice_sound->stop();
+    m_voice_sound->play(getSmoothedXYZ(), buffer);
+    m_voice_next_clip[type] = (index + 1) % clips.size();
+    m_voice_priority = priority;
+    m_voice_next_ticks = ticks + stk_config->time2Ticks(2.5f);
+    Log::debug("KartVoice", "%s %s: %s", getIdent().c_str(),
+               SFXManager::getCustomTagName(type), file.c_str());
+    return true;
 }
 // ----------------------------------------------------------------------------
 /** Updates the physics for this kart: computing the driving force, set
@@ -3273,12 +3246,7 @@ SFXBase* Kart::getNextEmitter()
  */
 void Kart::updateGraphics(float dt)
 {
-    /* (TODO: add back when properly done)
-    for (int n = 0; n < SFXManager::NUM_CUSTOMS; n++)
-    {
-        if (m_custom_sounds[n] != NULL) m_custom_sounds[n]->position(getXYZ());
-    }
-     */
+    if (m_voice_sound) m_voice_sound->setPosition(getSmoothedXYZ());
 #ifndef SERVER_ONLY
     if (m_node && isSquashed() &&
         m_node->getScale() != core::vector3df(1.0f, 0.5f, 1.0f))

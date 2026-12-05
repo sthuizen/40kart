@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <!-- Flat, outlined head portrait matching the existing STK driver icons. -->
+  <g stroke="#151a22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#123777" d="M30 105V63C30 27 49 12 80 12s50 15 50 51v42l-12 32-37 13-37-13z"/>
+    <path fill="#285eb6" d="M37 65c0-31 16-46 43-46s43 15 43 46v20H37z"/>
+    <path fill="#4284d4" stroke="none" d="M43 65c0-22 9-35 27-39l-5 39z"/>
+    <path fill="#ecf0ee" stroke-width="3" d="M74 15h12l5 45H69z"/>
+    <path fill="#d4a54e" stroke-width="2.5" d="m80 40 8 7-3 12H75l-3-12z"/>
+    <path fill="#0b1e39" d="m35 69 45 7 45-7v33l-45 10-45-10z"/>
+    <path fill="#ee6254" stroke-width="2.5" d="m43 81 28 6-3 9-24-4zm46 6 28-6-1 11-24 4z"/>
+    <path fill="#3d78c6" d="m32 66 42 5 2 10-42-5zm54 5 42-5-2 10-42 5z"/>
+    <path fill="#285eb6" d="m34 96 23 7 5 34-21-7zm69 7 23-7-7 34-21 7z"/>
+    <path fill="#153c80" d="m59 100 21-6 21 6 3 39-24 11-24-11z"/>
+    <path fill="#364a60" d="m64 104 16-4 16 4 3 32-19 8-19-8z"/>
+    <path fill="none" stroke="#91a7ba" stroke-width="4" d="M69 112h22m-23 10h24m-22 10h20"/>
+    <path fill="#214e94" d="M25 77h12v43H25c-8 0-10-10-10-22s2-21 10-21zm98 0h12c8 0 10 9 10 21s-2 22-10 22h-12z"/>
+    <path fill="#607b99" stroke-width="2.5" d="M23 88h8v21h-8zm106 0h8v21h-8z"/>
+    <path fill="none" stroke="#68a0e0" stroke-width="3" d="m41 103 4 19m70-19-4 19"/>
+  </g>
+</svg>

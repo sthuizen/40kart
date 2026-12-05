@@ -23,6 +23,52 @@ bicycle bell, three independently rotating wheels, and soft exhaust puffs.
 Steering leans, a victory arm raise, a disappointed nod and a jump pose are rigged.
 The trike uses the game's existing four-contact physics with three visible wheels.
 
+The complete model is now scaled to 45% of its first version: its helmet top
+is 0.926 game units, comparable with existing drivers. Wheels, axle positions,
+suspension limits, rig and exhaust coordinates are scaled together. Its driver
+remains deliberately oversized relative to the tiny trike.
+
+The leaderboard and minimap use the same transparent 128px illustrated helmet
+portrait, with flat shading and dark outlines like the existing driver icons.
+The editable vector artwork is `source/ultramarine-icon.svg`.
+
+[In-game scale and leaderboard check](previews/ultramarine-in-game.png)
+
+## Character audio
+
+36 English Space Marine Sergeant recordings from **Dawn of War** are normalized
+and mapped into 23 rotating event banks. The voice stays consistent across cues.
+Representative mappings:
+
+| Event | Recording choice |
+| --- | --- |
+| Shield activation | Faith/shield response; defensive hold-line alternatives |
+| Bowling ball | Aiming and attack commands |
+| Cake/projectile | Commencing/engaging attack variants |
+| Swatter or anvil | Crushing-enemy and no-mercy commands |
+| Nitro or zipper boost | Charge/moving-out commands |
+| Explosion | Heavy-fire, damage and hit reactions |
+| Plunger, squash or attachment | Separate attack warnings, grunts and regroup reactions |
+| First place | Mission/objective accomplished and position-secure responses |
+| Other finishing position | Fall-back/regroup and broken-squad responses |
+
+One voice channel per kart prevents overlapping lines. Event banks rotate without
+immediate repeats; a 2.5-second cooldown prevents chatter. Damage can interrupt
+an attack line, and race results can interrupt either. Network rewind replays
+stay silent. Karts without a voice bank retain their existing audio behaviour.
+
+The recordings come from the [RTS Museum's English Sergeant catalog](https://www.rtsmuseum.com/dow/en/units/space_marines-troops-sergeant).
+Source URLs, hashes, durations and event assignments are recorded in
+`data/karts/ultramarine_trike/voice-sources.json`. These are original third-party
+game recordings, with rights retained by their respective owners; they are not
+licensed as GPL audio. No generated or cloned voice is used.
+
+To refetch and normalize the selected recordings:
+
+```bash
+python tools/mod/fetch_ultramarine_voices.py
+```
+
 ## Edit or regenerate
 
 The editable, packed Blender source is
@@ -68,3 +114,17 @@ Verified on 5 December 2026 using Blender 5.3.0 and the native game build:
 
 The race check uses `STK_CONFIG_HOME` to keep test preferences separate from the
 normal project player profile. Logs are local in `../logs/ultramarine-*.log`.
+
+Additional scale, icon and audio checks:
+
+```bash
+python tools/mod/check_ultramarine.py
+STK_CONFIG_HOME="$PWD/../.local/trike-test-config" ./tools/mod/play.sh \
+  --kart=ultramarine_trike --track=lighthouse --race-now --numkarts=4 \
+  --profile-time=69 --kart-voice-audit --log=0 > ../logs/ultramarine-voice-audit.log 2>&1
+python tools/mod/check_ultramarine.py ../logs/ultramarine-voice-audit.log
+```
+
+Enable sound effects in the separate test profile first. Ordinary profiling
+mutes sound; `--kart-voice-audit` explicitly enables this sound-on integration
+scenario, exercises real abilities and damage hooks, and saves a game screenshot.

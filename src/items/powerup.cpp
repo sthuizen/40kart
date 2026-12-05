@@ -265,11 +265,30 @@ void Powerup::use()
             PlayerManager::increaseAchievement(AchievementsStatus::POWERUP_USED_1RACE, 1);
     }
 
-    // Play custom kart sound when collectible is used //TODO: what about the bubble gum?
-    if (m_type != PowerupManager::POWERUP_NOTHING &&
-        m_type != PowerupManager::POWERUP_SWATTER &&
-        m_type != PowerupManager::POWERUP_ZIPPER)
-        m_kart->playCustomSFX(SFXManager::CUSTOM_SHOOT);
+    // Voice lines describe the actual ability. Rewind replays must stay silent.
+    if (!has_played_sound)
+    {
+        unsigned int voice = SFXManager::CUSTOM_SHOOT;
+        switch (m_type)
+        {
+        case PowerupManager::POWERUP_NOTHING:
+        case PowerupManager::POWERUP_ZIPPER:
+            voice = SFXManager::NUM_CUSTOMS; break; // handleZipper speaks on success
+        case PowerupManager::POWERUP_SWATTER: voice = SFXManager::CUSTOM_SWATTER; break;
+        case PowerupManager::POWERUP_SWITCH: voice = SFXManager::CUSTOM_SWITCH; break;
+        case PowerupManager::POWERUP_BOWLING: voice = SFXManager::CUSTOM_BOWLING; break;
+        case PowerupManager::POWERUP_CAKE: voice = SFXManager::CUSTOM_CAKE; break;
+        case PowerupManager::POWERUP_RUBBERBALL: voice = SFXManager::CUSTOM_RUBBERBALL; break;
+        case PowerupManager::POWERUP_ANVIL: voice = SFXManager::CUSTOM_ANVIL; break;
+        case PowerupManager::POWERUP_PARACHUTE: voice = SFXManager::CUSTOM_PARACHUTE; break;
+        case PowerupManager::POWERUP_BUBBLEGUM:
+            voice = m_kart->getControls().getLookBack() ? SFXManager::CUSTOM_BUBBLEGUM
+                                                      : SFXManager::CUSTOM_SHIELD;
+            break;
+        default: break;
+        }
+        if (voice < SFXManager::NUM_CUSTOMS) m_kart->playCustomSFX(voice);
+    }
 
     // FIXME - for some collectibles, set() is never called
     if (!has_played_sound && m_sound_use == NULL)

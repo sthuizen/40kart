@@ -1,0 +1,339 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Space Marine Sergeant",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/space_marines-troops-sergeant",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their respective owners. Not GPL audio.",
+  "processing": "Mono 44.1 kHz Vorbis; leading silence trimmed; normalized to -20 LUFS / -2 dBTP",
+  "banks": {
+    "horn": [
+      "selection-11",
+      "unit_complete-4"
+    ],
+    "name": [
+      "selection-8",
+      "unit_complete-1"
+    ],
+    "shoot": [
+      "attack-2",
+      "attack-4",
+      "attack-3"
+    ],
+    "win": [
+      "strategic_point_capture-5",
+      "strategic_point_capture-2",
+      "strategic_point_capture-11"
+    ],
+    "lose": [
+      "morale-4",
+      "morale-2",
+      "morale-1"
+    ],
+    "explode": [
+      "under_fire-5",
+      "under_fire-2",
+      "under_fire-3"
+    ],
+    "crash": [
+      "damage-1",
+      "damage-2",
+      "under_fire-3"
+    ],
+    "plunger": [
+      "under_fire-4",
+      "under_fire-3",
+      "selection-5"
+    ],
+    "squash": [
+      "damage-2",
+      "under_fire-2",
+      "morale-2"
+    ],
+    "goo": [
+      "combat-1",
+      "morale-3",
+      "damage-1"
+    ],
+    "attach": [
+      "under_fire-1",
+      "under_fire-4",
+      "under_fire-5"
+    ],
+    "zipper": [
+      "move-1",
+      "unit_complete-4",
+      "charge-1"
+    ],
+    "nitro": [
+      "charge-1",
+      "move-10",
+      "unit_complete-4"
+    ],
+    "shield": [
+      "selection-6",
+      "combat-2",
+      "selection-7"
+    ],
+    "swatter": [
+      "attack-6",
+      "charge-2",
+      "attack-5"
+    ],
+    "switch": [
+      "attack-7",
+      "move-3"
+    ],
+    "bowling": [
+      "combat-3",
+      "attack-2",
+      "attack-4"
+    ],
+    "cake": [
+      "attack-4",
+      "charge-3",
+      "attack-3"
+    ],
+    "rubberball": [
+      "selection-11",
+      "attack-5",
+      "attack-2"
+    ],
+    "anvil": [
+      "attack-6",
+      "charge-2",
+      "attack-4"
+    ],
+    "parachute": [
+      "combat-2",
+      "attack-7",
+      "attack-5"
+    ],
+    "bubblegum": [
+      "combat-1",
+      "selection-7",
+      "attack-7"
+    ],
+    "pass": [
+      "move-10",
+      "attack-5"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-2.mp3",
+      "source_sha256": "e28dc2640d16a040b0b23e216e502e699367d920b671ad0bb0e47747eeea3577",
+      "duration_seconds": 1.632
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-3.mp3",
+      "source_sha256": "ff3794c0e3fdfe7673cd7dd670fc5fd6b4826e38687026d657ace564a3cade41",
+      "duration_seconds": 1.476
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-4.mp3",
+      "source_sha256": "cc0ca003978a4ef5e72fc2b4bfc1f64aceb626aa29f5967d14210a058e7db739",
+      "duration_seconds": 1.459
+    },
+    {
+      "file": "voices/attack-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-5.mp3",
+      "source_sha256": "d610c20a0ce630bda63ee22b673cbbbe5e86fe13998bf2da46848a7b9d4733b5",
+      "duration_seconds": 1.679
+    },
+    {
+      "file": "voices/attack-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-6.mp3",
+      "source_sha256": "e7a55d72db8e14281c6e99438bce89552608f840292e8bf77021caaeb9ab7212",
+      "duration_seconds": 2.423
+    },
+    {
+      "file": "voices/attack-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/attack-7.mp3",
+      "source_sha256": "401664f071f5992deeb4de6901d1d941c8374e3e9eb71873fd912d20fdafecb1",
+      "duration_seconds": 2.402
+    },
+    {
+      "file": "voices/charge-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/charge-1.mp3",
+      "source_sha256": "00b303606f93ab1f82235379dbcc8499ff9c9d987c4ea044ff6706e0bdf680cb",
+      "duration_seconds": 1.329
+    },
+    {
+      "file": "voices/charge-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/charge-2.mp3",
+      "source_sha256": "b538a129be23b5581cb1c7a615403a3211950b7a4fcb5bd8eb6b2208227eaa96",
+      "duration_seconds": 2.307
+    },
+    {
+      "file": "voices/charge-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/charge-3.mp3",
+      "source_sha256": "9c8ade3dabe8a9a37e9dc8c795d1ae1035f54f2bbd1721a714d9f32d241fccab",
+      "duration_seconds": 1.648
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/combat-1.mp3",
+      "source_sha256": "4044f5060347b4c93ad42cbd0932a6ca4f94f851ddab9ea887e30a6f9b3c4200",
+      "duration_seconds": 1.728
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/combat-2.mp3",
+      "source_sha256": "9d86d748523c96f528b28c9a497a5701dda64cadbda3e31de2ca0fa40b5df1db",
+      "duration_seconds": 2.025
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/combat-3.mp3",
+      "source_sha256": "b34fe25a6bc0c505cc9dee83302f6b5fbe1512d2266ac0688f4452d2dc10e378",
+      "duration_seconds": 2.392
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/damage-1.mp3",
+      "source_sha256": "5239126a273c9ab069e6be7c317d3b5057bcd6b8aa2ff64c86b5391fa5e5b19c",
+      "duration_seconds": 0.277
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/damage-2.mp3",
+      "source_sha256": "6dcfec787e1ea51bff356fb785b0af17e5cf5a071a9c5352fbf57b4b434db40e",
+      "duration_seconds": 0.297
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/morale-1.mp3",
+      "source_sha256": "1c9449e8f5fbd88c505045db07cef0cd6a5ed60df07a0a93a1e5de76844d5945",
+      "duration_seconds": 1.25
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/morale-2.mp3",
+      "source_sha256": "5ee0fc6481e4259aa8d852980350ad7d3111857bbeaf7b5cdf347b8a7bbee103",
+      "duration_seconds": 0.865
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/morale-3.mp3",
+      "source_sha256": "906c47145a73cd79bb963c38a9f1d848af97f6df0d5bacdb7bd8542b70ac8ee7",
+      "duration_seconds": 1.143
+    },
+    {
+      "file": "voices/morale-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/morale-4.mp3",
+      "source_sha256": "a5560a731e1c5284ba78970b0ad40dbaa4129bf7352802b46cc822d60027c29d",
+      "duration_seconds": 1.635
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/move-1.mp3",
+      "source_sha256": "a27c53b5de2ae35eeaba475b4687aca55b5417d6e3d265cec80c1b75dc727dad",
+      "duration_seconds": 0.94
+    },
+    {
+      "file": "voices/move-10.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/move-10.mp3",
+      "source_sha256": "41bbf6cce54bf3cdcb8e5ed1d2101f13c248323ce51d55f6efb942a9b6356549",
+      "duration_seconds": 2.098
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/move-3.mp3",
+      "source_sha256": "1150b6ff7f5158b1e3fc2d933ecd0a87eeb721aea895c7d1cbecc006d172e873",
+      "duration_seconds": 1.764
+    },
+    {
+      "file": "voices/selection-11.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/selection-11.mp3",
+      "source_sha256": "d05237aec17fd580f1403dec92cedc9b7135b751970b5c6d8b5d9bb41cb7d81a",
+      "duration_seconds": 1.52
+    },
+    {
+      "file": "voices/selection-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/selection-5.mp3",
+      "source_sha256": "3bbc8c42bcf8967b5bd174034a0ea261648e289bb4ae89bfb65fd3942ff4c9ec",
+      "duration_seconds": 1.592
+    },
+    {
+      "file": "voices/selection-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/selection-6.mp3",
+      "source_sha256": "8953c82ab949de7c6430e46a27011d840cf9792294645a09aeafe0e3c7c4b597",
+      "duration_seconds": 1.504
+    },
+    {
+      "file": "voices/selection-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/selection-7.mp3",
+      "source_sha256": "0c3d6a7054a58904adf0f380b547b9b8fa69dedd538390ef9065da1592bcb2b9",
+      "duration_seconds": 1.312
+    },
+    {
+      "file": "voices/selection-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/selection-8.mp3",
+      "source_sha256": "2b190d8c629fab9a6d206eb948abbf28151c713bdd596ebe7a68ca96a29a2930",
+      "duration_seconds": 2.114
+    },
+    {
+      "file": "voices/strategic_point_capture-11.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/strategic_point_capture-11.mp3",
+      "source_sha256": "3f8758e3bb0a0b53308b7f9db30ebe2d6f27278b5d5421509f007644bc739872",
+      "duration_seconds": 1.331
+    },
+    {
+      "file": "voices/strategic_point_capture-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/strategic_point_capture-2.mp3",
+      "source_sha256": "26a631d8045a109e6158377aa11118c88afcf71d3f2115d584ad9ccc346064eb",
+      "duration_seconds": 1.483
+    },
+    {
+      "file": "voices/strategic_point_capture-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/strategic_point_capture-5.mp3",
+      "source_sha256": "4e9425eb14aaa23071b510a1947d53aa653e6f14e9ee3a20bd8d6ce659ed30b7",
+      "duration_seconds": 1.573
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/under_fire-1.mp3",
+      "source_sha256": "8a06bf26828493fc4e59e409e725286267e979ccf2b5d6cf3bff583c63cf8caf",
+      "duration_seconds": 1.161
+    },
+    {
+      "file": "voices/under_fire-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/under_fire-2.mp3",
+      "source_sha256": "469502873297d7c4502ec015e27b8f21ce785bde84fa9871aab2dcbe154b2f18",
+      "duration_seconds": 1.159
+    },
+    {
+      "file": "voices/under_fire-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/under_fire-3.mp3",
+      "source_sha256": "287b68710ca991c1b53a2f6492571d4ee3c0def41c75aac8c82982e43629eb56",
+      "duration_seconds": 1.099
+    },
+    {
+      "file": "voices/under_fire-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/under_fire-4.mp3",
+      "source_sha256": "f17b51ecac8e91ebbab70673e25030234f2d9c8183fa0e544f629921704f0e53",
+      "duration_seconds": 1.542
+    },
+    {
+      "file": "voices/under_fire-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/under_fire-5.mp3",
+      "source_sha256": "b2e609691f0dbef6482ad4ad8fdbf369d68ebccfa40c6a3a1b3cc271b767eff7",
+      "duration_seconds": 1.427
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/unit_complete-1.mp3",
+      "source_sha256": "21efa919ef15f9cd7fb93a0b705a0720caa4406b9c03b38f8e987250a8bd5d6b",
+      "duration_seconds": 1.569
+    },
+    {
+      "file": "voices/unit_complete-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/space_marines-troops-sergeant/unit_complete-4.mp3",
+      "source_sha256": "28357f0ca7dc41e9fb71c9630f458804a3e4f0c2a48fab92268f3250372d0086",
+      "duration_seconds": 1.724
+    }
+  ]
+}

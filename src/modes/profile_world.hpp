@@ -38,6 +38,7 @@ private:
 
     /** In time based profiling only: time to run. */
     static float m_time;
+    static bool m_voice_audit_enabled;
 
     /** Return value of real time at start of race. */
     unsigned int m_start_time;
@@ -63,6 +64,11 @@ private:
     /** Number of calls to draw. */
     long long    m_num_calls;
 
+    // Opt-in developer check; never active during ordinary races/profiling.
+    bool m_voice_audit = false;
+    unsigned int m_voice_audit_step = 0;
+    void updateVoiceAudit();
+
 protected:
     /** In laps based profiling: number of laps to run. Also
      *  used by DemoWorld. */
@@ -84,6 +90,8 @@ public:
 
     static   void setProfileModeTime(float time);
     static   void setProfileModeLaps(int laps);
+    static void enableVoiceAudit() { m_voice_audit_enabled = true; }
+    static bool isVoiceAuditEnabled() { return m_voice_audit_enabled; }
     // ------------------------------------------------------------------------
     /** Returns true if profile mode was selected. */
     static   bool isProfileMode() {return m_profile_mode!=PROFILE_NONE; }

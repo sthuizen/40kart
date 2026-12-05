@@ -1,22 +1,17 @@
-<?xml version="1.0"?>
-<kart name="Ultramarine" version="3" model-file="ultramarine_trike.spm"
-      icon-file="icon.png" minimap-icon-file="minimap.png"
-      shadow-file="shadow.png" type="heavy" groups="standard warhammer"
-      rgb="0.08 0.25 0.80">
-  <sounds engine="small"/>
-  <animations left="0" straight="20" right="40" speed="25"
-      start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120"
-      start-losing="140" start-losing-loop="155" end-losing="180"
-      start-jump="200" start-jump-loop="215" end-jump="230"/>
+<?xml version='1.0' encoding='utf-8'?>
+<kart name="Ultramarine" version="3" model-file="ultramarine_trike.spm" icon-file="icon.png" minimap-icon-file="minimap.png" shadow-file="shadow.png" type="heavy" groups="standard warhammer" rgb="0.08 0.25 0.80">
+  <sounds engine="small" />
+  <voices file="voices.xml" />
+  <animations left="0" straight="20" right="40" speed="25" start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120" start-losing="140" start-losing-loop="155" end-losing="180" start-jump="200" start-jump-loop="215" end-jump="230" />
   <wheels>
-    <front-left position="0 0.22 0.49" model="wheel_front.spm"/>
-    <front-right position="0 0.22 0.49"/>
-    <rear-left position="-0.36 0.205 -0.37" model="wheel_rear_left.spm"/>
-    <rear-right position="0.36 0.205 -0.37" model="wheel_rear_right.spm"/>
+    <front-left position="0.000000 0.099000 0.220500" model="wheel_front.spm" min-suspension="-0.031500" max-suspension="0.090000" />
+    <front-right position="0.000000 0.099000 0.220500" min-suspension="-0.031500" max-suspension="0.090000" />
+    <rear-left position="-0.162000 0.092250 -0.166500" model="wheel_rear_left.spm" min-suspension="-0.031500" max-suspension="0.090000" />
+    <rear-right position="0.162000 0.092250 -0.166500" model="wheel_rear_right.spm" min-suspension="-0.031500" max-suspension="0.090000" />
   </wheels>
   <nitro-emitter>
-    <nitro-emitter-a position="-0.27 0.64 -0.68"/>
-    <nitro-emitter-b position="0.16 0.33 -0.55"/>
+    <nitro-emitter-a position="-0.121500 0.288000 -0.306000" />
+    <nitro-emitter-b position="0.072000 0.148500 -0.247500" />
   </nitro-emitter>
-  <exhaust file="ultramarine_trike_exhaust.xml"/>
+  <exhaust file="ultramarine_trike_exhaust.xml" />
 </kart>

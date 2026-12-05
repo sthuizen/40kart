@@ -257,7 +257,10 @@ protected:
     /** Reset position. */
     btTransform  m_reset_transform;
 
-    std::vector<SFXBase*> m_custom_sounds;
+    SFXBase* m_voice_sound = nullptr;
+    std::vector<unsigned int> m_voice_next_clip;
+    int m_voice_next_ticks = -1;
+    int m_voice_priority = 0;
     int m_emitter_id = 0;
     static const int EMITTER_COUNT = 3;
     SFXBase      *m_emitters[EMITTER_COUNT];

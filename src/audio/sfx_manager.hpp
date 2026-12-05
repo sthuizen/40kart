@@ -107,8 +107,23 @@ public:
         CUSTOM_NAME,    //!< Introduction (e.g. "I'm Tux!")
         CUSTOM_ATTACH,  //!< Played when something is attached to kart (Uh-Oh)
         CUSTOM_SHOOT,   //!< Played when weapon is used
+        CUSTOM_LOSE,
+        CUSTOM_SHIELD,
+        CUSTOM_SWATTER,
+        CUSTOM_PLUNGER, //!< Hit by a plunger, not firing one
+        CUSTOM_SQUASH,
+        CUSTOM_SWITCH,
+        CUSTOM_BOWLING,
+        CUSTOM_CAKE,
+        CUSTOM_RUBBERBALL,
+        CUSTOM_ANVIL,
+        CUSTOM_PARACHUTE,
+        CUSTOM_NITRO,
+        CUSTOM_BUBBLEGUM,
         NUM_CUSTOMS
     };
+
+    static const char* getCustomTagName(unsigned int type);
 
 private:
 

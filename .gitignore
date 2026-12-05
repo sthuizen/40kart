@@ -16,6 +16,7 @@ compile_commands.json
 supertuxkart-64
 make*.bat
 __pycache__
+mods/source/*.blend[0-9]*
 
 data/editor
 data/karts

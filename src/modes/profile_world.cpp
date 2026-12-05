@@ -22,8 +22,14 @@
 #include "graphics/camera/camera.hpp"
 #include "graphics/irr_driver.hpp"
 #include "karts/kart_with_stats.hpp"
+#include "karts/kart_properties.hpp"
 #include "karts/controller/controller.hpp"
 #include "tracks/track.hpp"
+#include "audio/sfx_manager.hpp"
+#include "config/stk_config.hpp"
+#include "items/attachment.hpp"
+#include "items/powerup.hpp"
+#include "karts/explosion_animation.hpp"
 
 #include <ISceneManager.h>
 #include <IVideoDriver.h>
@@ -35,6 +41,7 @@
 ProfileWorld::ProfileType ProfileWorld::m_profile_mode=PROFILE_NONE;
 int   ProfileWorld::m_num_laps    = 0;
 float ProfileWorld::m_time        = 0.0f;
+bool ProfileWorld::m_voice_audit_enabled = false;
 
 //-----------------------------------------------------------------------------
 /** The constructor sets the number of (local) players to 0, since only AI
@@ -57,6 +64,7 @@ ProfileWorld::ProfileWorld()
     m_num_transparent  = 0;
     m_num_trans_effect = 0;
     m_num_calls        = 0;
+    m_voice_audit = m_voice_audit_enabled;
 }   // ProfileWorld
 
 //-----------------------------------------------------------------------------
@@ -155,6 +163,7 @@ bool ProfileWorld::isRaceOver()
 void ProfileWorld::update(int ticks)
 {
     StandardRace::update(ticks);
+    if (m_voice_audit) updateVoiceAudit();
 
     m_frame_count++;
     video::IVideoDriver *driver = irr_driver->getVideoDriver();
@@ -168,6 +177,59 @@ void ProfileWorld::update(int ticks)
     m_num_trans_effect += attr->getAttributeAsInt("drawn_transparent_effect" );
 
 }   // update
+
+// ----------------------------------------------------------------------------
+// Exercise real ability/damage hooks, rotation and priority with sound enabled.
+// Use --profile-time=68 --kart-voice-audit with a voice-enabled camera kart.
+void ProfileWorld::updateVoiceAudit()
+{
+    if (m_voice_audit_step >= 17 || getTime() < 1.0f + 4.0f * m_voice_audit_step)
+        return;
+    AbstractKart* kart = m_karts.back().get();
+    const unsigned int step = m_voice_audit_step++;
+    auto ability = [kart](PowerupManager::PowerupType type)
+    {
+        kart->getControls().setLookBack(false);
+        kart->getPowerup()->set(type, 1);
+        kart->getPowerup()->use();
+    };
+    Log::info("VoiceAudit", "Step %u for %s (shoot clips %zu, audio %d)", step,
+        kart->getIdent().c_str(), kart->getKartProperties()->getCustomSfxFiles(SFXManager::CUSTOM_SHOOT).size(),
+        SFXManager::get()->sfxAllowed());
+    switch (step)
+    {
+    case 0:
+        irr_driver->requestScreenshot();
+        kart->playCustomSFX(SFXManager::CUSTOM_SHOOT);
+        kart->playCustomSFX(SFXManager::CUSTOM_SHOOT); // cooldown: must not repeat
+        break;
+    case 1: case 2: kart->playCustomSFX(SFXManager::CUSTOM_SHOOT); break;
+    case 3: ability(PowerupManager::POWERUP_BUBBLEGUM); break;
+    case 4: ability(PowerupManager::POWERUP_BOWLING); break;
+    case 5: ability(PowerupManager::POWERUP_CAKE); break;
+    case 6: ability(PowerupManager::POWERUP_RUBBERBALL); break;
+    case 7: ability(PowerupManager::POWERUP_SWATTER); break;
+    case 8: ability(PowerupManager::POWERUP_SWITCH); break;
+    case 9: ability(PowerupManager::POWERUP_ZIPPER); break;
+    case 10:
+        kart->setShieldTime(0);
+        ExplosionAnimation::create(kart);
+        break;
+    case 11: kart->blockViewWithPlunger(); break;
+    case 12: kart->setSquash(1.5f, 0.8f); break;
+    case 13: kart->getAttachment()->set(Attachment::ATTACH_ANVIL, stk_config->time2Ticks(1.5f)); break;
+    case 14:
+        kart->playCustomSFX(SFXManager::CUSTOM_WIN);
+        kart->playCustomSFX(SFXManager::CUSTOM_SHOOT); // result must take priority
+        break;
+    case 15: kart->playCustomSFX(SFXManager::CUSTOM_LOSE); break;
+    case 16:
+        kart->playCustomSFX(SFXManager::CUSTOM_SHOOT);
+        kart->playCustomSFX(SFXManager::CUSTOM_EXPLODE); // damage interrupts attack
+        kart->playCustomSFX(SFXManager::CUSTOM_WIN); // result interrupts damage
+        break;
+    }
+}
 
 //-----------------------------------------------------------------------------
 /** This function is called when the race is finished, but end-of-race

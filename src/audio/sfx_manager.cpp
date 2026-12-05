@@ -608,6 +608,19 @@ void SFXManager::loadSfx()
  *  \return        whether loading this sound effect was successful
 
 */
+const char* SFXManager::getCustomTagName(unsigned int type)
+{
+    static const char* tags[] = {
+        "horn", "crash", "win", "explode", "goo", "pass", "zipper", "name",
+        "attach", "shoot", "lose", "shield", "swatter", "plunger", "squash",
+        "switch", "bowling", "cake", "rubberball", "anvil", "parachute",
+        "nitro", "bubblegum"
+    };
+    static_assert(sizeof(tags) / sizeof(tags[0]) == NUM_CUSTOMS,
+                  "Every kart voice event needs an XML tag");
+    return type < NUM_CUSTOMS ? tags[type] : "unknown";
+}
+
 SFXBuffer* SFXManager::addSingleSfx(const std::string &sfx_name,
                                     const std::string &sfx_file,
                                     bool               positional,

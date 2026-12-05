@@ -136,6 +136,8 @@ void Attachment::set(AttachmentType type, int ticks,
     m_type             = type;
     m_ticks_left       = ticks;
     m_previous_owner   = current_kart;
+    if (ticks > 0 && (type == ATTACH_ANVIL || type == ATTACH_PARACHUTE || type == ATTACH_BOMB))
+        m_kart->playCustomSFX(SFXManager::CUSTOM_ATTACH);
     m_scaling_end_ticks = World::getWorld()->getTicksSinceStart() +
         stk_config->time2Ticks(0.7f);
 

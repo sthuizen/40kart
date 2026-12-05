@@ -94,7 +94,7 @@ private:
 
     // SFX files
     // ---------------
-    std::vector<int> m_custom_sfx_id;     /**< Vector of custom SFX ids */
+    std::vector<std::vector<std::string>> m_custom_sfx_files;
 
     // Display and gui
     // ---------------
@@ -288,8 +288,11 @@ public:
 
     // ------------------------------------------------------------------------
     /** Returns custom sound effects for this kart. */
-    const int          getCustomSfxId (int type)
-                                       const  {return m_custom_sfx_id[type];  }
+    const std::vector<std::string>& getCustomSfxFiles(unsigned int type) const
+    {
+        static const std::vector<std::string> empty;
+        return type < m_custom_sfx_files.size() ? m_custom_sfx_files[type] : empty;
+    }
 
     // ------------------------------------------------------------------------
     /** Returns the version of the .kart file. */
