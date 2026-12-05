@@ -39,6 +39,8 @@ private:
     /** In time based profiling only: time to run. */
     static float m_time;
     static bool m_voice_audit_enabled;
+    static float m_screenshot_interval;
+    float m_next_screenshot = 1.0f;
 
     /** Return value of real time at start of race. */
     unsigned int m_start_time;
@@ -92,6 +94,7 @@ public:
     static   void setProfileModeLaps(int laps);
     static void enableVoiceAudit() { m_voice_audit_enabled = true; }
     static bool isVoiceAuditEnabled() { return m_voice_audit_enabled; }
+    static void setScreenshotInterval(float seconds) { m_screenshot_interval = seconds; }
     // ------------------------------------------------------------------------
     /** Returns true if profile mode was selected. */
     static   bool isProfileMode() {return m_profile_mode!=PROFILE_NONE; }

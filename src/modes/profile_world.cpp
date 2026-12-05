@@ -42,6 +42,7 @@ ProfileWorld::ProfileType ProfileWorld::m_profile_mode=PROFILE_NONE;
 int   ProfileWorld::m_num_laps    = 0;
 float ProfileWorld::m_time        = 0.0f;
 bool ProfileWorld::m_voice_audit_enabled = false;
+float ProfileWorld::m_screenshot_interval = 0.0f;
 
 //-----------------------------------------------------------------------------
 /** The constructor sets the number of (local) players to 0, since only AI
@@ -164,6 +165,11 @@ void ProfileWorld::update(int ticks)
 {
     StandardRace::update(ticks);
     if (m_voice_audit) updateVoiceAudit();
+    if (m_screenshot_interval > 0.0f && getTime() >= m_next_screenshot)
+    {
+        irr_driver->requestScreenshot();
+        m_next_screenshot += m_screenshot_interval;
+    }
 
     m_frame_count++;
     video::IVideoDriver *driver = irr_driver->getVideoDriver();

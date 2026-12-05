@@ -1,0 +1,8 @@
+Macragge Motor Pool is a modified Lighthouse track for SuperTuxKart.
+Original Lighthouse: Jean-Manuel "samuncle" Clemencon, Marianne "Auria" Gagnon,
+and contributors; see the preserved upstream licenses.txt and STK asset credits.
+Upstream source: https://svn.code.sf.net/p/supertuxkart/code/stk-assets/tracks/lighthouse
+Original and modified track assets: Creative Commons Attribution-ShareAlike 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Modified scenery, procedural textures and scene dressing: sthuizen's kart mod.
+Warhammer/Ultramarines are Games Workshop properties. Unofficial fan project.

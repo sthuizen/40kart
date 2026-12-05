@@ -1,4 +1,4 @@
-# Ultramarine combat trike
+# Warhammer kart mod
 
 A very serious, full-sized Space Marine on an absurdly undersized three-wheeler.
 This is the first playable character for the light-hearted Warhammer kart mod.
@@ -10,12 +10,60 @@ This is the first playable character for the light-hearted Warhammer kart mod.
 From the repository root:
 
 ```bash
-./tools/mod/play.sh --kart=ultramarine_trike --track=lighthouse --race-now
+./tools/mod/play.sh --kart=ultramarine_trike --track=macragge_outpost --race-now
 ```
 
 Alternatively, start `play.sh` normally and select **Ultramarine** from the
 standard or **warhammer** kart group. The kart uses the existing heavy class,
-with a small engine sound. The standard weapons and tracks still apply.
+with a small engine sound. Select **Macragge Motor Pool** from the standard or
+**warhammer** track group to race on the themed course. The standard weapons
+still apply.
+
+## Macragge Motor Pool
+
+A light-hearted Ultramarines coastal training outpost, derived from **Around
+the Lighthouse**. Blue-and-gold checkpoint gates, chapter banners, hazard
+barriers, supply crates, bunkers and a beacon fortress dress the course. The
+road is plated steel, the lighthouse has chapter armour, and the rainy night
+has become a clear day. Signs include “Courage. Honour. Tiny wheels.” and
+“Mind the pauldrons”.
+
+![Macragge Motor Pool in game](previews/macragge-outpost-start.jpg)
+
+The original Lighthouse stays available. Its route mesh, collision geometry,
+quads, graph, lap checks and pickup locations are preserved in the derivative;
+the new props are non-colliding scenery outside the racing line. Forward and
+reverse races are supported, with three laps by default.
+
+Runtime assets: `data/tracks/macragge_outpost/`. Original prop models are in
+`mods/source/macragge_outpost.blend`, in separate labelled collections; editable
+texture SVGs are in `mods/source/macragge-outpost/`. Recreate them with:
+
+```bash
+./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_outpost.py
+python tools/mod/check_outpost.py
+```
+
+Regeneration replaces the runtime variant and the source Blender library; save
+manual edits separately. It reads the installed upstream Lighthouse assets and
+keeps the chosen preview from `mods/previews/macragge-outpost-cover.jpg`.
+The original CC-BY-SA 4.0 attribution is retained in `licenses.txt`, with
+additional credits in `MOD-CREDITS.txt`. The placement manifest records the
+original route hashes. This is an unofficial fan project.
+
+Validation: the native game loaded the graphical course and its custom props
+and textures. Four AI karts, including Ultramarine, finished a full lap in
+each direction, with zero rescues. The asset checker verifies unchanged route,
+collision, checks, pickups and original libraries, as well as prop textures,
+unique IDs and non-colliding scenery settings.
+
+For repeatable in-game captures, add `--profile-laps=1 --profile-screenshots=8`
+to a race command. Screenshots are saved under the project’s local
+`../.local/data/supertuxkart/screenshots/` folder. Profiling drives automatically
+and mutes audio.
+
+## Ultramarine combat trike
 
 The design includes blue power armour, gold shoulder trim, raised chapter and
 tactical markings, a backpack, red eye slits, chunky boots, a little saddle,

@@ -29,6 +29,9 @@ data/music
 data/sfx
 data/textures
 data/tracks
+!data/tracks/
+data/tracks/*
+!data/tracks/macragge_outpost/
 data/wip-tracks
 data/.svn
 

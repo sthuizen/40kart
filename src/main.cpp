@@ -624,6 +624,8 @@ void cmdLineHelp()
                               "laps.\n"
     "       --profile-time=n   Enable automatic driven profile mode for n "
                               "seconds.\n"
+    "       --profile-screenshots=n   Save an in-game screenshot every n "
+                              "seconds in profile mode.\n"
     "       --benchmark        Start Benchmark Mode, save results and exit.\n"
     "       --benchmark-file=file Specify which benchmark replay file to use.\n"
     "       --unlock-all       Permanently unlock all karts and tracks for testing.\n"
@@ -1847,6 +1849,9 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
         ProfileWorld::setProfileModeTime((float)n);
         RaceManager::get()->setNumLaps(999999); // profile end depends on time
     }   // --profile-time
+
+    if (CommandLine::has("--profile-screenshots", &n) && n > 0)
+        ProfileWorld::setScreenshotInterval(float(n));
 
     if(CommandLine::has("--history"))
     {
