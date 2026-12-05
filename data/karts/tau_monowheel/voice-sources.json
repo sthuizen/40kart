@@ -1,0 +1,330 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Tau Commander",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/tau-troops-commander",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "unit_complete-2",
+      "selection-1"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "unit_complete-2",
+      "selection-2"
+    ],
+    "lose": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "explode": [
+      "under_fire-1",
+      "under_fire-2",
+      "under_fire-3"
+    ],
+    "crash": [
+      "damage-2",
+      "damage-3",
+      "damage-4"
+    ],
+    "plunger": [
+      "under_fire-2",
+      "under_fire-3",
+      "under_fire-4"
+    ],
+    "squash": [
+      "damage-3",
+      "damage-4",
+      "damage-1"
+    ],
+    "goo": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "attach": [
+      "under_fire-1",
+      "under_fire-2",
+      "under_fire-3"
+    ],
+    "zipper": [
+      "move-1",
+      "move-2",
+      "move-3"
+    ],
+    "nitro": [
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "shield": [
+      "combat-1",
+      "combat-2",
+      "combat-3"
+    ],
+    "swatter": [
+      "attack-3",
+      "attack-4",
+      "attack-1"
+    ],
+    "switch": [
+      "selection-2",
+      "selection-3",
+      "selection-4"
+    ],
+    "bowling": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "cake": [
+      "attack-2",
+      "attack-3",
+      "attack-4"
+    ],
+    "rubberball": [
+      "attack-3",
+      "attack-4",
+      "attack-1"
+    ],
+    "anvil": [
+      "combat-1",
+      "combat-2",
+      "combat-3"
+    ],
+    "parachute": [
+      "combat-2",
+      "combat-3",
+      "combat-4"
+    ],
+    "bubblegum": [
+      "combat-3",
+      "combat-4",
+      "combat-1"
+    ],
+    "pass": [
+      "move-3",
+      "move-4",
+      "move-1"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "a3060c0d1cf8f4303c56baa31e7bed649df9ac43f81e997ae628ad5c8f457e7b",
+      "duration_seconds": 2.296
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "73e22346d1c6e71b0bfdc30bb727d81d70d81ac0489f9fc7262c77f3bfc699c1",
+      "duration_seconds": 1.693
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "02015f3847fe65d22f885b4e8a110672901783211d82c1d1f56b54443381942c",
+      "duration_seconds": 2.369
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/attack-4.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "23dec15459a9bb437c9232f7f332e5fe1694724b65ffa1efe457cd1d31b7b349",
+      "duration_seconds": 1.557
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "d65b6363bfdf374caced47e4df5b3d243ade321ee9b94f480a1ba2713a66e6ce",
+      "duration_seconds": 2.411
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "5fa01113b9fd738bc0494cebcd1951ff82a59d83fdf3665fb65b64f9ebd02d70",
+      "duration_seconds": 2.933
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "3ded78584ab16b4586f0067858c8ad9c9949714250e358ff3bfad0c51ecdf6dc",
+      "duration_seconds": 3.6
+    },
+    {
+      "file": "voices/combat-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/combat-4.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "fc110602cf68f0d6fd5660499dd98f13ae306ce275cb4d627d4d1c6088557c19",
+      "duration_seconds": 1.704
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/damage-1.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "63a4882040ba34da28446a9f7922737f9fc4cd2aa7b80b25ea3ba7211e68ae04",
+      "duration_seconds": 0.611
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "ba71bd5579b104d08e39a8ac3091aaf8b85112b163afbdcb8de76194be708d7d",
+      "duration_seconds": 0.825
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "1091cef41ac8189c225884933224ce4fcafbe05926f64dc7b846bb80e6d6ce8f",
+      "duration_seconds": 0.576
+    },
+    {
+      "file": "voices/damage-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/damage-4.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "8946dbe6f797667d5d90e15d5e40ba648619cd14367b1161ec557b57120ffff5",
+      "duration_seconds": 0.712
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "b5a9ea12d785b199879da02cbcf79b703b9b5b83775208d499b487b69c40f5c4",
+      "duration_seconds": 2.748
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/morale-2.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "659226d14ab08c6331184d49ac5c23c97c584fa21a509e7f6f492d477a2b9e1a",
+      "duration_seconds": 2.016
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/morale-3.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "3407cd5e32f76ddd99d1db0a108fc93123746aed1b6a9c5f374062b66850c399",
+      "duration_seconds": 4.3
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "d292047fbe0b7c1f1823d7180116e13c18a3176219c642a6c4af06452c5a34ce",
+      "duration_seconds": 2.424
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "0039ae1c49e9ab68d4e8a6d2cb5ec52f24beb947e7a5bd71f394596f0c78619b",
+      "duration_seconds": 2.561
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "b98fd18744375200ab61477669a0f3caf029efb09b4ad88ffbde38a732c37938",
+      "duration_seconds": 2.229
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "28aec855afc9c6f72638d56a2529dda8fa08f24b7ce61a000dba0ee38e69bba5",
+      "duration_seconds": 2.391
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "eba0f07b98925a7416f31de2f97940736e763a5a9c0c79e14b8ad1370f8b495c",
+      "duration_seconds": 2.736
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "741273a2916791635abf6ffe8e3418a23c8cf68f1bbbd6bb1bb7f35e0ced6b11",
+      "duration_seconds": 2.793
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "608086eeac182ad0cceb6612ef1a18f613d8bc8d0bec2eb71cfb5fbf0261ec2b",
+      "duration_seconds": 2.195
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "1c03568ae9217dfae11c0dc0b232e1c1f3417b7a12036d30d21a554c608e1a11",
+      "duration_seconds": 3.9
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "b7e78e13ad0863a75d9cd64ea3ab069218abebc2eed3c7c9748d8f7b9e732a15",
+      "duration_seconds": 2.538
+    },
+    {
+      "file": "voices/under_fire-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/under_fire-2.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "56c83a6e97f53746dedde6c35109c5a5e09230062bde4c7d09dadaeb66ecd826",
+      "duration_seconds": 2.508
+    },
+    {
+      "file": "voices/under_fire-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/under_fire-3.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "e35ed151dd9d79bc20a3135df8f9d4388259083e2f587e304585238501c44751",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/under_fire-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/under_fire-4.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "d9e11fc153cc6f4f9683fbd720f97da1ea1e1b17d480312c490cdf5396733c0f",
+      "duration_seconds": 2.667
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "bbd03d7be9325c4414b77ff2933f336b7b3e4a6261a5c07a46cebda3a6935099",
+      "duration_seconds": 1.857
+    },
+    {
+      "file": "voices/unit_complete-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/tau-troops-commander/unit_complete-2.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "c92e4555fdfacef42aa38b091b48a193f4d64cc3a2fb7cdba459d9b588dc1a23",
+      "duration_seconds": 2.584
+    }
+  ]
+}

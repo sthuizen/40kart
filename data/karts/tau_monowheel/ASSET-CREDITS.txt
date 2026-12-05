@@ -1,0 +1,3 @@
+Tau Commander on a deliberately undersized vehicle. Original procedural model, rig, textures and SVG portrait for sthuizen's unofficial fan mod.
+Visual assets: CC-BY-SA 4.0. Warhammer properties belong to Games Workshop.
+Third-party game audio is documented separately in voice-sources.json; it is not GPL/CC audio.

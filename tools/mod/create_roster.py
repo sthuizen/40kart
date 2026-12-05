@@ -314,7 +314,8 @@ def build(kart_id,display_name,weight,primary,make):
             shader.inputs["Emission Color"].default_value=(*c,1)
             shader.inputs["Emission Strength"].default_value=.45
         materials[name]=(mat,i)
-    make()
+    extras=make() or {}
+    wheel_centers.update(extras.get("wheel_centers",{}))
     if kart_id=="ork_scrapbuggy":
         for name,center in wheel_centers.items(): make_wheel(name,center)
     # All racers share the proven seven-bone animation contract, with their
@@ -375,6 +376,8 @@ def build(kart_id,display_name,weight,primary,make):
         select(objects)
         bpy.ops.screen.spm_export(filepath=str(out/("wheel_"+name+".spm")),selection_type="selected",export_tangent=False)
         for obj in objects: obj.location+=center
+    if extras.get("export_motion"):
+        extras["export_motion"](out)
     root=ET.Element("kart",{"name":display_name,"version":"3","model-file":kart_id+".spm","icon-file":"icon.png","minimap-icon-file":"minimap.png","shadow-file":"shadow.png","type":weight,"groups":"standard warhammer","rgb":" ".join(map(str,COLORS[primary]))})
     ET.SubElement(root,"sounds",engine="large" if weight=="heavy" else "small")
     ET.SubElement(root,"voices",file="voices.xml")
@@ -384,6 +387,10 @@ def build(kart_id,display_name,weight,primary,make):
         props={"position":" ".join(f"{v*SCALE:.6f}" for v in (center[0],center[2],center[1])),"min-suspension":"-0.0315","max-suspension":"0.09"}
         if wheels[name]: props["model"]="wheel_"+name+".spm"
         ET.SubElement(wn,name.replace("_","-"),props)
+    if extras.get("speed_objects"):
+        motion=ET.SubElement(root,"speed-weighted-objects")
+        for props in extras["speed_objects"]:
+            ET.SubElement(motion,"object",{"position":"0 0 0","rotation":"0 0 0","scale":"1 1 1","bone":"Chassis",**props})
     nitro=ET.SubElement(root,"nitro-emitter")
     for side,label in ((-1,"a"),(1,"b")):
         ET.SubElement(nitro,"nitro-emitter-"+label,position=f"{side*.17*SCALE:.4f} {SCALE*.42:.4f} {-SCALE*.55:.4f}")
@@ -430,7 +437,8 @@ def build(kart_id,display_name,weight,primary,make):
     camera.data.type="ORTHO"
     camera.data.ortho_scale=1.25
     scene.camera=camera
-    for suffix,location in (("",(-1.7,2.6,1.5)),("-rear",(1.7,-2.6,1.5))):
+    for suffix,location in (("",extras.get("camera_front",(-1.7,2.6,1.5))),
+                            ("-rear",extras.get("camera_rear",(1.7,-2.6,1.5)))):
         camera.location=location
         camera.rotation_euler=(Vector((0,0,.47))-camera.location).to_track_quat("-Z","Y").to_euler()
         scene.render.filepath=str(PREVIEW/(kart_id+suffix+".png"))

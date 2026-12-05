@@ -1,7 +1,7 @@
 # Warhammer kart mod
 
 A light-hearted faction racer: oversized drivers on absurdly undersized vehicles.
-An Ultramarine, Ork Warboss, Eldar Farseer and Necron Overlord are playable.
+Eight factions are playable, each with an oversized driver and a tiny vehicle.
 
 ![Ultramarine on his tiny combat trike](previews/ultramarine-trike.png)
 
@@ -22,48 +22,71 @@ their HUD art use the 40K arsenal described below.
 
 ![Ork, Eldar and Necron on their tiny vehicles](previews/warhammer-roster.png)
 
+![Chaos, Tau, Imperial Guard and Sisters of Battle](previews/four-more-factions.png)
+
 | Driver | Tiny vehicle | Existing handling class | Voice bank |
 | --- | --- | --- | --- |
 | Ultramarine | Combat trike | Heavy | 36 Space Marine Sergeant clips |
 | Ork Warboss | Checkered red scrap buggy, toothy bumper, four chunky tyres | Heavy | 42 Warboss clips |
 | Eldar Farseer | Wraithbone grav-bike, swept wings and jade spirit stones | Light | 53 Farseer clips |
 | Necron Overlord | Crescent command skimmer with green power conduits | Medium | 8 Necron Lord mechanical responses |
+| Chaos Lord | Spiked mini-dozer with moving track cleats | Heavy | 31 Chaos Lord clips |
+| Tau Commander | Gyroscopic monowheel with energy stabilisers | Light | 29 Commander clips |
+| Guard Commissar | Two-legged miniature scout walker | Medium | 34 Commissar clips |
+| Sister Canoness | Cathedral scooter with a stained-glass sidecar | Medium | 28 Canoness clips |
 
-The three new drivers are .923, .972 and .947 units high, close to the Marine's
-.926. Each has its own original model, flat 128px outlined portrait, matching
+Drivers range from .923 to .974 units high, close to the Marine's .926.
+Each has its own original model, flat 128px outlined portrait, matching
 minimap icon, seven-bone rig, steering lean, victory gesture, disappointed nod
-and jump pose. The Ork's wheels turn independently. Both hover vehicles have
-four invisible physical wheel contacts and visibly float above the road.
+and jump pose. Wheels turn independently; hover vehicles use invisible physical
+contacts. The newer vehicles add moving track plates (24 weighted bones), a
+rotating monowheel, an alternating walker gait (four bones), and a three-wheel
+sidecar layout. Tracks and walking animation follow speed and stop at rest.
 
 [Four-faction race and leaderboard portraits](previews/four-factions-in-game.jpg)
 
-Race all four factions with any one under player control:
+[Eight-racer field, walker and leaderboard portraits](previews/eight-factions-in-game.jpg)
+
+Race all eight factions with any one under player control:
 
 ```bash
 ./tools/mod/race_factions.sh ork_scrapbuggy
 ./tools/mod/race_factions.sh eldar_gravbike
 ./tools/mod/race_factions.sh necron_skimmer
+./tools/mod/race_factions.sh chaos_minidozer
+./tools/mod/race_factions.sh tau_monowheel
+./tools/mod/race_factions.sh guard_scoutwalker
+./tools/mod/race_factions.sh sister_sidecar
 ```
 
 Local shortcuts **Play Ork**, **Play Eldar**, **Play Necron** and **Play Macragge**
-are in the workspace's `warhammer-kart/` folder. Their app-launcher entries begin
+plus **Play Chaos**, **Play Tau**, **Play Guard** and **Play Sisters** are in the
+workspace's `warhammer-kart/` folder. Their app-launcher entries begin
 with **Warhammer Kart**. Each starts a normal three-lap Macragge race against the
-other three factions. Player voice preferences, including the independent Voice
+other seven factions. Player voice preferences, including the independent Voice
 volume control, apply normally.
 
 Faction recordings are from the public Dawn of War catalogs for the
 [Ork Warboss](https://www.rtsmuseum.com/dow/en/units/orks-troops-warboss),
 [Eldar Farseer](https://www.rtsmuseum.com/dow/en/units/eldar-troops-farseer), and
-[Necron Lord](https://www.rtsmuseum.com/dow/en/units/necrons-troops-necron_lord).
+[Necron Lord](https://www.rtsmuseum.com/dow/en/units/necrons-troops-necron_lord),
+[Chaos Lord](https://www.rtsmuseum.com/dow/en/units/chaos-troops-chaos_lord),
+[Tau Commander](https://www.rtsmuseum.com/dow/en/units/tau-troops-commander),
+[Commissar](https://www.rtsmuseum.com/dow/en/units/imperial_guard-troops-commissar), and
+[Canoness](https://www.rtsmuseum.com/dow/en/units/sisters-troops-canoness).
 Each driver has 23 event banks with rotating choices: attack/charge responses
 for abilities, movement for boosts, damage/under-fire for hits, morale for losses,
 and ready/confident command responses for wins. Necron sounds are the original
 non-verbal mechanical responses. No synthesized or cloned speech is used.
+The four-faction expansion adds 122 distinct recordings, leading fast gameplay
+banks with shorter responses while retaining longer alternatives in rotation.
+The Canoness uses damage reactions for setbacks because her catalog has no
+morale/under-fire category. The full eight-racer roster has 261 recordings.
 The catalog URL, original URL, source hash, processing and event mapping are
 recorded in each kart's `voice-sources.json`; third-party audio is separately
 attributed and is not covered by the code or original-art licenses.
 
-New model sources are `mods/source/{ork_scrapbuggy,eldar_gravbike,necron_skimmer}.blend`,
+Model sources are `mods/source/<kart_id>.blend` for each driver,
 with matching `-icon.svg` portraits. Each source contains labelled mesh pieces,
 palette materials, rig and animation markers; studio floor/lights/camera must
 not be exported. Recreate the assets and fetch/cache their recordings with:
@@ -75,19 +98,36 @@ python tools/mod/fetch_roster_voices.py
 python tools/mod/check_roster.py
 ```
 
+Generate only the four additional factions (leaves the earlier art intact):
+
+```bash
+./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_more_factions.py
+python tools/mod/fetch_roster_voices.py --expansion
+python tools/mod/check_roster.py --expansion
+python tools/mod/check_vehicle_motion.py
+```
+
+The art generator also accepts `-- --only sister_sidecar` (or another expansion
+ID). The motion checker reads native SPM skin weights and animation records,
+verifying moving transforms and clean 25-frame loops. The official Blender
+SPM importer currently imports geometry without reconstructing animation rigs.
+
 Generation overwrites these original source scenes and generated runtime art;
 save manual edits separately. All meshes and icons are authored procedurally,
 without downloaded commercial models. The voice fetcher supports `--only` with
 any new kart ID and caches original downloads outside the repository.
 
-Validation includes forward and reverse four-faction races with zero rescues,
+Validation includes forward and reverse eight-faction races with zero rescues,
 graphical inspection, and a separate live audio audit for each driver. Audits
 use two racers so homing weapons have a target, with random inventory and nitro
-use disabled to keep the scripted cues reproducible. With
+use disabled and the auditioned driver parked between scripted animations. With
 effects muted and Voice volume at 80%, actual OpenAL WAV captures verify audible
 output, rotating attacks, duplicate suppression, ability and damage responses,
 and result > damage > attack priority. Run `python tools/mod/audit_roster_voices.py`
 (or add `--only` and a kart ID), then `python tools/mod/check_roster.py --live`.
+Use `--expansion --jobs 2` on the audio runner and `--expansion --live` on the
+checker to check only the four additional racers.
 These use isolated test profiles and the silent OpenAL wave backend; the logs
 and captures stay under `../logs/` and `../.local/`.
 

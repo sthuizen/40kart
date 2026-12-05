@@ -1,4 +1,4 @@
-"""Fetch documented Dawn of War faction responses for the three new racers.
+"""Fetch documented Dawn of War responses for the faction racers.
 
 Original third-party recordings remain separate from the code/art licenses.
 Category-based mappings use attack/charge for abilities, damage/under-fire for
@@ -20,6 +20,10 @@ FACTIONS={
     "ork_scrapbuggy":("orks-troops-warboss","Ork Warboss"),
     "eldar_gravbike":("eldar-troops-farseer","Eldar Farseer"),
     "necron_skimmer":("necrons-troops-necron_lord","Necron Lord mechanical responses"),
+    "chaos_minidozer":("chaos-troops-chaos_lord","Chaos Lord"),
+    "tau_monowheel":("tau-troops-commander","Tau Commander"),
+    "guard_scoutwalker":("imperial_guard-troops-commissar","Imperial Guard Commissar"),
+    "sister_sidecar":("sisters-troops-canoness","Sisters of Battle Canoness"),
 }
 
 ORK={
@@ -87,6 +91,35 @@ NECRON={
     "bubblegum":["selection-1","combat-1"],"pass":["move-1","selection-1"],
 }
 BANKS={"ork_scrapbuggy":ORK,"eldar_gravbike":ELDAR,"necron_skimmer":NECRON}
+EXPANSION=("chaos_minidozer","tau_monowheel","guard_scoutwalker","sister_sidecar")
+COUNTS={
+    "chaos_minidozer":dict(selection=6,unit_complete=1,move=4,attack=3,charge=3,combat=9,under_fire=2,damage=3,morale=4),
+    "tau_monowheel":dict(selection=4,unit_complete=2,move=4,attack=4,charge=0,combat=4,under_fire=4,damage=4,morale=3),
+    "guard_scoutwalker":dict(selection=4,unit_complete=1,move=5,attack=4,charge=2,combat=9,under_fire=3,damage=5,morale=3),
+    "sister_sidecar":dict(selection=4,unit_complete=1,move=4,attack=4,charge=0,combat=11,under_fire=0,damage=8,morale=0),
+}
+def faction_banks(counts):
+    def pool(category,offset=0):
+        n=counts.get(category,0)
+        return [f"{category}-{(offset+i)%n+1}" for i in range(min(n,3))] if n else []
+    def choices(*groups): return list(dict.fromkeys(x for group in groups for x in group))[:3]
+    hurt=pool("under_fire") or pool("damage")
+    morale=pool("morale") or pool("damage",4)
+    charge=pool("charge") or pool("attack",2)
+    return {
+        "horn":pool("selection")[:2],"name":choices(pool("unit_complete"),pool("selection")),
+        "shoot":pool("attack"),"win":choices(pool("unit_complete"),pool("selection",1)),"lose":morale,
+        "explode":choices(hurt,pool("damage")),"crash":pool("damage",1),
+        "plunger":choices(pool("under_fire",1),pool("damage",2),morale),
+        "squash":choices(pool("damage",2),morale),"goo":choices(morale,pool("damage",1)),
+        "attach":choices(hurt,pool("damage",3)),"zipper":pool("move"),"nitro":choices(pool("move",1),charge),
+        "shield":choices(pool("combat"),pool("selection",3)),"swatter":choices(charge,pool("attack",2)),
+        "switch":choices(pool("selection",1),pool("combat",4)),"bowling":choices(pool("attack"),pool("combat",1)),
+        "cake":choices(pool("attack",1),pool("combat",2)),"rubberball":choices(pool("attack",2),pool("combat",3)),
+        "anvil":choices(pool("combat",4),pool("attack")),"parachute":choices(pool("combat",5),pool("attack",1)),
+        "bubblegum":choices(pool("combat",6),pool("attack",2)),"pass":choices(pool("move",2),pool("selection",2)),
+    }
+for kart,counts in COUNTS.items(): BANKS[kart]=faction_banks(counts)
 
 def build(kart_id):
     unit,character=FACTIONS[kart_id]
@@ -122,6 +155,13 @@ def build(kart_id):
                 "source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),"duration_seconds":round(duration,3)}
     names=sorted({name for bank in banks.values() for name in bank})
     with ThreadPoolExecutor(max_workers=4) as pool: sources=list(pool.map(clip,names))
+    if kart_id in EXPANSION:
+        # Lead rapid gameplay cues with a short response; keep longer variants
+        # in rotation, and leave introductions and results in authored order.
+        durations={s["file"][7:-4]:s["duration_seconds"] for s in sources}
+        banks={event:sorted(clips,key=lambda c:durations[c]>3.8)
+               if event not in ("horn","name","win","lose") else clips
+               for event,clips in banks.items()}
     root=ET.Element("voices")
     for event,names in banks.items():
         node=ET.SubElement(root,event)
@@ -141,5 +181,6 @@ def build(kart_id):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--only",choices=list(FACTIONS))
+    parser.add_argument("--expansion",action="store_true",help="Fetch only the four additional factions")
     args=parser.parse_args()
-    for kart in ([args.only] if args.only else list(FACTIONS)): build(kart)
+    for kart in ([args.only] if args.only else EXPANSION if args.expansion else list(FACTIONS)): build(kart)

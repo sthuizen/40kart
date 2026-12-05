@@ -26,6 +26,10 @@ data/karts/*
 !data/karts/ork_scrapbuggy/
 !data/karts/eldar_gravbike/
 !data/karts/necron_skimmer/
+!data/karts/chaos_minidozer/
+!data/karts/tau_monowheel/
+!data/karts/guard_scoutwalker/
+!data/karts/sister_sidecar/
 data/library
 data/models
 data/music

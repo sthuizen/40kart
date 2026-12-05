@@ -173,6 +173,14 @@ void ProfileWorld::update(int ticks)
             kart->getPowerup()->set(PowerupManager::POWERUP_NOTHING, 0);
             kart->setEnergy(0.0f);
         }
+        // Park the auditioned driver between scripted animations. Otherwise
+        // a normal racing collision can legitimately suppress the next cue.
+        AbstractKart* actor = m_karts.back().get();
+        if (!actor->getKartAnimation())
+        {
+            actor->getBody()->setLinearVelocity(Vec3(0, 0, 0));
+            actor->getBody()->setAngularVelocity(Vec3(0, 0, 0));
+        }
     }
     StandardRace::update(ticks);
     if (m_voice_audit) updateVoiceAudit();

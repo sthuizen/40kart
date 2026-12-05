@@ -1,0 +1,365 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Imperial Guard Commissar",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/imperial_guard-troops-commissar",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "selection-1",
+      "selection-2"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "selection-2",
+      "selection-3"
+    ],
+    "lose": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "explode": [
+      "under_fire-2",
+      "under_fire-3",
+      "under_fire-1"
+    ],
+    "crash": [
+      "damage-2",
+      "damage-3",
+      "damage-4"
+    ],
+    "plunger": [
+      "under_fire-2",
+      "under_fire-3",
+      "under_fire-1"
+    ],
+    "squash": [
+      "damage-3",
+      "damage-4",
+      "damage-5"
+    ],
+    "goo": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "attach": [
+      "under_fire-2",
+      "under_fire-3",
+      "under_fire-1"
+    ],
+    "zipper": [
+      "move-1",
+      "move-2",
+      "move-3"
+    ],
+    "nitro": [
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "shield": [
+      "combat-1",
+      "combat-2",
+      "combat-3"
+    ],
+    "swatter": [
+      "charge-1",
+      "attack-3",
+      "charge-2"
+    ],
+    "switch": [
+      "selection-2",
+      "selection-3",
+      "selection-4"
+    ],
+    "bowling": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "cake": [
+      "attack-2",
+      "attack-3",
+      "attack-4"
+    ],
+    "rubberball": [
+      "attack-3",
+      "attack-4",
+      "attack-1"
+    ],
+    "anvil": [
+      "combat-5",
+      "combat-6",
+      "combat-7"
+    ],
+    "parachute": [
+      "combat-6",
+      "combat-7",
+      "combat-8"
+    ],
+    "bubblegum": [
+      "combat-7",
+      "combat-8",
+      "combat-9"
+    ],
+    "pass": [
+      "move-3",
+      "move-4",
+      "move-5"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "e6c9fe288c54a480d8cc0a9fdc049aa91911cb6e99d0bc992b62ba40edcfa130",
+      "duration_seconds": 2.139
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "da3fcbf77fa2f570d15aa3ad69f46e2372f841ec5adb62ff5797ad6280272b2f",
+      "duration_seconds": 1.074
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "71bf75145d76501bdf6471316c8d0a906c77992c68ca4e6c24f94f08026c4598",
+      "duration_seconds": 2.059
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/attack-4.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "95189a8a9aebc8bc75c593edf6fd7cd6ad818595be8823794b9b94af560eb26f",
+      "duration_seconds": 2.058
+    },
+    {
+      "file": "voices/charge-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/charge-1.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "928577d9a41aa218b26575dc2be1596287f7dc91d9a715cb397ab10b861e4124",
+      "duration_seconds": 2.948
+    },
+    {
+      "file": "voices/charge-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/charge-2.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "7c40540dd2926ca92e3643e54399e6e66f00dcbacaac9af565431681ddee4fcd",
+      "duration_seconds": 4.5
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "2592393a1103cbaef5ebdf1da4f4be150f01a1b701b994c80f1536a6ea6e1160",
+      "duration_seconds": 2.545
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "bca5402ee817043c28931a9ed48f6dcf8f34b70b7f9de7a5ec7d7d4219abbb30",
+      "duration_seconds": 1.668
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "fe8f0f6d86fe475ac7676ec18c9b2257f322a39cec7c05a58a3f9def3d7c437e",
+      "duration_seconds": 2.593
+    },
+    {
+      "file": "voices/combat-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-5.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "be9218fec951566b1d086b9ed0f23bdfd723dfa2821c62dc78f5b5fbf04560a1",
+      "duration_seconds": 0.827
+    },
+    {
+      "file": "voices/combat-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-6.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "8c1e6f39c8ff64bb9147335808e4d2f88c26ee634c788df17cb2da43437f51e1",
+      "duration_seconds": 1.187
+    },
+    {
+      "file": "voices/combat-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-7.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "fc47c34e4b3d9db2dc21c3ded9fe7eadd7ce283479ef165dba3303c4910beef0",
+      "duration_seconds": 1.437
+    },
+    {
+      "file": "voices/combat-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-8.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "1da539c60238f5c0c57927a5c4fa37963056dd87df6a982a010096d1006dca53",
+      "duration_seconds": 0.623
+    },
+    {
+      "file": "voices/combat-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/combat-9.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "b4945dfefbb764d43a6276bb4fbdd18419387e257879532eb1da0e57c02814c8",
+      "duration_seconds": 1.92
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "ccffa3596dcb7c1b71ff8fc97d88e024cb8d8708b5ca9d1c1164eea4f2769d43",
+      "duration_seconds": 0.92
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "1b265991ed6b80db60a9503c3334c4de0a212537959f3c4c9f0bb800ef894eaa",
+      "duration_seconds": 0.817
+    },
+    {
+      "file": "voices/damage-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/damage-4.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "93773a8f69b0f4344cc83f31af2dc0ac53ec8003dce5d858e2d0542cebef7dea",
+      "duration_seconds": 0.479
+    },
+    {
+      "file": "voices/damage-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/damage-5.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "d65811d6212ca629e1e705041e752f0a099c2aecce5cf6f769e9838b00110bc2",
+      "duration_seconds": 0.642
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "5a6cc415568338a512e3d9be80b54605d6a4f8cfcf33281fd659b1780424108b",
+      "duration_seconds": 3.1
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/morale-2.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "e26e8884e1a1d9641e582c1bf76acdfa3d88ac22fba790fb08039302da932393",
+      "duration_seconds": 2.518
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/morale-3.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "e8711c809f5d4e6a63812dc2b9e5b04cf8c757547681a497615010189b85bac6",
+      "duration_seconds": 2.3
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "53e68cf800f4403080c47a95e482f15ed486e1d17e6eea963242649c5ac3ee4e",
+      "duration_seconds": 2.06
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "e8a5cff023443e4fc91d7ccd5dd06db7a23c155366bf3a48a4fc2c89a9e0ad9b",
+      "duration_seconds": 2.06
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "7f60ee11d9d19e07884c6a23ec0a6bf8fbcd88bd22044f5285f8a33af078906a",
+      "duration_seconds": 1.591
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "e57e1b355e4d7091ad15dc329712b310151ce72d55224f950188bbb880cc3b1d",
+      "duration_seconds": 1.512
+    },
+    {
+      "file": "voices/move-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/move-5.mp3",
+      "catalog_event": "move",
+      "source_sha256": "1fc3ff6ffdbbe3afbe475a9f385b351653f9492eb1dc158489f062ce1e492a01",
+      "duration_seconds": 1.955
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "5c8a2eb69694130485cad8332edaf9c78086d8875b6b2f16c5b78a96fedb478c",
+      "duration_seconds": 1.875
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "30970e4a44ea58649e85f7f9eb5efc3b89cfd0cefb8faae10b8426672448c970",
+      "duration_seconds": 2.416
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "7a60f58d0affcab8e89bd34a15b6726fdf6e6632a8e4b48ad0994a02ff980990",
+      "duration_seconds": 1.071
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "98fc3f3a8badc5f33d9315b4cdf0eac041926a68e2dae02ad431fd8162f162ec",
+      "duration_seconds": 2.289
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "738b2aa2443a3555de421155affd6de28941aaa2cc1dc324e4b5244fecb8eadc",
+      "duration_seconds": 3.9
+    },
+    {
+      "file": "voices/under_fire-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/under_fire-2.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "2b0608b0db95998cef4bce1b358c2243af98b679264369bac86cb660d2012b7b",
+      "duration_seconds": 2.108
+    },
+    {
+      "file": "voices/under_fire-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/under_fire-3.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "83ac617ee319c3bb5821c3e7bdca46ac43461ef040e5047618cd2274eab28a08",
+      "duration_seconds": 2.611
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/imperial_guard-troops-commissar/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "167b5b6284988ea81ba7ca760be9edce41b1ff46ac762446eb017c2ea3cbcedc",
+      "duration_seconds": 3.4
+    }
+  ]
+}

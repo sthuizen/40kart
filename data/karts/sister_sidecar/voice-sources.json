@@ -1,0 +1,323 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Sisters of Battle Canoness",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/sisters-troops-canoness",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "selection-1",
+      "selection-2"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "selection-2",
+      "selection-3"
+    ],
+    "lose": [
+      "damage-5",
+      "damage-6",
+      "damage-7"
+    ],
+    "explode": [
+      "damage-1",
+      "damage-2",
+      "damage-3"
+    ],
+    "crash": [
+      "damage-2",
+      "damage-3",
+      "damage-4"
+    ],
+    "plunger": [
+      "damage-3",
+      "damage-4",
+      "damage-5"
+    ],
+    "squash": [
+      "damage-3",
+      "damage-4",
+      "damage-5"
+    ],
+    "goo": [
+      "damage-5",
+      "damage-6",
+      "damage-7"
+    ],
+    "attach": [
+      "damage-1",
+      "damage-2",
+      "damage-3"
+    ],
+    "zipper": [
+      "move-1",
+      "move-2",
+      "move-3"
+    ],
+    "nitro": [
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "shield": [
+      "combat-1",
+      "combat-2",
+      "combat-3"
+    ],
+    "swatter": [
+      "attack-3",
+      "attack-4",
+      "attack-1"
+    ],
+    "switch": [
+      "selection-2",
+      "selection-3",
+      "selection-4"
+    ],
+    "bowling": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "cake": [
+      "attack-2",
+      "attack-3",
+      "attack-4"
+    ],
+    "rubberball": [
+      "attack-3",
+      "attack-4",
+      "attack-1"
+    ],
+    "anvil": [
+      "combat-5",
+      "combat-6",
+      "combat-7"
+    ],
+    "parachute": [
+      "combat-6",
+      "combat-7",
+      "combat-8"
+    ],
+    "bubblegum": [
+      "combat-7",
+      "combat-8",
+      "combat-9"
+    ],
+    "pass": [
+      "move-3",
+      "move-4",
+      "move-1"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "3a0e98f589304689b145b352fe1259bd044d662a624c588cfccfd9be746074f5",
+      "duration_seconds": 1.948
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "900ca811605754cd0ed84517d9ec3aa34fdd0d69cc342ec9acb5284d186b0c8a",
+      "duration_seconds": 1.75
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "16696db8111d7bce9c4d9b4ace7954484da46ccc5455875452e0e486c9c5fe1c",
+      "duration_seconds": 2.031
+    },
+    {
+      "file": "voices/attack-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/attack-4.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "0325fa2274fc2b09f8a9d3a5a2d7f3f10e26e9860ec0ea66771ee8f7df8cc39b",
+      "duration_seconds": 2.481
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "094ee4abd9bc08bd9734adc05664c188c782dd4d31751895d9e70dd8e8844589",
+      "duration_seconds": 2.752
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "1daac75fb8355f77c36fd82dcf3191fab48ca09b36b76119da798111ec5bd749",
+      "duration_seconds": 1.495
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "d54aa1106a6d2cf894e1ebf9fb265de23929a1ef47e10cd6a66efdf8e1d00b01",
+      "duration_seconds": 4.2
+    },
+    {
+      "file": "voices/combat-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-5.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "8d1f72353877a6b67368ec3361d3f9c12b217013bb1cc24c95b2be63b164706c",
+      "duration_seconds": 0.749
+    },
+    {
+      "file": "voices/combat-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-6.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "911a21cc71e69dab2e7569a380937de5623b89a49259bea362c4ec69494df6f6",
+      "duration_seconds": 1.01
+    },
+    {
+      "file": "voices/combat-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-7.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "12072685b26068675a1eb95338a41642e52c38255030804dc149a072e6e7c317",
+      "duration_seconds": 0.816
+    },
+    {
+      "file": "voices/combat-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-8.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "722f47203d133ed47e0a585883913078462d79c79ab2a6bf155d56bc14e1900b",
+      "duration_seconds": 0.874
+    },
+    {
+      "file": "voices/combat-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/combat-9.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "e5db6924d52acee5023225ebea8b28ed23ac25bbf7a820feaed4d4a354b69b8a",
+      "duration_seconds": 1.141
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-1.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "d9878e0946a0019dbd8d069c468b5874fce6b490f4df403b1d6d2e36c9dc74f9",
+      "duration_seconds": 0.773
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "2778fc8b5ebe074c1b2c2a4c7c9caa572505eeb6f5904271f6730aa532d3b9a6",
+      "duration_seconds": 0.749
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "54f81b545cf05ae2f2bbed361d472d20139d2d9691d22a16c77c8da3d376ce7f",
+      "duration_seconds": 1.01
+    },
+    {
+      "file": "voices/damage-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-4.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "f079914af3401a254ab1cd67ce51d10ba276be328277bd6e78faf7e88d85a91d",
+      "duration_seconds": 0.816
+    },
+    {
+      "file": "voices/damage-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-5.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "3783d640ed06b82518a82c260630e3c38fce3deeb9b4edb0d44da9824ef49e3c",
+      "duration_seconds": 0.874
+    },
+    {
+      "file": "voices/damage-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-6.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "3d8b3d43f7d9eba5beaffa5aee2b202267a20113956778178973a40ecc27d600",
+      "duration_seconds": 1.141
+    },
+    {
+      "file": "voices/damage-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/damage-7.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "acd86189a6091dc714ef3abf2db2e02646bb28ee2fd03aeb2ef7db886b84a81b",
+      "duration_seconds": 1.134
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "43b1158f99a90c7af632c0a8eeca7ce68916363d0c9fe585327387637035d226",
+      "duration_seconds": 0.863
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "7d3dacc3e3ad8e22780c3b7cc6f8621e29c8a40864afe10e3030dd992960db56",
+      "duration_seconds": 1.564
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "150cb49e7878f93ce4fdc656d12063bb892132729dd05e89082752e0c7a937f9",
+      "duration_seconds": 1.516
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "2b6b68d7aa4329feb44953cde34e3f99781a60b5c9cf0e36ffce92e312db1d20",
+      "duration_seconds": 2.972
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "214c500d56f013ecc744f649f2693a677d85a27060c7f7d5312133e271c7d2b4",
+      "duration_seconds": 1.156
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "ae1e7d0d3164c72d16bca56eb39f9eccc3182e5ff251460b3a8e5e8a9dbdc8b5",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "ac9578ec0994b598f182a9099088e38f536de6b879e3dae541a0d1f0b1645260",
+      "duration_seconds": 2.146
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "60fed2465fe1fb149c0ab175999e834756c45c0602ad34baab219cebf86cc657",
+      "duration_seconds": 2.589
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/sisters-troops-canoness/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "52817890f5f82c0d4a9bc4f7d0be5783b30f0a74cb06d632b27fd1708edf29dd",
+      "duration_seconds": 2.561
+    }
+  ]
+}

@@ -4,6 +4,7 @@ Uses OpenAL Soft's wave backend (silent to the desktop) and offscreen SDL.
 Requires the native mod build, FFmpeg, and the generated faction assets.
 """
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import os
 import subprocess
@@ -11,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 CODE=Path(__file__).resolve().parents[2]
 WORK=CODE.parent
-KARTS=("ork_scrapbuggy","eldar_gravbike","necron_skimmer")
+KARTS=("ork_scrapbuggy","eldar_gravbike","necron_skimmer","chaos_minidozer","tau_monowheel","guard_scoutwalker","sister_sidecar")
 
 def audit(kart):
     home=WORK/".local"/("voice-"+kart)
@@ -42,5 +43,9 @@ def audit(kart):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--only",choices=KARTS)
+    parser.add_argument("--expansion",action="store_true")
+    parser.add_argument("--jobs",type=int,choices=range(1,5),default=1)
     args=parser.parse_args()
-    for kart in ([args.only] if args.only else KARTS): audit(kart)
+    selected=([args.only] if args.only else KARTS[3:] if args.expansion else KARTS)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        list(pool.map(audit,selected))

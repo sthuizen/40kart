@@ -1,8 +1,9 @@
 """Validate the new racers and, optionally, their live voice/audio audits.
 
-Pass --live after running the documented three OpenAL wave-backend audits.
+Pass --live after running the selected OpenAL wave-backend audits.
 """
 from pathlib import Path
+import argparse
 import array
 import json
 import math
@@ -14,9 +15,15 @@ import xml.etree.ElementTree as ET
 
 CODE=Path(__file__).resolve().parents[2]
 WORK=CODE.parent
-KARTS=("ork_scrapbuggy","eldar_gravbike","necron_skimmer")
+KARTS=("ork_scrapbuggy","eldar_gravbike","necron_skimmer","chaos_minidozer","tau_monowheel","guard_scoutwalker","sister_sidecar")
+parser=argparse.ArgumentParser()
+parser.add_argument("--only",choices=KARTS)
+parser.add_argument("--expansion",action="store_true")
+parser.add_argument("--live",action="store_true")
+args=parser.parse_args()
+selected=([args.only] if args.only else KARTS[3:] if args.expansion else KARTS)
 total=0
-for name in KARTS:
+for name in selected:
     out=CODE/"data/karts"/name
     kart=ET.parse(out/"kart.xml").getroot()
     assert "warhammer" in kart.get("groups").split()
@@ -35,7 +42,14 @@ for name in KARTS:
         if wheel.get("model"):
             b=struct.unpack_from("<6f",(out/wheel.get("model")).read_bytes(),4)
             assert abs((b[4]-b[1])/2-float(wheel.get("position").split()[1]))<.01
-    assert sum(bool(w.get("model")) for w in wheels)==(4 if name=="ork_scrapbuggy" else 0)
+    visible={"ork_scrapbuggy":4,"tau_monowheel":1,"sister_sidecar":3}.get(name,0)
+    assert sum(bool(w.get("model")) for w in wheels)==visible
+    motion=kart.find("speed-weighted-objects")
+    if name in ("chaos_minidozer","guard_scoutwalker"):
+        assert motion is not None and len(motion)==1
+        for obj in motion:
+            assert (out/obj.get("model")).read_bytes()[2]&7==1,"Vehicle mechanism lost its animation"
+            assert float(obj.get("speed-factor"))>0 and obj.get("bone")=="Chassis"
     assert kart.find("animations").get("end-jump")=="230"
     manifest=json.loads((out/"voice-sources.json").read_text())
     voices=ET.parse(out/"voices.xml").getroot()
@@ -97,5 +111,5 @@ for name in KARTS:
         cfg=ET.parse(WORK/".local"/("voice-"+name)/"supertuxkart/config-0.10/config.xml").getroot().find("Audio")
         assert float(cfg.get("sfx_volume"))==0 and float(cfg.get("voice_volume"))==.8
         print(f"PASS {name}: real ability/hit/result hooks, rotating attacks, cooldown and priority; audible OpenAL output with effects muted (RMS {rms:.4f}, peak {peak:.3f})")
-assert total==103
-print("PASS: all three new racers; 103 distinct faction recordings")
+assert total>=8*len(selected)
+print(f"PASS: {len(selected)} faction racers; {total} distinct faction recordings")

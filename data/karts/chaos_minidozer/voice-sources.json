@@ -1,0 +1,344 @@
+{
+  "game": "Warhammer 40,000: Dawn of War",
+  "character": "Chaos Lord",
+  "catalog": "https://www.rtsmuseum.com/dow/en/units/chaos-troops-chaos_lord",
+  "source_language": "English",
+  "rights": "Third-party game recordings; rights remain with their owners. Not GPL or CC audio.",
+  "processing": "Original recordings; leading silence trimmed; mono 44.1 kHz Vorbis, -20 LUFS / -2 dBTP; no voice synthesis or cloning",
+  "mapping": "Catalog attack/charge for attacks; movement for boosts; under-fire/damage for hits; morale for losses; ready/confident command responses for wins.",
+  "banks": {
+    "horn": [
+      "selection-1",
+      "selection-2"
+    ],
+    "name": [
+      "unit_complete-1",
+      "selection-1",
+      "selection-2"
+    ],
+    "shoot": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "win": [
+      "unit_complete-1",
+      "selection-2",
+      "selection-3"
+    ],
+    "lose": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "explode": [
+      "damage-1",
+      "under_fire-1",
+      "under_fire-2"
+    ],
+    "crash": [
+      "damage-2",
+      "damage-3",
+      "damage-1"
+    ],
+    "plunger": [
+      "damage-3",
+      "under_fire-2",
+      "under_fire-1"
+    ],
+    "squash": [
+      "damage-3",
+      "damage-1",
+      "damage-2"
+    ],
+    "goo": [
+      "morale-1",
+      "morale-2",
+      "morale-3"
+    ],
+    "attach": [
+      "damage-1",
+      "under_fire-1",
+      "under_fire-2"
+    ],
+    "zipper": [
+      "move-2",
+      "move-3",
+      "move-1"
+    ],
+    "nitro": [
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "shield": [
+      "combat-1",
+      "combat-2",
+      "combat-3"
+    ],
+    "swatter": [
+      "charge-1",
+      "charge-3",
+      "charge-2"
+    ],
+    "switch": [
+      "selection-2",
+      "selection-3",
+      "selection-4"
+    ],
+    "bowling": [
+      "attack-1",
+      "attack-2",
+      "attack-3"
+    ],
+    "cake": [
+      "attack-2",
+      "attack-3",
+      "attack-1"
+    ],
+    "rubberball": [
+      "attack-3",
+      "attack-1",
+      "attack-2"
+    ],
+    "anvil": [
+      "combat-5",
+      "combat-6",
+      "combat-7"
+    ],
+    "parachute": [
+      "combat-6",
+      "combat-7",
+      "combat-8"
+    ],
+    "bubblegum": [
+      "combat-7",
+      "combat-8",
+      "combat-9"
+    ],
+    "pass": [
+      "move-3",
+      "move-4",
+      "move-1"
+    ]
+  },
+  "sources": [
+    {
+      "file": "voices/attack-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/attack-1.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "a378ffcdea5f58e784dd937821f9d0f48a3607857a88e29088dc6bb5703c3b19",
+      "duration_seconds": 3.4
+    },
+    {
+      "file": "voices/attack-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/attack-2.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "2bb63baf93ef577b3bfd8eb967417ca76b6ca68eade63e3652e7b2d374afab46",
+      "duration_seconds": 2.654
+    },
+    {
+      "file": "voices/attack-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/attack-3.mp3",
+      "catalog_event": "attack",
+      "source_sha256": "c04f3348170b73bc05079e78eba7596d483a5ed99cf3e06f99c0b8060a774ae4",
+      "duration_seconds": 2.535
+    },
+    {
+      "file": "voices/charge-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/charge-1.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "779906892b6cef33a28f57d5c4abb4d0a7857f5e6bcacf626eba3a36be5ce21b",
+      "duration_seconds": 2.001
+    },
+    {
+      "file": "voices/charge-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/charge-2.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "87c09f7edbec5a4ad1f212774834cc1408f9c286f2ba7f788d70214872a8d823",
+      "duration_seconds": 5.2
+    },
+    {
+      "file": "voices/charge-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/charge-3.mp3",
+      "catalog_event": "charge",
+      "source_sha256": "70cb968dd08aba7fdbff6c8ffa459b559b9df09a9e39e172b3dc910b0afac500",
+      "duration_seconds": 2.26
+    },
+    {
+      "file": "voices/combat-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-1.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "3b62ac8c4ced61a4c64ec15f205da6b87b41ebe679eb5c906f199eabf691168c",
+      "duration_seconds": 2.558
+    },
+    {
+      "file": "voices/combat-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-2.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "049e9477bd0b5a1cc1a7e1708aa5cbbfe5b20d6406d1d92cfca4b03e6c216755",
+      "duration_seconds": 2.651
+    },
+    {
+      "file": "voices/combat-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-3.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "6487373e082ca8f1431526f214ac322dae4448547f752d3d0e3e3acc39cba5d9",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/combat-5.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-5.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "03f2197cebd70d0876dc7587fad1c5c26288072e324c30af10cea2f3fc516783",
+      "duration_seconds": 3.4
+    },
+    {
+      "file": "voices/combat-6.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-6.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "91f9bdd50e8d7c2be6392ae9e600fc71bab4dae70c3b511a94295854a50090fa",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/combat-7.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-7.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "bb5e1bd3608c0ea5cce182f83eb74c9b424a57e6a7e0b3a6da26e33e98786a99",
+      "duration_seconds": 1.435
+    },
+    {
+      "file": "voices/combat-8.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-8.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "8b207ddaf33d780209533a7cf97be92d6e46dcb50e6504de6130df8c537a2232",
+      "duration_seconds": 2.224
+    },
+    {
+      "file": "voices/combat-9.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/combat-9.mp3",
+      "catalog_event": "combat",
+      "source_sha256": "3c07a668f280de87653edf499ceb9890900be91a4409b6d8a6393f41f5195afe",
+      "duration_seconds": 1.692
+    },
+    {
+      "file": "voices/damage-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/damage-1.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "f2629828c25a6d75a4e6529857810b3612bfc3d337470b01581613a5151210a0",
+      "duration_seconds": 1.246
+    },
+    {
+      "file": "voices/damage-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/damage-2.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "4318188b04b313c6c8913f30cafd25c25ccf8551ff7fe2416e7bc1411041ab04",
+      "duration_seconds": 1.097
+    },
+    {
+      "file": "voices/damage-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/damage-3.mp3",
+      "catalog_event": "damage",
+      "source_sha256": "a34903baf3d70e19159d8baecfadbd852960d0f33d91fa998ee6bfb4805177f5",
+      "duration_seconds": 1.308
+    },
+    {
+      "file": "voices/morale-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/morale-1.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "5f519193953369e55479aa3e461b2c78d22b23390ed37ba4c8a88a7d5b2bdaf8",
+      "duration_seconds": 3.4
+    },
+    {
+      "file": "voices/morale-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/morale-2.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "503944a55598209e608db8083e527223064ac25054f4d8a9f488907723ae4092",
+      "duration_seconds": 2.026
+    },
+    {
+      "file": "voices/morale-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/morale-3.mp3",
+      "catalog_event": "morale",
+      "source_sha256": "b0b8b33c5000261ea9db737138105652761663cbca5293659c158c599c6503df",
+      "duration_seconds": 4.4
+    },
+    {
+      "file": "voices/move-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/move-1.mp3",
+      "catalog_event": "move",
+      "source_sha256": "f1aff6f4f1064ee14c2aa43438f195e8cadc206931be98aed8b1ddd34fcbf2a1",
+      "duration_seconds": 5.1
+    },
+    {
+      "file": "voices/move-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/move-2.mp3",
+      "catalog_event": "move",
+      "source_sha256": "07b1614d03b1b76e1ee1c8cd3b9d50d4640c813ab0ea0bca4f6b8b56d7e954ad",
+      "duration_seconds": 3.6
+    },
+    {
+      "file": "voices/move-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/move-3.mp3",
+      "catalog_event": "move",
+      "source_sha256": "9a311290bf0dceb11d0b29edf77bb7d6f72fa8a3da37b5b6d569487f538f64b5",
+      "duration_seconds": 1.768
+    },
+    {
+      "file": "voices/move-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/move-4.mp3",
+      "catalog_event": "move",
+      "source_sha256": "ec9ef05a22547789c9debed73703fdf5a8f0b38a0892181575749fcf124802a3",
+      "duration_seconds": 4.6
+    },
+    {
+      "file": "voices/selection-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/selection-1.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "98bcacd0e306e66a4ad3782fba319f11c484eebffb18b86fe548d7705320da4c",
+      "duration_seconds": 3.5
+    },
+    {
+      "file": "voices/selection-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/selection-2.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "466914c4dcc0eff717dbcdc5ee033eae02e984d9f2bc0a694b25d0f76cda4ebf",
+      "duration_seconds": 3.3
+    },
+    {
+      "file": "voices/selection-3.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/selection-3.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "b6b80c19135f0df56ca8070c35a46b2576588246e593a737df739e2f4a8fa2ff",
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "voices/selection-4.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/selection-4.mp3",
+      "catalog_event": "selection",
+      "source_sha256": "305a38071b8709dee0e463fbac317e790bc0a47633e987085ae5158aed1b22a0",
+      "duration_seconds": 3.6
+    },
+    {
+      "file": "voices/under_fire-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/under_fire-1.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "9ef69df19d61f5c93f88a62579546a2ae5aa6777b250e2a9ffbdbfe45de1cce2",
+      "duration_seconds": 4.9
+    },
+    {
+      "file": "voices/under_fire-2.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/under_fire-2.mp3",
+      "catalog_event": "under_fire",
+      "source_sha256": "23f91a34c7ae85cf4c9e190eb0da5b730347b893215c78e65ae45edcbfee90a0",
+      "duration_seconds": 4.3
+    },
+    {
+      "file": "voices/unit_complete-1.ogg",
+      "url": "https://www.rtsmuseum.com/dow/sounds/en/chaos-troops-chaos_lord/unit_complete-1.mp3",
+      "catalog_event": "unit_complete",
+      "source_sha256": "968cb1cefee9bb84b517e0dd37f319d016c0d33ffca9ee8b92ca176e2a0feb60",
+      "duration_seconds": 4.4
+    }
+  ]
+}
