@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<particles emitter="box" box_x="0.025" box_y="0.025" box_z="0.04">
+  <spreading angle="10"/>
+  <velocity x="0" y="0.12" z="-0.18"/>
+  <material file="smoke.png"/>
+  <rate min="5" max="9"/>
+  <lifetime min="180" max="320"/>
+  <size min="0.025" max="0.045" x-increase-factor="2" y-increase-factor="2"/>
+  <color min="130 145 165" max="205 215 230"/>
+</particles>

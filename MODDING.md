@@ -1,8 +1,9 @@
 # Warhammer kart development workspace
 
 This fork is the starting point for a Warhammer-themed SuperTuxKart mod.
-The initial setup keeps upstream gameplay and assets intact so changes can be
-checked against a working baseline. The choice of Warhammer setting is still open.
+The first playable character is an oversized Ultramarine riding a tiny combat
+trike. The mod uses Warhammer 40,000 as its starting setting, with a playful tone.
+See [the trike guide](mods/README.md) for the asset, source file and regeneration commands.
 
 ## Workspace layout
 
@@ -26,9 +27,9 @@ Upstream URLs:
 - Art tooling guide: https://supertuxkart.net/Installing_Tools
 
 Do not commit downloaded runtime assets or build outputs to the code fork.
-New art source files should be versioned separately once the first assets exist;
-Git LFS is installed for large binary source files. Keep their source and licence
-information with each asset.
+The small, self-contained trike source is versioned in `mods/source/`, with its
+generator in `tools/mod/`. Use Git LFS or a separate art repository for larger
+binary source files. Keep source and licence information with each asset.
 
 ## Tools
 

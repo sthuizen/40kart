@@ -19,6 +19,9 @@ __pycache__
 
 data/editor
 data/karts
+!data/karts/
+data/karts/*
+!data/karts/ultramarine_trike/
 data/library
 data/models
 data/music
