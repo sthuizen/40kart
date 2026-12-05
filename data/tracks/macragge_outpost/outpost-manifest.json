@@ -809,7 +809,1194 @@
         -47.0
       ],
       "heading": 90
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        201.33999633789062,
+        10.1899995803833,
+        -92.58000183105469
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_candle_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        164.77000427246094,
+        8.210000038146973,
+        -13.210000038146973
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        177.8800048828125,
+        11.460000038146973,
+        -20.959999084472656
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        179.97000122070312,
+        12.220000267028809,
+        -37.189998626708984
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        182.14999389648438,
+        12.380000114440918,
+        -53.310001373291016
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        182.0,
+        11.619999885559082,
+        -69.66000366210938
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        213.50999450683594,
+        12.760000228881836,
+        -70.7699966430664
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        217.2100067138672,
+        15.15999984741211,
+        -55.0099983215332
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        218.64999389648438,
+        16.530000686645508,
+        -38.86000061035156
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        63.619998931884766,
+        -16.969999313354492,
+        12.770000457763672
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        79.76000213623047,
+        -16.969999313354492,
+        10.3100004196167
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        87.8499984741211,
+        -16.530000686645508,
+        -34.79999923706055
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        78.87000274658203,
+        -16.579999923706055,
+        -48.7400016784668
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        64.93000030517578,
+        -16.1200008392334,
+        -56.720001220703125
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        50.18000030517578,
+        -15.609999656677246,
+        -27.3799991607666
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        33.130001068115234,
+        -15.789999961853027,
+        -29.43000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        16.719999313354492,
+        -16.049999237060547,
+        -30.43000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        -26.729999542236328,
+        -13.119999885559082,
+        -95.54000091552734
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        -43.52000045776367,
+        -13.119999885559082,
+        -94.23999786376953
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        -54.529998779296875,
+        -13.119999885559082,
+        -54.20000076293945
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_perimeter",
+      "position": [
+        -59.689998626708984,
+        -13.119999885559082,
+        -70.2300033569336
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrier_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        -57.11000061035156,
+        -12.40999984741211,
+        -83.62000274658203
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        47.88999938964844,
+        -14.890000343322754,
+        -57.9900016784668
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        -0.38999998569488525,
+        -16.1299991607666,
+        -27.93000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        91.77999877929688,
+        -16.889999389648438,
+        -1.9600000381469727
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        -41.099998474121094,
+        -12.489999771118164,
+        -43.43000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        182.08999633789062,
+        9.579999923706055,
+        -87.16000366210938
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_post",
+      "position": [
+        209.72000122070312,
+        9.4399995803833,
+        -87.6500015258789
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_logBarrierEndPost_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        163.42999267578125,
+        10.619999885559082,
+        -66.55000305175781
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        164.9600067138672,
+        9.9399995803833,
+        -82.9800033569336
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        166.47000122070312,
+        10.800000190734863,
+        -48.060001373291016
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        145.67999267578125,
+        8.670000076293945,
+        -93.12999725341797
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        115.94999694824219,
+        -14.039999961853027,
+        -29.68000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        117.11000061035156,
+        -14.510000228881836,
+        -6.840000152587891
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        75.94999694824219,
+        -16.8799991607666,
+        -90.48999786376953
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -63.970001220703125,
+        -14.4399995803833,
+        48.7599983215332
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -96.83000183105469,
+        -14.930000305175781,
+        33.209999084472656
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -121.43000030517578,
+        -11.550000190734863,
+        13.739999771118164
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -129.50999450683594,
+        -11.890000343322754,
+        -4.789999961853027
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        241.8300018310547,
+        17.600000381469727,
+        -29.559999465942383
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        240.32000732421875,
+        16.739999771118164,
+        -64.4800033569336
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        238.77999877929688,
+        17.420000076293945,
+        -48.04999923706055
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        232.99000549316406,
+        17.200000762939453,
+        -5.849999904632568
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        210.8000030517578,
+        19.649999618530273,
+        69.93000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        110.62999725341797,
+        5.760000228881836,
+        99.94000244140625
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        24.899999618530273,
+        -7.03000020980835,
+        98.43000030517578
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        64.98999786376953,
+        -0.5799999833106995,
+        101.4800033569336
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        88.80000305175781,
+        5.769999980926514,
+        109.12999725341797
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -44.040000915527344,
+        -10.720000267028809,
+        72.16000366210938
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -22.079999923706055,
+        -5.559999942779541,
+        93.12000274658203
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -79.95999908447266,
+        -13.069999694824219,
+        -31.639999389648438
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_lowPineTree_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        -124.94000244140625,
+        2.130000114440918,
+        -63.04999923706055
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        -42.540000915527344,
+        -17.799999237060547,
+        -161.91000366210938
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        61.70000076293945,
+        -11.579999923706055,
+        -169.42999267578125
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        74.83000183105469,
+        -12.039999961853027,
+        -205.63999938964844
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        29.290000915527344,
+        -7.170000076293945,
+        6.840000152587891
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_lamp",
+      "position": [
+        63.72999954223633,
+        -9.510000228881836,
+        12.09000015258789
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_oldschoolLamp_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -48.279998779296875,
+        -18.600000381469727,
+        33.0099983215332
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -74.63999938964844,
+        -19.75,
+        31.719999313354492
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -95.73999786376953,
+        -16.389999389648438,
+        16.530000686645508
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -97.2699966430664,
+        -14.710000038146973,
+        -29.309999465942383
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        64.31999969482422,
+        -16.59000015258789,
+        -95.88999938964844
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        98.93000030517578,
+        -16.09000015258789,
+        -16.329999923706055
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        179.08999633789062,
+        12.470000267028809,
+        -67.7699966430664
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        175.5800018310547,
+        7.489999771118164,
+        -92.20999908447266
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        65.43000030517578,
+        -14.8100004196167,
+        -81.41000366210938
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        -103.55999755859375,
+        -14.170000076293945,
+        4.25
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        171.8800048828125,
+        10.0,
+        -30.56999969482422
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        220.97000122070312,
+        13.079999923706055,
+        -59.59000015258789
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_dead_tree",
+      "position": [
+        215.77000427246094,
+        11.510000228881836,
+        -82.47000122070312
+      ],
+      "heading": 0,
+      "replaces_library": "stklib_pinetree_a"
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        54.891639709472656,
+        -14.681500434875488,
+        -22.562782287597656
+      ],
+      "heading": 91.4299396377628
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        13.722684860229492,
+        -16.128999710083008,
+        6.096683502197266
+      ],
+      "heading": -66.34543029438174
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        -107.43876647949219,
+        -16.628999710083008,
+        5.993654251098633
+      ],
+      "heading": -137.64839979351444
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        -61.328712463378906,
+        -26.66550064086914,
+        -48.25593185424805
+      ],
+      "heading": 187.94479041242087
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        -15.736353874206543,
+        -22.25349998474121,
+        -191.31170654296875
+      ],
+      "heading": 140.07315155928728
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        40.821083068847656,
+        -15.759499549865723,
+        -136.54061889648438
+      ],
+      "heading": 26.742040536056134
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        -21.99875259399414,
+        -10.498000144958496,
+        -69.59827423095703
+      ],
+      "heading": 44.756014240040024
+    },
+    {
+      "model": "outpost_wreck",
+      "position": [
+        69.66845703125,
+        -16.014999389648438,
+        -11.34620189666748
+      ],
+      "heading": 49.612438839464645
+    },
+    {
+      "model": "outpost_wreck",
+      "position": [
+        -58.99809265136719,
+        -16.128999710083008,
+        35.48307800292969
+      ],
+      "heading": -23.323253152337273
+    },
+    {
+      "model": "outpost_wreck",
+      "position": [
+        -108.33568572998047,
+        -24.51799964904785,
+        -61.491676330566406
+      ],
+      "heading": 177.7459199681635
+    },
+    {
+      "model": "outpost_wreck",
+      "position": [
+        13.569784164428711,
+        -21.456499099731445,
+        -156.74703979492188
+      ],
+      "heading": 172.94289579378525
+    },
+    {
+      "model": "outpost_wreck",
+      "position": [
+        -25.50423240661621,
+        -12.994500160217285,
+        -70.29486083984375
+      ],
+      "heading": -37.91756337901815
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        135.0,
+        -15.0,
+        -110.0
+      ],
+      "heading": 15
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        -150.0,
+        -22.0,
+        -155.0
+      ],
+      "heading": -20
+    },
+    {
+      "model": "outpost_ruin",
+      "position": [
+        45.0,
+        -14.0,
+        53.0
+      ],
+      "heading": 110
     }
   ],
-  "note": "New props are non-colliding scenery; original track collision, quads and checks retained."
+  "library_replacements": [
+    {
+      "original_id": "stklib_candle_a_main_proxy",
+      "original_library": "stklib_candle_a",
+      "replacement_id": "macragge-089"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-090"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.001",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-091"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.002",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-092"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.003",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-093"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.004",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-094"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.005",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-095"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.006",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-096"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.007",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-097"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.008",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-098"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.009",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-099"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.010",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-100"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.011",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-101"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.012",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-102"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.013",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-103"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.014",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-104"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.015",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-105"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.016",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-106"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.017",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-107"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.018",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-108"
+    },
+    {
+      "original_id": "stklib_logBarrier_a_main_proxy.019",
+      "original_library": "stklib_logBarrier_a",
+      "replacement_id": "macragge-109"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-110"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.001",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-111"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.002",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-112"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.003",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-113"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.004",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-114"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.005",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-115"
+    },
+    {
+      "original_id": "stklib_logBarrierEndPost_a_main_proxy.006",
+      "original_library": "stklib_logBarrierEndPost_a",
+      "replacement_id": "macragge-116"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-117"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.001",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-118"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.002",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-119"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.003",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-120"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.004",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-121"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.005",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-122"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.006",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-123"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.007",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-124"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.008",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-125"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.009",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-126"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.010",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-127"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.011",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-128"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.012",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-129"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.013",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-130"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.014",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-131"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.015",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-132"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.016",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-133"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.017",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-134"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.018",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-135"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.019",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-136"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.020",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-137"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.021",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-138"
+    },
+    {
+      "original_id": "stklib_lowPineTree_a_main_proxy.022",
+      "original_library": "stklib_lowPineTree_a",
+      "replacement_id": "macragge-139"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-140"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy.001",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-141"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy.002",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-142"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy.003",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-143"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy.004",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-144"
+    },
+    {
+      "original_id": "stklib_oldschoolLamp_a_main_proxy.005",
+      "original_library": "stklib_oldschoolLamp_a",
+      "replacement_id": "macragge-145"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-146"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.001",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-147"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.002",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-148"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.003",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-149"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.004",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-150"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.005",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-151"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.006",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-152"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.007",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-153"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.008",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-154"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.009",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-155"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.010",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-156"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.011",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-157"
+    },
+    {
+      "original_id": "stklib_pinetree_a_main_proxy.012",
+      "original_library": "stklib_pinetree_a",
+      "replacement_id": "macragge-158"
+    }
+  ],
+  "note": "Race mesh, quads, checks and pickup coordinates retained; timber boundary fences replaced with static steel rails, remaining new scenery non-colliding."
 }

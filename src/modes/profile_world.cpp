@@ -43,6 +43,7 @@ int   ProfileWorld::m_num_laps    = 0;
 float ProfileWorld::m_time        = 0.0f;
 bool ProfileWorld::m_voice_audit_enabled = false;
 float ProfileWorld::m_screenshot_interval = 0.0f;
+bool ProfileWorld::m_arsenal_audit_enabled = false;
 
 //-----------------------------------------------------------------------------
 /** The constructor sets the number of (local) players to 0, since only AI
@@ -165,6 +166,7 @@ void ProfileWorld::update(int ticks)
 {
     StandardRace::update(ticks);
     if (m_voice_audit) updateVoiceAudit();
+    if (m_arsenal_audit_enabled) updateArsenalAudit();
     if (m_screenshot_interval > 0.0f && getTime() >= m_next_screenshot)
     {
         irr_driver->requestScreenshot();
@@ -185,6 +187,36 @@ void ProfileWorld::update(int ticks)
 }   // update
 
 // ----------------------------------------------------------------------------
+// Opt-in graphical integration check: inventory icons, real fired projectiles,
+// attachments and screen interference. Never enabled during ordinary gameplay.
+void ProfileWorld::updateArsenalAudit()
+{
+    if (m_arsenal_audit_step >= 25 ||
+        getTime() < 1.0f + 2.5f * m_arsenal_audit_step) return;
+    AbstractKart* kart = m_karts.back().get();
+    const unsigned int step = m_arsenal_audit_step++;
+    if (step < 20)
+    {
+        const auto type = static_cast<PowerupManager::PowerupType>(1 + step / 2);
+        kart->getPowerup()->set(type, 1);
+        if (step % 2) kart->getPowerup()->use();
+        Log::info("ArsenalAudit", "Step %u: powerup %d %s", step,
+                  int(type), step % 2 ? "fired" : "inventory");
+    }
+    else
+    {
+        kart->setShieldTime(0);
+        kart->getAttachment()->clear();
+        if (step < 23)
+            kart->getAttachment()->set(static_cast<Attachment::AttachmentType>(step-20),
+                                      stk_config->time2Ticks(2.4f));
+        else if (step == 23) kart->blockViewWithPlunger();
+        else kart->setShieldTime(2.4f);
+        Log::info("ArsenalAudit", "Step %u: attachment / screen effect", step);
+    }
+    irr_driver->requestScreenshot();
+}
+
 // Exercise real ability/damage hooks, rotation and priority with sound enabled.
 // Use --profile-time=68 --kart-voice-audit with a voice-enabled camera kart.
 void ProfileWorld::updateVoiceAudit()

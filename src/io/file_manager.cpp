@@ -488,6 +488,16 @@ void FileManager::addAssetsSearchPath()
     pushModelSearchPath  (m_subdir_name[MODEL]);
     pushMusicSearchPath  (m_subdir_name[MUSIC]);
 
+    // The fan mod supplies a small overlay rather than copying every upstream
+    // model. Missing replacements continue to use the installed STK assets.
+    const std::string mod_palette = getAsset("warhammer/models/wh40k_palette.png");
+    if (!mod_palette.empty())
+    {
+        const std::string mod_models = StringUtils::getPath(mod_palette) + "/";
+        pushModelSearchPath(mod_models);
+        pushTextureSearchPath(mod_models, "warhammer/models");
+    }
+
     // Add more paths from the STK_MUSIC_PATH environment variable
     if(getenv("SUPERTUXKART_MUSIC_PATH")!=NULL)
     {
@@ -798,6 +808,11 @@ std::string FileManager::getAssetChecked(FileManager::AssetType type,
 std::string FileManager::getAsset(FileManager::AssetType type,
                                   const std::string &name) const
 {
+    if (type == MODEL && !name.empty())
+    {
+        const std::string replacement = getAsset("warhammer/models/" + name);
+        if (!replacement.empty()) return replacement;
+    }
     if (type == GUI_ICON && GUIEngine::getSkin()->hasIconTheme())
     {
         return GUIEngine::getSkin()->getThemedIcon("gui/icons/" + name);

@@ -626,6 +626,7 @@ void cmdLineHelp()
                               "seconds.\n"
     "       --profile-screenshots=n   Save an in-game screenshot every n "
                               "seconds in profile mode.\n"
+    "       --arsenal-audit    Exercise weapon art in an automatic profile race.\n"
     "       --benchmark        Start Benchmark Mode, save results and exit.\n"
     "       --benchmark-file=file Specify which benchmark replay file to use.\n"
     "       --unlock-all       Permanently unlock all karts and tracks for testing.\n"
@@ -1852,6 +1853,8 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
 
     if (CommandLine::has("--profile-screenshots", &n) && n > 0)
         ProfileWorld::setScreenshotInterval(float(n));
+    if (CommandLine::has("--arsenal-audit"))
+        ProfileWorld::enableArsenalAudit();
 
     if(CommandLine::has("--history"))
     {

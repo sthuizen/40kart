@@ -40,7 +40,10 @@ private:
     static float m_time;
     static bool m_voice_audit_enabled;
     static float m_screenshot_interval;
+    static bool m_arsenal_audit_enabled;
     float m_next_screenshot = 1.0f;
+    unsigned int m_arsenal_audit_step = 0;
+    void updateArsenalAudit();
 
     /** Return value of real time at start of race. */
     unsigned int m_start_time;
@@ -95,6 +98,7 @@ public:
     static void enableVoiceAudit() { m_voice_audit_enabled = true; }
     static bool isVoiceAuditEnabled() { return m_voice_audit_enabled; }
     static void setScreenshotInterval(float seconds) { m_screenshot_interval = seconds; }
+    static void enableArsenalAudit() { m_arsenal_audit_enabled = true; }
     // ------------------------------------------------------------------------
     /** Returns true if profile mode was selected. */
     static   bool isProfileMode() {return m_profile_mode!=PROFILE_NONE; }

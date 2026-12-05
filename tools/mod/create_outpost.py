@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib
 import json
 import math
+import random
 import runpy
 import shutil
 import subprocess
@@ -49,7 +50,10 @@ for y in (0, 128, 256, 384):
     for x in range(40, 480, 40):
         steel += f'<path d="m{x} {y+44} 14 14m-14 10 14 14" stroke="#7c8d99" stroke-width="4"/>'
 for name in ("trail_diff.png", "roadRoundBrick.jpg", "metaldirt_diff.png"):
-    texture(name, steel)
+    weathered=steel
+    for before,after in (("#4c5d6e","#414640"),("#607384","#596059"),("#273646","#242d2c"),("#b4bfbd","#92968a"),("#7c8d99","#71796e")):
+        weathered=weathered.replace(before,after)
+    texture(name, weathered)
 armour = '<rect width="512" height="512" fill="#1f4b97"/><path d="M0 128h512M0 384h512M128 0v512M384 0v512" stroke="#10274f" stroke-width="9"/><path d="M0 143h512M0 399h512" stroke="#4f7ac3" stroke-width="5"/>'
 armour += '<path d="M0 20h512M0 492h512" stroke="#d5ab49" stroke-width="18"/>'
 armour += '<path d="M199 196v73q0 76 57 76t57-76v-73" fill="none" stroke="#edf2ec" stroke-width="25"/><path d="M180 198h38m76 0h38" stroke="#edf2ec" stroke-width="23"/>'
@@ -60,16 +64,42 @@ for y in range(0, 512, 64):
 texture("lighthouseRoof_diff.png", roof)
 texture("crate1_diffuse.jpg", '<rect width="512" height="512" fill="#34577a"/><rect x="30" y="30" width="452" height="452" rx="18" fill="#49677c" stroke="#182c3d" stroke-width="30"/><path d="M30 90h452M30 422h452" stroke="#dcb342" stroke-width="30"/><path d="m60 90 50-50m50 50 50-50m50 50 50-50m50 50 50-50" stroke="#182c3d" stroke-width="25"/>')
 # Matching flat faces avoid seams at the original cubemap's rotated edges.
-sky = '<rect width="512" height="512" fill="#8eb9d3"/>'
+sky = '<rect width="512" height="512" fill="#77756e"/>'
 for name in ("sky.jpg", "sky-m.jpg", "sky_top.jpg", "sky_ibl.jpg"):
     texture(name, sky)
 
+# Original, tileable ash / weathered masonry sources replace the green coast.
+rng = random.Random(40013)
+ash = '<rect width="512" height="512" fill="#68645b"/>'
+for i in range(1400):
+    x,y = rng.randrange(512),rng.randrange(512)
+    ash += f'<ellipse cx="{x}" cy="{y}" rx="{rng.randrange(1,7)}" ry="{rng.randrange(1,4)}" fill="{rng.choice(("#504e48","#777267","#827b6d","#5d5a53"))}"/>'
+for name in ("racetrack_grass.jpg","yellow_dirt.jpg","earth.png","sea-bed.jpg"):
+    texture(name,ash)
+texture("racetrack_blend.png",ash)
+concrete = ash + '<path d="M0 106h512M0 278h512M0 449h512M175 106v172M384 278v171M110 0v106" stroke="#444744" stroke-width="5"/>'
+concrete += '<path d="m307 0-19 57 21 26-40 58 21 57-12 28 18 43-28 70 16 40-30 43 15 59" stroke="#313a38" stroke-width="3" fill="none"/>'
+for name in ("rock_gray.jpg","rock_grey.png","stktex_generic_concreteA.png"):
+    texture(name,concrete)
+rust = '<rect width="512" height="512" fill="#4b4c47"/>'
+for i in range(240):
+    rust += f'<ellipse cx="{rng.randrange(512)}" cy="{rng.randrange(512)}" rx="{rng.randrange(3,23)}" ry="{rng.randrange(2,9)}" fill="{rng.choice(("#654c37","#3e4442","#81613e"))}"/>'
+rust += '<path d="M0 20h512M0 256h512M0 492h512M20 0v512M492 0v512" stroke="#242f30" stroke-width="10"/>'
+for name in ("Woodpile.png","trunk_bark.png","rope.png","natural_rope.jpg","metal_rusted_circle.jpg","stk_greyMetal_a.png","stk_lightGrayMetal_a.png"):
+    texture(name,rust)
+# Suppress all live undergrowth without altering its original ignored physics.
+for name in ("grass-anim.png","grass-anim_death.png","plants.png","tree_1.png","tree_noanim.png","stktex_waterLily_a.png"):
+    texture(name,'<rect width="512" height="512" fill="#625e53" fill-opacity="0"/>')
+texture("tree_zen.jpg",concrete)
+texture("sea.png",'<rect width="512" height="512" fill="#404d4a" fill-opacity=".94"/>')
+texture("sign_backside.jpg",rust)
+
 COLORS = {
-    "blue": (0.055, 0.20, 0.52), "bright_blue": (0.12, 0.34, 0.70),
-    "navy": (0.025, 0.065, 0.14), "gold": (0.82, 0.56, 0.18),
+    "blue": (0.045, 0.12, 0.25), "bright_blue": (0.09, 0.23, 0.40),
+    "navy": (0.025, 0.045, 0.065), "gold": (0.56, 0.40, 0.18),
     "white": (0.90, 0.93, 0.88), "steel": (0.24, 0.31, 0.36),
     "dark": (0.045, 0.06, 0.07), "yellow": (0.98, 0.66, 0.12),
-    "stone": (0.35, 0.40, 0.43), "cyan": (0.15, 0.85, 0.95),
+    "stone": (0.30, 0.29, 0.25), "cyan": (0.15, 0.70, 0.78),
     "red": (0.67, 0.07, 0.055), "bone": (0.82, 0.75, 0.54),
 }
 colors = list(COLORS.values())
@@ -286,6 +316,66 @@ for y in (-3.6, 3.6):
     text("FORT MACRAGGE", (0, y*1.01, 1.3), .60, "gold", y>0)
 export("outpost_fortress")
 
+# Scorched replacements for the former coastal park's trees and timber fences.
+cylinder("Scorched trunk",(0,0,4.5),.36,9,"dark",7)
+for side,z in ((-1,3),(1,4.5),(-1,6),(1,7.5)):
+    line("Charred bare branch",[(0,0,z),(side*1.1,.2,z+1.2),(side*2.2,-.1,z+1.7)],.14,"dark")
+    line("Broken twig",[(side*.9,.1,z+1.1),(side*.7,.2,z+2.2)],.08,"dark")
+for a in range(0,360,90):
+    x,y=math.cos(math.radians(a)),math.sin(math.radians(a))
+    line("Burnt roots",[(0,0,.2),(x*.8,y*.8,-.3)],.20,"dark")
+export("outpost_dead_tree")
+
+for x in (0,8,16):
+    box("Steel perimeter post",(x,0,1.7),(.35,.6,4.2),"steel")
+for z in (1.0,2.4,3.4):
+    box("Gunmetal perimeter rail",(8,0,z),(18.2,.25,.20),"steel")
+for x in range(0,17,2):
+    for z in (1.0,2.4,3.4):
+        obj=box("Wire barb",(x,0,z+.13),(.30,.07,.08),"dark")
+        obj.rotation_euler.y=.7
+export("outpost_perimeter")
+box("Perimeter end post",(0,0,2.0),(.60,.65,4.1),"steel")
+box("End post hazard cap",(0,0,4.1),(.66,.72,.16),"gold")
+export("outpost_post")
+box("Gothic lamp housing",(0,0,.35),(.9,.65,1.1),"dark")
+box("Amber lumen panel",(0,-.35,.37),(.65,.05,.65),"yellow")
+for x in (-.23,0,.23): box("Lamp armour grille",(x,-.40,.37),(.06,.07,.73),"steel")
+box("Lamp peaked crown",(0,0,.96),(1.15,.85,.18),"gold")
+export("outpost_lamp")
+
+# Broken cathedral walls and silhouettes, with deep footings on uneven terrain.
+box("Ruin deep foundation",(0,0,-3),(12,9,8),"stone",.3)
+for x,h in ((-5,13),(-2.5,9),(2.5,11),(5,15)):
+    box("Shattered cathedral pier",(x,0,h/2),(1.1,1.5,h),"stone",.12)
+    box("Ruin corbel",(x,-.12,h-.3),(1.4,1.8,.4),"gold")
+for side in (-1,1):
+    box("Broken side wall",(side*4,2,3),(2,5,6),"stone",.2)
+    for z in (2.0,4.0):
+        box("Ruin inset",(side*4,-.80,z),(1.3,.1,.9),"dark")
+line("Broken pointed arch",[(-2.5,0,7),(-2.2,0,9),(-.5,0,11)],.25,"stone")
+line("Broken pointed arch",[(2.5,0,7),(2.2,0,9),(.7,0,10.5)],.25,"stone")
+for x in (-5,5):
+    bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=.9,radius2=0,depth=3,location=(x,0,16 if x>0 else 14))
+    finish(bpy.context.object,"Damaged Gothic spire","navy")
+for i in range(18):
+    x,y=rng.uniform(-6,6),rng.uniform(-4,4)
+    box("Masonry rubble",(x,y,.35),(rng.uniform(.3,1.5),rng.uniform(.3,.9),rng.uniform(.3,.8)),"stone",.03)
+export("outpost_ruin")
+
+box("Burnt tank hull",(0,0,.9),(3.6,5.2,1.2),"dark",.2)
+for side in (-1,1):
+    box("Rusted tank tread",(side*1.9,0,.65),(.75,5.7,1.3),"steel",.15)
+    for y in (-2,-1,0,1,2):
+        box("Tank tread cleat",(side*1.9,y,.70),(.80,.24,1.36),"dark",.04)
+box("Abandoned turret",(0,0,1.9),(2.6,2.7,.9),"blue",.15)
+line("Bent cannon",[(0,-1.3,2.1),(0,-3.6,2.1),(.2,-4.2,1.7)],.16,"steel")
+chapter((0,-1.38,1.95),.28)
+for i in range(4):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.8+i*.3,location=(.1*i,0,3+i*1.4))
+    finish(bpy.context.object,"Soot plume","dark")
+export("outpost_wreck")
+
 # Resolve shared quad vertices and place dressing outside the road's full width.
 quads = []
 for node in ET.parse(OUT / "quads.xml").getroot().findall("quad"):
@@ -318,6 +408,7 @@ def place(model, position, heading=0, scale=1):
         "hpr": f"0 {heading:.3f} 0", "scale": f"{scale} {scale} {scale}",
         "interaction": "ghost", "skeletal-animation": "false"})
     placements.append({"model": model, "position": list(position), "heading": heading})
+    return root[-1]
 
 
 def safe_side(index, side, distance, radius):
@@ -361,15 +452,46 @@ for i, side in ((7, -1), (75, 1)):
         place("outpost_bunker", slot[0], slot[1])
 place("outpost_fortress", Vector((-45, -13.0, -47)), 90)
 
+library_replacements=[]
+for old in list(root.findall("library")):
+    name=old.get("name")
+    if "Tree" in name or "tree" in name: model="outpost_dead_tree"
+    elif "logBarrierEndPost" in name: model="outpost_post"
+    elif "logBarrier" in name: model="outpost_perimeter"
+    else: model="outpost_lamp"
+    pos=Vector(tuple(map(float,old.get("xyz").split())))
+    new=place(model,pos)
+    new.set("hpr",old.get("hpr"))
+    scale=old.get("scale")
+    if name=="stklib_pinetree_a":
+        scale=" ".join(str(float(v)*1.5) for v in scale.split())
+    new.set("scale",scale)
+    if "logBarrier" in name:
+        new.set("interaction","static")
+        new.set("shape","box")
+    library_replacements.append({"original_id":old.get("id"),"original_library":name,"replacement_id":new.get("id")})
+    root.remove(old)
+    placements[-1]["replaces_library"]=name
+
+for index,side in ((4,-1),(21,1),(39,1),(57,-1),(76,1),(89,-1),(107,1)):
+    slot=safe_side(index,side,26,7)
+    if slot: place("outpost_ruin",slot[0],slot[1]+35)
+for index,side in ((10,-1),(33,1),(54,1),(78,-1),(101,1)):
+    slot=safe_side(index,side,15,4)
+    if slot: place("outpost_wreck",slot[0],slot[1]+65)
+# Distant ruins replace the friendly skyline without obstructing the road.
+for pos,heading,scale in (((135,-15,-110),15,2),((-150,-22,-155),-20,1.7),((45,-14,53),110,1.5)):
+    place("outpost_ruin",Vector(pos),heading,scale)
+
 sun = root.find("sun")
 sun.set("fog", "true")
-sun.set("fog-color", "155 184 205")
-sun.set("fog-max", "0.16")
-sun.set("fog-start", "100")
-sun.set("fog-end", "400")
-sun.set("sun-diffuse", "230 221 203")
-sun.set("ambient", "120 137 162")
-root.find("sky-color").set("rgb", "135 179 218")
+sun.set("fog-color", "113 109 97")
+sun.set("fog-max", "0.72")
+sun.set("fog-start", "45")
+sun.set("fog-end", "245")
+sun.set("sun-diffuse", "171 155 127")
+sun.set("ambient", "103 103 96")
+root.find("sky-color").set("rgb", "119 117 110")
 for weather in list(root.findall("weather")):
     root.remove(weather)
 ET.indent(root)
@@ -392,7 +514,8 @@ ET.indent(materials_tree)
 materials_tree.write(OUT / "materials.xml", encoding="utf-8", xml_declaration=True)
 manifest = {"name": "Macragge Motor Pool", "base": "Lighthouse", "upstream_svn_revision": 18627,
             "license": "CC-BY-SA 4.0", "route_hashes": {}, "placements": placements,
-            "note": "New props are non-colliding scenery; original track collision, quads and checks retained."}
+            "library_replacements": library_replacements,
+            "note": "Race mesh, quads, checks and pickup coordinates retained; timber boundary fences replaced with static steel rails, remaining new scenery non-colliding."}
 for name in ("lighthouse_track.spm", "graph.xml", "quads.xml"):
     manifest["route_hashes"][name] = hashlib.sha256((BASE / name).read_bytes()).hexdigest()
 (OUT / "outpost-manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")

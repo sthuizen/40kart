@@ -119,6 +119,7 @@ void ItemManager::loadDefaultItemMeshes()
             m_item_lowres_mesh[i]->grab();
         }
         std::string icon = "icon-" + item_names[(ItemState::ItemType)i] + ".png";
+        node->get("icon", &icon);
         if (preloadIcon(icon))
             m_icon[i] = icon;
     }   // for i

@@ -1,20 +1,20 @@
 <?xml version="1.0"?>
 <powerup>
-  <item name="zipper"         icon="zipper_collect.png" />
-  <item name="bowling"        icon="bowling-icon.png"
+  <item name="zipper"         icon="wh40k-zipper.png" />
+  <item name="bowling"        icon="wh40k-bowling.png"
         model="bowling.spm"   speed="4.0"
         min-height="0.2"      max-height="1.0"
         force-updown="1"      force-to-target="40"
         max-distance="25"                               />
-  <item name="bubblegum"      icon="bubblegum-icon.png" />
-  <item name="cake"           icon="cake-icon.png"
+  <item name="bubblegum"      icon="wh40k-bubblegum.png" />
+  <item name="cake"           icon="wh40k-cake.png"
         model="cake.spm"      speed="50"
         min-height="0.2"      max-height="1.0"
         force-updown="25"     max-distance="90"         />
-  <item name="anchor"         icon="anchor-icon.png"
+  <item name="anchor"         icon="wh40k-anchor.png"
         model="anchor.spm"                              />
-  <item name="switch"         icon="swap-icon.png"      />
-  <item name="swatter"        icon="swatter-icon.png"   />
+  <item name="switch"         icon="wh40k-switch.png"      />
+  <item name="swatter"        icon="wh40k-swatter.png"   />
   <!--  interval: How long a single bounce takes.
         min-speed-offset: The speed of the ball is calculated
                     by adding the speed-offset to the difficulty's
@@ -72,7 +72,7 @@
                     hopefully reducing the frequency of 
                     tunneling.
    -->
-  <item name="rubber-ball"    icon="rubber_ball-icon.png"
+  <item name="rubber-ball"    icon="wh40k-rubber_ball.png"
         model="rubber_ball.spm"
         speed="40.0"
         min-speed-offset="9.0"
@@ -87,9 +87,9 @@
         min-interpolation-distance="5"
         squash-slowdown="0.5" squash-duration="2"
         delete-time="5.0"     max-height-difference="10" />
-  <item name="parachute"      icon="parachute-icon.png"
+  <item name="parachute"      icon="wh40k-parachute.png"
         model="parachute.spm"                           />
-  <item name="plunger"        icon="plunger-icon.png"
+  <item name="plunger"        icon="wh40k-plunger.png"
         model="plunger.spm"   speed="35"
         min-height="0.2"      max-height="1.0"
         force-updown="35"     force-to-target="15"

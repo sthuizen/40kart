@@ -1,0 +1,3 @@
+Original procedural models and vector icons for sthuizen's unofficial Warhammer kart fan mod.
+Created from scratch; no extracted commercial models or textures. Warhammer properties belong to Games Workshop.
+Models and SVG/PNG art: CC-BY-SA 4.0. Generator code follows the repository license.

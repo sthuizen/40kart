@@ -1,0 +1,36 @@
+{
+  "models": [
+    "gift-box",
+    "nitrotank-small",
+    "nitrotank-big",
+    "banana",
+    "bubblegum",
+    "bowling",
+    "cake",
+    "rubber_ball",
+    "plunger",
+    "anchor",
+    "bomb",
+    "parachute",
+    "swatter",
+    "bubblegum_shield"
+  ],
+  "icons": {
+    "bowling": "KRAK",
+    "cake": "FRAG",
+    "zipper": "PLASMA",
+    "bubblegum": "FIELD / OIL",
+    "anchor": "GRAV LOCK",
+    "switch": "WARP",
+    "swatter": "THUNDER",
+    "rubber_ball": "HUNTER",
+    "parachute": "BRAKE PACK",
+    "plunger": "GRAPPLE",
+    "bomb": "MELTA",
+    "bonus-box": "REQUISITION",
+    "nitro-small": "PLASMA CELL",
+    "nitro-big": "PLASMA x2",
+    "banana": "PROX MINE"
+  },
+  "behaviour": "Original STK physics, targeting, durations and probabilities retained."
+}

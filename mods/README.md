@@ -16,24 +16,26 @@ From the repository root:
 Alternatively, start `play.sh` normally and select **Ultramarine** from the
 standard or **warhammer** kart group. The kart uses the existing heavy class,
 with a small engine sound. Select **Macragge Motor Pool** from the standard or
-**warhammer** track group to race on the themed course. The standard weapons
-still apply.
+**warhammer** track group to race on the themed course. Pickups, weapons and
+their HUD art use the 40K arsenal described below.
 
 ## Macragge Motor Pool
 
-A light-hearted Ultramarines coastal training outpost, derived from **Around
-the Lighthouse**. Blue-and-gold checkpoint gates, chapter banners, hazard
-barriers, supply crates, bunkers and a beacon fortress dress the course. The
-road is plated steel, the lighthouse has chapter armour, and the rainy night
-has become a clear day. Signs include “Courage. Honour. Tiny wheels.” and
-“Mind the pauldrons”.
+An Ultramarines motor pool on a desolate, ash-covered coast, derived from
+**Around the Lighthouse**. Scorched bare trees, cracked masonry, Gothic ruins,
+abandoned tanks, soot plumes, rusted machinery and steel perimeter rails replace
+the green park scenery. Dust haze and a grey sky surround the weathered metal
+road, armoured lighthouse, bunkers and beacon fortress. Blue-and-gold chapter
+markings and the playful “Courage. Honour. Tiny wheels.” signs remain.
 
 ![Macragge Motor Pool in game](previews/macragge-outpost-start.jpg)
 
-The original Lighthouse stays available. Its route mesh, collision geometry,
-quads, graph, lap checks and pickup locations are preserved in the derivative;
-the new props are non-colliding scenery outside the racing line. Forward and
-reverse races are supported, with three laps by default.
+The original Lighthouse stays available. Its race mesh, collision surface,
+quads, graph, lap checks and pickup locations are preserved in the derivative.
+All 70 original library instances are restyled: dead trees, steel rails and
+posts, and armoured lamps. Replacement boundary rails retain static box
+collision at their former transforms; other new scenery is non-colliding.
+Forward and reverse races are supported, with three laps by default.
 
 Runtime assets: `data/tracks/macragge_outpost/`. Original prop models are in
 `mods/source/macragge_outpost.blend`, in separate labelled collections; editable
@@ -54,14 +56,65 @@ original route hashes. This is an unofficial fan project.
 
 Validation: the native game loaded the graphical course and its custom props
 and textures. Four AI karts, including Ultramarine, finished a full lap in
-each direction, with zero rescues. The asset checker verifies unchanged route,
-collision, checks, pickups and original libraries, as well as prop textures,
-unique IDs and non-colliding scenery settings.
+each direction, with zero rescues. The asset checker verifies unchanged race
+geometry, checks and pickups, original scenery replacement positions, prop
+textures, unique IDs and the intended scenery collision settings.
 
 For repeatable in-game captures, add `--profile-laps=1 --profile-screenshots=8`
 to a race command. Screenshots are saved under the project’s local
 `../.local/data/supertuxkart/screenshots/` folder. Profiling drives automatically
 and mutes audio.
+
+## 40K arsenal and road pickups
+
+![Original 40K-inspired HUD icons](previews/warhammer-arsenal.png)
+
+| Existing gameplay role | New appearance |
+| --- | --- |
+| Present / random weapon pickup | Sealed requisition crate with skull and purity seal |
+| Small / large nitro bottle | Caged cyan plasma cell, in two sizes |
+| Banana hazard | Spiked proximity mine |
+| Bubblegum trap / shield | Promethium spill / open cyan power-field cage |
+| Bowling ball / cake | Rolling krak grenade / thrown frag grenade |
+| Rubber ball | Pursuing servo skull / homing shell |
+| Plunger | Grapple harpoon; auspex-jammer plate when the view is blocked |
+| Swatter | Animated servo-mounted thunder hammer |
+| Zipper / switch | Plasma surge / warp-transfer HUD symbols |
+| Anvil / parachute / attached bomb | Grav lock / Mechanicus brake pack / melta charge |
+
+All ten inventory icons, attachment status icons, projectile meshes, traps and
+road pickups are themed. Matching distant pickup meshes prevent the old presents
+and bottles appearing at longer distances. Icons have transparent corners and
+distinct silhouettes, with the same dark enamel and gold rim. Gameplay tuning,
+probabilities, durations, targeting and original mesh extents remain unchanged; the existing Space
+Marine voice triggers continue to apply.
+
+[In-game inventory icon and power-field shield](previews/warhammer-weapons-in-game.jpg)
+
+The arsenal applies throughout this mod build. A small model overlay in
+`data/warhammer/models/` takes precedence over installed models, with untouched
+assets falling back to STK. All art is original procedural geometry or SVG,
+with editable sources in `mods/source/warhammer_arsenal.blend` and
+`mods/source/arsenal/`; attribution is in the overlay's `ASSET-CREDITS.txt`.
+
+```bash
+./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_arsenal.py
+python tools/mod/check_arsenal.py
+SDL_VIDEODRIVER=offscreen STK_CONFIG_HOME="$PWD/../.local/warzone-preview-config" \
+  ./tools/mod/play.sh --windowed --screensize=1024x768 --no-sound \
+  --race-now --track=macragge_outpost --kart=ultramarine_trike --numkarts=4 \
+  --profile-time=64 --arsenal-audit --seed=1 --disable-dynamic-lights --log=0 \
+  > ../logs/arsenal-audit.log 2>&1
+python tools/mod/check_arsenal.py ../logs/arsenal-audit.log
+```
+
+The opt-in audit grants and fires every weapon, then exercises three attachments,
+the view obstruction and the shield. It saves in-game screenshots, checks the
+actual loaded palette and reports any game errors. It never runs in normal play.
+For a fast logic-only run, replace the graphical display flags with
+`--no-graphics`, and add `--headless` after the log path passed to the checker;
+that skips the GPU palette assertion while retaining the gameplay audit.
 
 ## Ultramarine combat trike
 

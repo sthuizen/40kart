@@ -53,14 +53,14 @@ struct  initAttachmentType {Attachment::AttachmentType attachment;
 
 static const initAttachmentType iat[]=
 {
-    {Attachment::ATTACH_PARACHUTE,        "parachute.spm",        "parachute-attach-icon.png"    },
-    {Attachment::ATTACH_BOMB,             "bomb.spm",             "bomb-attach-icon.png"         },
-    {Attachment::ATTACH_ANVIL,            "anchor.spm",           "anchor-attach-icon.png"       },
-    {Attachment::ATTACH_SWATTER,          "swatter.spm",          "swatter-icon.png"             },
-    {Attachment::ATTACH_NOLOKS_SWATTER,   "swatter_nolok.spm",    "swatter-icon.png"             },
-    {Attachment::ATTACH_SWATTER_ANIM,     "swatter_anim.spm",     "swatter-icon.png"             },
-    {Attachment::ATTACH_BUBBLEGUM_SHIELD, "bubblegum_shield.spm", "shield-icon.png"              },
-    {Attachment::ATTACH_NOLOK_BUBBLEGUM_SHIELD, "bubblegum_shield_nolok.spm", "shield-icon.png"              },
+    {Attachment::ATTACH_PARACHUTE,        "parachute.spm",        "wh40k-parachute.png" },
+    {Attachment::ATTACH_BOMB,             "bomb.spm",             "wh40k-bomb.png"      },
+    {Attachment::ATTACH_ANVIL,            "anchor.spm",           "wh40k-anchor.png"    },
+    {Attachment::ATTACH_SWATTER,          "swatter.spm",          "wh40k-swatter.png"   },
+    {Attachment::ATTACH_NOLOKS_SWATTER,   "swatter_nolok.spm",    "wh40k-swatter.png"   },
+    {Attachment::ATTACH_SWATTER_ANIM,     "swatter_anim.spm",     "wh40k-swatter.png"   },
+    {Attachment::ATTACH_BUBBLEGUM_SHIELD, "bubblegum_shield.spm", "wh40k-bubblegum.png" },
+    {Attachment::ATTACH_NOLOK_BUBBLEGUM_SHIELD, "bubblegum_shield_nolok.spm", "wh40k-bubblegum.png" },
     {Attachment::ATTACH_MAX,              "",                     ""                             },
 };
 
