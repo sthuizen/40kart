@@ -213,7 +213,7 @@ void RaceResultGUI::init()
         m_icon_bank->addTextureAsSprite(prop->getIconMaterial()->getTexture());
     }
 
-    const KartProperties* prop = kart_properties_manager->getKart("tux");
+    const KartProperties* prop = kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
     m_icon_default_kart = m_icon_bank->addTextureAsSprite(prop->getIconMaterial()->getTexture());
 
     // 128 is the height of the image file
@@ -2341,7 +2341,7 @@ int RaceResultGUI::displayChallengeInfo(int x, int y, bool increase_density)
     {
         // The translated string might be too long, implement word wrap
         std::vector<irr::gui::GlyphLayout> best_while_slower_layout;
-        text_string = _("Reached Requirements of SuperTux");
+        text_string = _("Reached Requirements of Veteran");
         the_font->initGlyphLayouts(text_string,
                                    best_while_slower_layout);
         irr::gui::breakGlyphLayouts(best_while_slower_layout,

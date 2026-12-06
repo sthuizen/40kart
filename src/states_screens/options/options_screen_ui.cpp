@@ -275,6 +275,8 @@ void OptionsScreenUI::init()
         }
     }
     speedrun_timer->setState( UserConfigParams::m_speedrun_mode );
+    getWidget("legacy-story-timer")->setCollapsed(true, this);
+    getWidget("legacy-speedrun-timer")->setCollapsed(true, this);
 }   // init
 
 // -----------------------------------------------------------------------------

@@ -2,7 +2,7 @@
 <stkgui>
     <icon-button id="back" x="1%" y="0" height="9%" icon="gui/icons/back.png"/>
     <div x="1%" y="1%" width="98%" height="98%" layout="vertical-row" >
-        <header width="80%" height="8%" align="center" text="SuperTuxKart Help" text_align="center"/>
+        <header width="80%" height="8%" align="center" text="40-K(art) Help" text_align="center"/>
         <spacer height="1%" width="100%"/>
 
         <div width="100%" height="91%" layout="horizontal-row" >
@@ -15,9 +15,9 @@
                 <icon-button id="page3" width="128" height="128" icon="gui/icons/gift.png"
                         I18N="Tab in help menu" text="Powerups"/>
                 <icon-button id="page4" width="128" height="128" icon="gui/icons/banana.png"
-                        I18N="Tab in help menu" text="Bananas"/>
+                        I18N="Tab in help menu" text="Mines"/>
                 <icon-button id="page5" width="128" height="128" icon="gui/icons/story_mode_book.png"
-                        I18N="Tab in help menu" text="Story Mode"/>
+                        I18N="Tab in help menu" text="Faction Circuit"/>
                 <icon-button id="page6" width="128" height="128" icon="gui/icons/mass.png"
                         I18N="Tab in help menu" text="Kart classes"/>
                 <icon-button id="page7" width="128" height="128" icon="gui/icons/options_input.png"
@@ -42,13 +42,13 @@
                     <spacer width="3%" height="100%"/>
                     <bubble proportion="7" height="100%" word_wrap="true"
                             I18N="In the help menu"
-                            text="Collect blue gift boxes, they will give you powerups."/>
+                            text="Collect requisition crates, they will give you powerups."/>
                     <spacer width="3%" height="100%"/>
                     <icon align="center" width="8%" height="100%" icon="gui/icons/banana.png"/>
                     <spacer width="3%" height="100%"/>
                     <bubble proportion="3" height="100%" word_wrap="true"
                             I18N="In the help menu"
-                            text="Avoid bananas!"/>
+                            text="Avoid proximity mines!"/>
                 </div>
 
                 <div width="100%" proportion="6" layout="horizontal-row">
@@ -56,7 +56,7 @@
                     <spacer width="3%" height="100%"/>
                     <bubble proportion="3" height="100%" word_wrap="true"
                             I18N="In the help menu"
-                            text="Collecting nitro allows you to get speed boosts whenever you wish by pressing the appropriate key or button. You can see your current level of nitro in the gauge at the bottom-right of the race screen."/>
+                            text="Collecting plasma cells allows you to get speed boosts whenever you wish by pressing the appropriate key or button. You can see your current plasma charge in the gauge at the bottom-right of the race screen."/>
                     </div>
 
                 <div width="100%" proportion="4" layout="horizontal-row">
@@ -64,7 +64,7 @@
                     <spacer width="3%" height="100%"/>
                     <bubble proportion="2" height="100%" word_wrap="true"
                             I18N="In the help menu"
-                            text="If you see a button with a lock like this one, you need to complete a challenge to unlock it."/>
+                            text="All eight faction racers and their home tracks are ready to race. Choose Faction Circuit to visit every world."/>
                 </div>
 
                 <div width="100%" proportion="6" layout="horizontal-row">

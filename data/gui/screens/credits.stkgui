@@ -16,7 +16,7 @@
 
             <spacer proportion="5" />
 
-            <button proportion="2" id="donate" width="fit" align="center" text="Donate"/>
+            <button proportion="2" id="donate" width="fit" align="center" text="Support the Engine"/>
 
         </div>
 

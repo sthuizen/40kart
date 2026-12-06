@@ -300,6 +300,7 @@ extern "C" {
 #include <IrrlichtDevice.h>
 
 static void cleanSuperTuxKart();
+static std::string interface_audit_page;
 static void cleanUserConfig();
 void runUnitTests();
 
@@ -578,8 +579,7 @@ void cmdLineHelp()
 {
     fprintf(stdout,
     "Usage: %s [OPTIONS]\n\n"
-    "Run SuperTuxKart, a go-kart racing game that features "
-    "Tux and friends.\n\n"
+    "Run 40-K(art), a light-hearted faction kart racer.\n\n"
     "Options:\n"
     "  -N,  --no-start-screen  Immediately start race without showing a "
                               "menu.\n"
@@ -616,7 +616,7 @@ void cmdLineHelp()
     "  -f,  --fullscreen       Use fullscreen display.\n"
     "  -w,  --windowed         Use windowed display (default).\n"
     "  -s,  --screensize=WxH   Set the display size (e.g. 320x200).\n"
-    "  -v,  --version          Print version of SuperTuxKart.\n"
+    "  -v,  --version          Print version of 40-K(art).\n"
     "       --trackdir=DIR     A directory from which additional tracks are "
                               "loaded.\n"
     "       --seed=n           Seed for random number generation to provide reproducible behavior.\n"
@@ -626,6 +626,7 @@ void cmdLineHelp()
                               "seconds.\n"
     "       --profile-screenshots=n   Save an in-game screenshot every n "
                               "seconds in profile mode.\n"
+    "       --interface-audit=PAGE Render a native menu or race UI check and exit.\n"
     "       --arsenal-audit    Exercise weapon art in an automatic profile race.\n"
     "       --benchmark        Start Benchmark Mode, save results and exit.\n"
     "       --benchmark-file=file Specify which benchmark replay file to use.\n"
@@ -756,8 +757,8 @@ void cmdLineHelp()
     "                                      fullscreen window, eg. HDMI-0\n"
 #endif
     "\n"
-    "You can visit SuperTuxKart's homepage at "
-    "https://supertuxkart.net\n\n",
+    "Visit 40-K(art) on GitHub at "
+    "https://github.com/sthuizen/stk-code\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdLineHelp
@@ -766,8 +767,7 @@ void cmdDebugHelp()
 {
     fprintf(stdout,
     "Usage: %s [OPTIONS]\n\n"
-    "Run SuperTuxKart, a go-kart racing game that features "
-    "Tux and friends.\n\n"
+    "Run 40-K(art), a light-hearted faction kart racer.\n\n"
     "Debug options (some work only if artist debug mode is enabled):\n"
     "       --debug=s                   s=all Log everything, s=addons Log addons management,\n"
     "                                   s=gui Log GUI events, s=flyable Log flyables,\n"
@@ -801,8 +801,8 @@ void cmdDebugHelp()
     "                                   debugging client/server item management.\n"
     "       --network-item-debugging    Print item handling debug information.\n"
     "\n"
-    "You can visit SuperTuxKart's homepage at "
-    "https://supertuxkart.net\n\n",
+    "Visit 40-K(art) on GitHub at "
+    "https://github.com/sthuizen/stk-code\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdDebugHelp
@@ -831,7 +831,7 @@ int handleCmdLineOutputModifier()
     if(CommandLine::has("--version") || CommandLine::has("-v"))
     {
         Log::info("main", "==============================");
-        Log::info("main", "SuperTuxKart, %s.", STK_VERSION ) ;
+        Log::info("main", "40-K(art), %s.", STK_VERSION ) ;
         Log::info("main", "==============================");
         cleanUserConfig();
         exit(0);
@@ -1105,6 +1105,7 @@ int handleCmdLinePreliminary()
 #ifndef SERVER_ONLY
     if (CommandLine::has("--audio-settings-audit"))
         OptionsScreenAudio::enableAudit();
+    CommandLine::has("--interface-audit", &interface_audit_page);
 #endif
 
     if (CommandLine::has("--seed", &n))
@@ -1172,7 +1173,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
         RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_SOCCER);
         std::vector<std::string> l;
         for (int i = 0; i < 8; i++)
-            l.push_back("tux");
+            l.push_back(UserConfigParams::m_default_kart.getDefaultValue());
         RaceManager::get()->setDefaultAIKartList(l);
         RaceManager::get()->setNumKarts(9);
         RaceManager::get()->setMaxGoal(30);
@@ -1192,7 +1193,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
         RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_3_STRIKES);
         std::vector<std::string> l;
         for (int i = 0; i < 8; i++)
-            l.push_back("tux");
+            l.push_back(UserConfigParams::m_default_kart.getDefaultValue());
         RaceManager::get()->setDefaultAIKartList(l);
         RaceManager::get()->setTrack(track);
         RaceManager::get()->setNumKarts(8);
@@ -1943,6 +1944,17 @@ void initUserConfig()
     // depend on artist debug flag). So init the rest of the file manager
     // after reading the user config file.
     file_manager->init();
+    if (!UserConfigParams::m_faction_ui_migrated)
+    {
+        UserConfigParams::m_skin_file = "40kart";
+        UserConfigParams::m_last_used_kart_group = "warhammer";
+        UserConfigParams::m_last_used_track_group = "warhammer";
+        UserConfigParams::m_last_track = "macragge_outpost";
+        UserConfigParams::m_default_num_karts = 8;
+        UserConfigParams::m_num_karts_per_gamemode[RaceManager::MINOR_MODE_NORMAL_RACE] = 8;
+        UserConfigParams::m_num_karts_per_gamemode[RaceManager::MAJOR_MODE_GRAND_PRIX] = 8;
+        UserConfigParams::m_faction_ui_migrated = true;
+    }
     if (UserConfigParams::m_language.toString() != "system")
     {
 #ifdef WIN32
@@ -2176,7 +2188,7 @@ void askForInternetPermission()
     };   // ConfirmServer
 
     MessageDialog *dialog =
-    new MessageDialog(_("SuperTuxKart may connect to a server "
+    new MessageDialog(_("40-K(art) may connect to a server "
         "to download add-ons and notify you of updates.") + L"\n\n"
         + _("Please read our privacy policy at %s.",
             StringUtils::utf8ToWide(stk_config->m_privacy_url))
@@ -2566,7 +2578,7 @@ int main(int argc, char *argv[])
                     #endif
                     MessageDialog *dialog = new MessageDialog(_(
                         "Your graphics driver appears to be very old. Please "
-                        "check if an update is available. SuperTuxKart "
+                        "check if an update is available. 40-K(art) "
                         "recommends a driver supporting %s or better. The game "
                         "will likely still run, but in a reduced-graphics mode.",
                         version),
@@ -2588,7 +2600,14 @@ int main(int argc, char *argv[])
 #endif
 
 #ifndef SERVER_ONLY
-        if (OptionsScreenAudio::isAuditEnabled())
+        if (!interface_audit_page.empty())
+        {
+            if (!PlayerManager::getCurrentPlayer())
+                PlayerManager::get()->setCurrentPlayer(PlayerManager::get()->addNewPlayer(L"Inspector"));
+            MainMenuScreen::getInstance()->push();
+            main_loop->enableInterfaceAudit(interface_audit_page);
+        }
+        else if (OptionsScreenAudio::isAuditEnabled())
             OptionsScreenAudio::getInstance()->push();
         else
 #endif
@@ -2711,6 +2730,9 @@ int main(int argc, char *argv[])
     }
 
     /* Program closing...*/
+    // A dialog can restore input mode, unpause the world or resume audio.
+    // Dismiss it while all of those managers and active players still exist.
+    GUIEngine::ModalDialog::dismiss();
 
 #ifdef ENABLE_WIIUSE
     if(wiimote_manager)
@@ -2787,7 +2809,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
  */
 static void cleanSuperTuxKart()
 {
-
     delete main_loop;
 
     if(Online::RequestManager::isRunning())

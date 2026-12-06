@@ -41,6 +41,7 @@ class XMLNode;
 class KartPropertiesManager: public NoCopy
 {
 private:
+    std::set<std::string> m_faction_roster;
     /** The list of all directories in which to search for karts. */
     static std::vector<std::string>          m_kart_search_path;
 

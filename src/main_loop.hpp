@@ -24,6 +24,7 @@
 #include "utils/types.hpp"
 #include <atomic>
 #include <chrono>
+#include <string>
 
 /** Management class for the whole gameflow, this is where the
     main-loop is */
@@ -47,6 +48,9 @@ private:
     bool m_frame_before_loading_world;
 
     bool m_download_assets;
+    std::string m_interface_audit;
+    float m_interface_audit_time = 0.0f;
+    bool m_interface_audit_shot = false;
 
     Synchronised<int> m_ticks_adjustment;
 
@@ -66,6 +70,7 @@ public:
          MainLoop(unsigned parent_pid, bool download_assets = false);
         ~MainLoop();
     void run();
+    void enableInterfaceAudit(const std::string& page) { m_interface_audit = page; }
     /** Set the abort flag, causing the mainloop to be left. */
     void abort() { m_abort = true; }
     void requestAbort() { m_request_abort = true; }

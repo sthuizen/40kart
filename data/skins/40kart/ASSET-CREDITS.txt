@@ -1,0 +1,6 @@
+40-K(art) Command Deck skin and vector icon artwork: sthuizen's kart mod, CC BY-SA 4.0.
+Native skin layout adapted from STK Classic by Dakal and Marianne Gagnon (CC BY-SA 3.0+).
+HUD alpha silhouettes adapted from STK's existing GUI assets; underlying attribution retained in data/gui/icons/licenses.txt.
+Fonts: Liberation Sans, SIL Open Font License; see data/ttf/LICENSE.
+Original hero racers, vehicles and requisition/plasma/mine icons: the faction kart mod; CC BY-SA 4.0.
+Warhammer is a Games Workshop property. Unofficial fan project, built on SuperTuxKart.

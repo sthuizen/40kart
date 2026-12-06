@@ -1,15 +1,21 @@
-# SuperTuxKart
-[![Linux build status](https://github.com/supertuxkart/stk-code/actions/workflows/linux.yml/badge.svg)](https://github.com/supertuxkart/stk-code/actions/workflows/linux.yml)
-[![Apple build status](https://github.com/supertuxkart/stk-code/actions/workflows/apple.yml/badge.svg)](https://github.com/supertuxkart/stk-code/actions/workflows/apple.yml)
-[![Windows build status](https://github.com/supertuxkart/stk-code/actions/workflows/windows.yml/badge.svg)](https://github.com/supertuxkart/stk-code/actions/workflows/windows.yml)
-[![Switch build status](https://github.com/supertuxkart/stk-code/actions/workflows/switch.yml/badge.svg)](https://github.com/supertuxkart/stk-code/actions/workflows/switch.yml)
-[![#supertuxkart on the libera IRC network](https://img.shields.io/badge/libera-%23supertuxkart-brightgreen.svg)](https://web.libera.chat/?channels=#supertuxkart)
+# 40-K(art)
 
-SuperTuxKart is a free kart racing game. It focuses on fun and not on realistic kart physics. Instructions can be found on the in-game help page.
+Eight factions. Tiny wheels. Big galaxy.
 
-The SuperTuxKart homepage can be found at <https://supertuxkart.net/>. There is also our [FAQ](https://supertuxkart.net/FAQ) and information on how get in touch with the [community](https://supertuxkart.net/Community).
+A lighthearted Warhammer-inspired kart racer built on SuperTuxKart: oversized
+faction drivers, absurdly small vehicles, eight themed worlds, faction voices,
+40K-styled pickups and weapons, and an original faction soundtrack.
 
-The latest release binaries can be found [here](https://github.com/supertuxkart/stk-code/releases/latest), and those of preview releases [here](https://github.com/supertuxkart/stk-code/releases/preview).
+![40-K(art) main menu](mods/previews/interface/menu.png)
+
+Start with `./tools/mod/play.sh`, or launch **40-K(art)** from the desktop
+application launcher. Choose **Race**, **Faction Circuit**, or **Split-screen**.
+Only the eight faction racers are available in selection and random AI grids.
+
+See [the mod guide](mods/README.md) for the complete roster, tracks, soundtrack,
+editable sources, build commands and validation tools. This is an unofficial fan
+project; Warhammer is a Games Workshop property. SuperTuxKart engine credits and
+original asset licenses are retained.
 
 ## Hardware Requirements
 Any hardware that supports OpenGL >= 3.3 or OpenGL ES >= 3.0 should be able to run SuperTuxKart. For Android, Android 5.0 or greater is required.

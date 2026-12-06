@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.sthuizen.FortyKart</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <launchable type="desktop-id">40kart.desktop</launchable>
+  <name>40-K(art)</name>
+  <summary>Eight factions, tiny vehicles and a very big galaxy</summary>
+  <developer id="io.github.sthuizen"><name>sthuizen</name></developer>
+  <description>
+    <p>A lighthearted faction kart racer built on SuperTuxKart. Oversized drivers
+    compete on absurdly small vehicles across eight themed worlds, with faction
+    voices, a custom arsenal and an original soundtrack.</p>
+    <p>Race solo, play local split-screen or enter the eight-world Faction Circuit.
+    This is an unofficial Warhammer-inspired fan project. Warhammer is a Games
+    Workshop property; original engine and asset credits are retained.</p>
+  </description>
+  <url type="homepage">https://github.com/sthuizen/stk-code</url>
+  <url type="bugtracker">https://github.com/sthuizen/stk-code/issues</url>
+  <categories><category>Game</category><category>ArcadeGame</category></categories>
+  <provides><binary>supertuxkart</binary></provides>
+</component>

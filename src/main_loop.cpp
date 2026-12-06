@@ -52,6 +52,19 @@
 #include "states_screens/dialogs/server_info_dialog.hpp"
 #include "states_screens/online/server_selection.hpp"
 #include "states_screens/main_menu_screen.hpp"
+#ifndef SERVER_ONLY
+#include "guiengine/widgets/ribbon_widget.hpp"
+#include "karts/kart_properties_manager.hpp"
+#include "states_screens/offline_kart_selection.hpp"
+#include "states_screens/tracks_and_gp_screen.hpp"
+#include "states_screens/options/options_screen_audio.hpp"
+#include "states_screens/options/options_screen_ui.hpp"
+#include "states_screens/help/help_screen_1.hpp"
+#include "states_screens/help/help_screen_3.hpp"
+#include "states_screens/credits.hpp"
+#include "states_screens/dialogs/race_paused_dialog.hpp"
+#include "karts/abstract_kart.hpp"
+#endif
 #include "states_screens/state_manager.hpp"
 #include "utils/profiler.hpp"
 #include "utils/string_utils.hpp"
@@ -577,6 +590,67 @@ void MainLoop::run()
                 PROFILER_PUSH_CPU_MARKER("Input/GUI", 0x7F, 0x00, 0x00);
                 input_manager->update(frame_duration);
                 GUIEngine::update(frame_duration);
+#ifndef SERVER_ONLY
+                // Exercise real navigation callbacks and render the native UI.
+                if (!m_interface_audit.empty())
+                {
+                    const bool race_audit = m_interface_audit == "hud" ||
+                        m_interface_audit == "results" || m_interface_audit == "pause";
+                    const float previous = m_interface_audit_time;
+                    m_interface_audit_time += frame_duration;
+                    if (previous < 0.5f && m_interface_audit_time >= 0.5f)
+                    {
+                        auto menu = MainMenuScreen::getInstance();
+                        if (m_interface_audit == "roster" || m_interface_audit == "setup" ||
+                            m_interface_audit == "circuit" || m_interface_audit == "tracks" ||
+                            m_interface_audit == "multiplayer" || race_audit)
+                        {
+                            auto ribbon = menu->getWidget<GUIEngine::RibbonWidget>("menu_toprow");
+                            ribbon->select(m_interface_audit == "circuit" ? "story" :
+                                m_interface_audit == "multiplayer" ? "multiplayer" : "new", 0);
+                            menu->eventCallback(ribbon, "menu_toprow", 0);
+                        }
+                        else if (m_interface_audit == "audio") OptionsScreenAudio::getInstance()->push();
+                        else if (m_interface_audit == "interface") OptionsScreenUI::getInstance()->push();
+                        else if (m_interface_audit == "help") HelpScreen1::getInstance()->push();
+                        else if (m_interface_audit == "weapons") HelpScreen3::getInstance()->push();
+                        else if (m_interface_audit == "credits") CreditsScreen::getInstance()->push();
+                    }
+                    if (previous < 1.3f && m_interface_audit_time >= 1.3f &&
+                        (m_interface_audit == "setup" || m_interface_audit == "circuit" || m_interface_audit == "tracks" || race_audit))
+                    {
+                        auto karts = OfflineKartSelectionScreen::getInstance();
+                        karts->eventCallback(karts->getWidget("continue"), "continue", 0);
+                        if (m_interface_audit == "tracks") TracksAndGPScreen::getInstance()->push();
+                        if (race_audit)
+                        {
+                            UserConfigParams::m_race_now = true;
+                            UserConfigParams::m_no_high_scores = true;
+                            RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
+                            RaceManager::get()->setNumKarts(8);
+                            RaceManager::get()->startSingleRace("macragge_outpost", 1, false);
+                            for (unsigned i = 0; i < World::getWorld()->getNumKarts(); i++)
+                                Log::info("InterfaceAudit", "grid=%s", World::getWorld()->getKart(i)->getIdent().c_str());
+                        }
+                    }
+                    if (previous < 4.5f && m_interface_audit_time >= 4.5f && race_audit)
+                    {
+                        if (m_interface_audit == "results") World::getWorld()->terminateRace();
+                        else if (m_interface_audit == "pause") new RacePausedDialog(0.8f, 0.8f);
+                    }
+                    const float screenshot_time = m_interface_audit == "results" ? 9.5f : race_audit ? 5.5f : 2.8f;
+                    if (m_interface_audit_time >= screenshot_time && !m_interface_audit_shot)
+                    {
+                        Log::info("InterfaceAudit", "page=%s screen=%s skin=%s racers=%u",
+                            m_interface_audit.c_str(), GUIEngine::getCurrentScreen() ?
+                            GUIEngine::getCurrentScreen()->getName().c_str() : "race",
+                            UserConfigParams::m_skin_file.c_str(), kart_properties_manager->getNumberOfKarts());
+                        irr_driver->requestScreenshot();
+                        m_interface_audit_shot = true;
+                    }
+                    if (m_interface_audit_time >= screenshot_time + 1.0f) abort();
+                }
+#endif
                 PROFILER_POP_CPU_MARKER();
                 if (!m_download_assets)
                 {

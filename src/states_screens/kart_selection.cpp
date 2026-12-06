@@ -41,6 +41,7 @@
 #include "modes/overworld.hpp"
 #include "network/network_config.hpp"
 #include "states_screens/race_setup_screen.hpp"
+#include "states_screens/gp_info_screen.hpp"
 #include "utils/log.hpp"
 #include "utils/random_generator.hpp"
 #include "utils/string_utils.hpp"
@@ -237,7 +238,9 @@ void KartSelectionScreen::beforeAddingWidget()
     // Add other groups after
     for (int n=0; n<group_amount; n++)
     {
-        if (groups[n] == "standard") // Fix capitalization (#4622)
+        if (groups[n] == "warhammer")
+            tabs->addTextChild( _("Factions"), groups[n]);
+        else if (groups[n] == "standard") // Fix capitalization (#4622)
             tabs->addTextChild( _("Standard") , groups[n]);
         else // Try to translate group names
             tabs->addTextChild( _(groups[n].c_str()) , groups[n]);
@@ -817,7 +820,7 @@ void KartSelectionScreen::updateKartStats(uint8_t widget_id,
     if (kp && kp->isAddon() && nc->isNetworking() && nc->useTuxHitboxAddon() &&
         nc->getServerCapabilities().find(
         "real_addon_karts") == nc->getServerCapabilities().end())
-        kp = kart_properties_manager->getKart("tux");
+        kp = kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
     if (kp != NULL)
     {
         w->setValues(kp, m_kart_widgets[widget_id].getHandicap());
@@ -1300,6 +1303,13 @@ void KartSelectionScreen::allPlayersDone()
         m_from_overworld = false; // valid once
         m_go_to_overworld_next = false;
         OverWorld::enterOverWorld();
+    }
+    else if (m_faction_circuit)
+    {
+        m_faction_circuit = false;
+        RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
+        GPInfoScreen::getInstance()->setGP("5_warhammer_circuit");
+        GPInfoScreen::getInstance()->push();
     }
     else
     {

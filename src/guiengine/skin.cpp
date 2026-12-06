@@ -3098,7 +3098,7 @@ video::SColor Skin::getColor (EGUI_DEFAULT_COLOR color) const
 const wchar_t*  Skin::getDefaultText (EGUI_DEFAULT_TEXT text) const
 {
     // No idea what this is for
-    return L"SuperTuxKart";
+    return L"40-K(art)";
 }   // getDefaultText
 
 // -----------------------------------------------------------------------------

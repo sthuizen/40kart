@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roster name="40-K(art)" default="ultramarine_trike">
+  <kart id="ultramarine_trike" />
+  <kart id="ork_scrapbuggy" />
+  <kart id="eldar_gravbike" />
+  <kart id="necron_skimmer" />
+  <kart id="chaos_minidozer" />
+  <kart id="tau_monowheel" />
+  <kart id="guard_scoutwalker" />
+  <kart id="sister_sidecar" />
+</roster>

@@ -4235,7 +4235,7 @@ bool ServerLobby::setPlayerKarts(const NetworkString& ns, STKPeer* peer) const
             else
             {
                 const KartProperties* tux_kp =
-                    kart_properties_manager->getKart("tux");
+                    kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
                 kart_data = KartData(tux_kp);
                 kart_data.m_kart_type = type;
             }

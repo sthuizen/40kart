@@ -101,7 +101,7 @@ void AbstractKart::loadKartProperties(const std::string& new_ident,
         // can use any addon karts with different graphical kart model
         if (!UserConfigParams::m_addon_tux_online)
             kp_addon = kp;
-        kp = kart_properties_manager->getKart(std::string("tux"));
+        kp = kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
     }
     if (kp == NULL)
     {
@@ -112,7 +112,7 @@ void AbstractKart::loadKartProperties(const std::string& new_ident,
             Log::warn("Abstract_Kart", "Unknown kart %s, fallback to tux",
                 new_ident.c_str());
         }
-        kp = kart_properties_manager->getKart(std::string("tux"));
+        kp = kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
         if (NetworkConfig::get()->isNetworking() && official_kart)
         {
             const KartProperties* official_kp = OfficialKarts::getKartByIdent(

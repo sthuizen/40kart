@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<kart name="Necron Overlord" version="3" model-file="necron_skimmer.spm" icon-file="icon.png" minimap-icon-file="minimap.png" shadow-file="shadow.png" type="medium" groups="standard warhammer" rgb="0.35 1 0.035">
+<kart name="Necron Overlord" version="3" model-file="necron_skimmer.spm" icon-file="icon.png" minimap-icon-file="minimap.png" shadow-file="shadow.png" type="medium" groups="warhammer" rgb="0.35 1 0.035">
   <sounds engine="small" />
   <voices file="voices.xml" />
   <animations left="0" straight="20" right="40" start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120" start-losing="140" start-losing-loop="155" end-losing="180" start-jump="200" start-jump-loop="215" end-jump="230" speed="25" />

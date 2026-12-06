@@ -2,7 +2,7 @@
 <stkgui>
     <icon-button id="back" x="1%" y="0" height="9%" icon="gui/icons/back.png"/>
     <div x="1%" y="1%" width="98%" height="98%" layout="vertical-row" >
-        <header width="80%" height="8%" align="center" text="SuperTuxKart Help" text_align="center"/>
+        <header width="80%" height="8%" align="center" text="40-K(art) Help" text_align="center"/>
         <spacer height="1%" width="100%"/>
 
         <div width="100%" height="91%" layout="horizontal-row" >
@@ -15,9 +15,9 @@
                 <icon-button id="page3" width="128" height="128" icon="gui/icons/gift.png"
                         I18N="Tab in help menu" text="Powerups"/>
                 <icon-button id="page4" width="128" height="128" icon="gui/icons/banana.png"
-                        I18N="Tab in help menu" text="Bananas"/>
+                        I18N="Tab in help menu" text="Mines"/>
                 <icon-button id="page5" width="128" height="128" icon="gui/icons/story_mode_book.png"
-                        I18N="Tab in help menu" text="Story Mode"/>
+                        I18N="Tab in help menu" text="Faction Circuit"/>
                 <icon-button id="page6" width="128" height="128" icon="gui/icons/mass.png"
                         I18N="Tab in help menu" text="Kart classes"/>
                 <icon-button id="page7" width="128" height="128" icon="gui/icons/options_input.png"
@@ -27,7 +27,7 @@
             <spacer width="2%" height="100%"/>
 
             <box width="78%" height="100%" layout="vertical-row">
-                <label align="center" I18N="In the help menu" text="SuperTuxKart can be played in multiplayer mode online...:"/>
+                <label align="center" I18N="In the help menu" text="40-K(art) can be played in multiplayer mode online...:"/>
                 <div width="100%" proportion="2" layout="horizontal-row">
                     <icon align="center" width="8%" height="100%" icon="gui/icons/networking_icon.png"/>
                     <spacer width="3%" height="100%"/>

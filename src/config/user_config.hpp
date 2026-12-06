@@ -436,7 +436,7 @@ namespace UserConfigParams
                                             "Race Setup Settings") );
 
     PARAM_PREFIX IntUserConfigParam          m_default_num_karts
-            PARAM_DEFAULT(  IntUserConfigParam(4, "numkarts",
+            PARAM_DEFAULT(  IntUserConfigParam(8, "numkarts",
                             &m_race_setup_group,
                             "Default number of karts. -1 means use all") );
     PARAM_PREFIX IntUserConfigParam          m_num_laps
@@ -483,10 +483,10 @@ namespace UserConfigParams
                             "the leader, 3=3 strikes, 4=easter egg hunt, "
                             "5=soccer, 6=ghost replay") );
     PARAM_PREFIX StringUserConfigParam m_default_kart
-            PARAM_DEFAULT( StringUserConfigParam("tux", "kart",
+            PARAM_DEFAULT( StringUserConfigParam("ultramarine_trike", "kart",
                            "Kart to select by default (the last used kart)") );
     PARAM_PREFIX StringUserConfigParam m_last_used_kart_group
-            PARAM_DEFAULT( StringUserConfigParam("all", "last_kart_group",
+            PARAM_DEFAULT( StringUserConfigParam("warhammer", "last_kart_group",
                                                  "Last selected kart group") );
     PARAM_PREFIX IntUserConfigParam          m_soccer_red_ai_num
             PARAM_DEFAULT(  IntUserConfigParam(0, "soccer-red-ai-num",
@@ -951,9 +951,9 @@ namespace UserConfigParams
             "The Number of karts per gamemode.",
             {{ "gamemode-list", "gamemode", "num-karts" }},
             {
-                { 0u, 4u },
+                { 0u, 8u },
                 { 1002u, 5u },
-                { 1100u, 4u },
+                { 1100u, 8u },
                 { 1101u, 4u },
                 { 2000u, 4u },
                 { 2001u, 4u }
@@ -1261,10 +1261,10 @@ namespace UserConfigParams
                             "Name of the .items file to use.") );
 
     PARAM_PREFIX StringUserConfigParam      m_last_track
-            PARAM_DEFAULT(  StringUserConfigParam("olivermath", "last_track",
+            PARAM_DEFAULT(  StringUserConfigParam("macragge_outpost", "last_track",
                             "Name of the last track used.") );
     PARAM_PREFIX StringUserConfigParam m_last_used_track_group
-            PARAM_DEFAULT( StringUserConfigParam("all", "last_track_group",
+            PARAM_DEFAULT( StringUserConfigParam("warhammer", "last_track_group",
                            "Last selected track group") );
 
     PARAM_PREFIX StringUserConfigParam m_discord_client_id
@@ -1276,8 +1276,11 @@ namespace UserConfigParams
                            "If debug logging should be enabled for rich presence") );
 
     PARAM_PREFIX StringUserConfigParam      m_skin_file
-            PARAM_DEFAULT(  StringUserConfigParam("classic", "skin_name",
+            PARAM_DEFAULT(  StringUserConfigParam("40kart", "skin_name",
                                                   "Name of the skin to use") );
+    PARAM_PREFIX BoolUserConfigParam m_faction_ui_migrated
+            PARAM_DEFAULT( BoolUserConfigParam(false, "faction_ui_migrated",
+                            "Applied the 40-K(art) interface defaults") );
 
     // ---- settings for minimap display
     PARAM_PREFIX GroupUserConfigParam        m_minimap_setup_group

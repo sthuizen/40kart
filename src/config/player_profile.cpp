@@ -21,6 +21,7 @@
 #include "achievements/achievements_manager.hpp"
 #include "challenges/unlock_manager.hpp"
 #include "config/player_manager.hpp"
+#include "config/user_config.hpp"
 #include "io/file_manager.hpp"
 #include "io/utf_writer.hpp"
 #include "io/xml_node.hpp"
@@ -187,7 +188,7 @@ void PlayerProfile::addIcon()
     if (m_icon_filename.size() > 0 || isGuestAccount())
         return;
 
-    int n = (m_unique_id + kart_properties_manager->getKartId("tux") - 1)
+    int n = (m_unique_id + kart_properties_manager->getKartId(UserConfigParams::m_default_kart.getDefaultValue()) - 1)
           % kart_properties_manager->getNumberOfKarts();
 
     std::string source = kart_properties_manager->getKartById(n)

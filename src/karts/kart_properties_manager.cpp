@@ -28,6 +28,7 @@
 #include "graphics/material_manager.hpp"
 #include "guiengine/engine.hpp"
 #include "io/file_manager.hpp"
+#include "io/xml_node.hpp"
 #include "karts/kart_properties.hpp"
 #include "karts/xml_characteristic.hpp"
 #include "utils/log.hpp"
@@ -54,6 +55,16 @@ std::vector<std::string> KartPropertiesManager::m_kart_search_path;
 /** Constructor, only clears internal data structures. */
 KartPropertiesManager::KartPropertiesManager()
 {
+    const std::string roster_file = file_manager->getAsset("warhammer/roster.xml");
+    auto roster = std::unique_ptr<XMLNode>(file_manager->createXMLTree(roster_file));
+    if (!roster || roster->getName() != "roster")
+        Log::fatal("40Kart", "The faction roster is missing or invalid.");
+    for (unsigned int i = 0; i < roster->getNumNodes(); i++)
+    {
+        std::string id;
+        roster->getNode(i)->get("id", &id);
+        if (!id.empty()) m_faction_roster.insert(id);
+    }
     m_current_favorite_status = NULL;
     m_hat_name = "";
     m_all_groups.clear();
@@ -230,6 +241,12 @@ void KartPropertiesManager::loadAllKarts(bool loading_icon)
             }
         }   // for all files in the currently handled directory
     }   // for i
+    for (const std::string& id : m_faction_roster)
+        if (!getKart(id))
+            Log::fatal("40Kart", "Required faction racer '%s' is missing.", id.c_str());
+    if (m_faction_roster.find(UserConfigParams::m_default_kart) == m_faction_roster.end())
+        UserConfigParams::m_default_kart.revertToDefaults();
+    Log::info("40Kart", "Loaded faction roster: %u racers", (unsigned int)m_karts_properties.size());
 }   // loadAllKarts
 
 //-----------------------------------------------------------------------------
@@ -295,6 +312,11 @@ void KartPropertiesManager::loadCharacteristics(const XMLNode *root)
  */
 bool KartPropertiesManager::loadKart(const std::string &dir)
 {
+    // Apply the same roster policy to selection, random AI and downloaded karts.
+    std::string path = dir;
+    while (!path.empty() && path.back() == '/') path.pop_back();
+    const std::string id = StringUtils::getBasename(path);
+    if (m_faction_roster.find(id) == m_faction_roster.end()) return false;
     std::string config_filename = dir + "/kart.xml";
     if(!file_manager->fileExists(config_filename))
         return false;
@@ -323,7 +345,7 @@ bool KartPropertiesManager::loadKart(const std::string &dir)
     m_karts_properties.push_back(kart_properties);
     m_kart_available.push_back(true);
 
-    std::vector<std::string> groups=kart_properties->getGroups();
+    std::vector<std::string> groups = kart_properties->getGroups();
 
     for(unsigned int g=0; g<groups.size(); g++)
     {

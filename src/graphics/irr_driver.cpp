@@ -238,6 +238,13 @@ IrrDriver::~IrrDriver()
 #ifdef ENABLE_RECORDER
     ogrDestroy();
 #endif
+    // Model previews leave SP meshes in Irrlicht's cache. Their destructors
+    // release VAOs and buffers, so empty the cache before SDL drops GL.
+    if (m_device && m_device->getSceneManager())
+    {
+        m_device->getSceneManager()->clear();
+        m_device->getSceneManager()->getMeshCache()->clear();
+    }
     STKTexManager::getInstance()->kill();
     delete m_wind;
     delete m_renderer;
@@ -864,8 +871,8 @@ begin:
     // Only change video driver settings if we are showing graphics
     if (!GUIEngine::isNoGraphics())
     {
-        m_device->setWindowClass("SuperTuxKart");
-        m_device->setWindowCaption(L"SuperTuxKart");
+        m_device->setWindowClass("40kart");
+        m_device->setWindowCaption(L"40-K(art)");
         m_device->getVideoDriver()
             ->setTextureCreationFlag(video::ETCF_CREATE_MIP_MAPS, true);
         m_device->getVideoDriver()

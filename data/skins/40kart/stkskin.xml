@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin base_theme_name="40-K(art)" variant_name="Command Deck" author="sthuizen's kart mod">
+  <element type="background" image="background.jpg" horizontal-cut="true" vertical-cut="true" />
+  <element type="bottom-bar" image="panel-01-bottom-bar-neutral.png" />
+  <element type="achievement-message" image="panel-02-achievement-message-neutral.png" left_border="128" right_border="13" top_border="13" bottom_border="13" preserve_h_aspect_ratios="true" hborder_out_portion="0.3" vborder_out_portion="0" />
+  <element type="friend-message" image="panel-03-friend-message-neutral.png" left_border="128" right_border="13" top_border="13" bottom_border="13" preserve_h_aspect_ratios="true" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="error-message" image="panel-04-error-message-neutral.png" left_border="128" right_border="13" top_border="13" bottom_border="13" preserve_h_aspect_ratios="true" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="generic-message" image="panel-05-generic-message-neutral.png" left_border="128" right_border="13" top_border="13" bottom_border="13" preserve_h_aspect_ratios="true" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="button" state="neutral" image="panel-06-button-neutral.png" left_border="13" right_border="13" top_border="13" bottom_border="13" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="button" state="focused" image="panel-07-button-focused.png" left_border="13" right_border="13" top_border="13" bottom_border="13" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="button" state="deactivated" image="panel-08-button-deactivated.png" left_border="13" right_border="13" top_border="13" bottom_border="13" hborder_out_portion="0" vborder_out_portion="0" />
+  <element type="textbubble" state="neutral" image="panel-09-textbubble-neutral.png" left_border="13" right_border="13" top_border="13" bottom_border="13" hborder_out_portion="0.7" vborder_out_portion="0.3" />
+  <element type="textbubble" state="focused" image="panel-10-textbubble-focused.png" left_border="13" right_border="13" top_border="13" bottom_border="13" hborder_out_portion="0.7" vborder_out_portion="0.3" />
+  <element type="progress" state="fill" image="panel-11-progress-fill.png" left_border="10" right_border="10" top_border="10" bottom_border="10" />
+  <element type="progress" state="neutral" image="panel-12-progress-neutral.png" left_border="31" right_border="31" top_border="15" bottom_border="15" />
+  <element type="tab" state="neutral" image="panel-13-tab-neutral.png" left_border="11" right_border="11" top_border="6" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="tab" state="focused" image="panel-14-tab-focused.png" left_border="11" right_border="11" top_border="6" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="tab" state="down" image="panel-15-tab-down.png" left_border="11" right_border="11" top_border="6" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="verticalTab" state="neutral" image="panel-16-verticalTab-neutral.png" left_border="10" right_border="10" top_border="10" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="verticalTab" state="focused" image="panel-17-verticalTab-focused.png" left_border="10" right_border="10" top_border="10" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="verticalTab" state="down" image="panel-18-verticalTab-down.png" left_border="10" right_border="10" top_border="10" bottom_border="10" preserve_h_aspect_ratios="false" hborder_out_portion="0.0" vborder_out_portion="0.0" h_inner_padding="0" v_inner_padding="0" h_margin="0" v_margin="0" />
+  <element type="squareFocusHaloBW" image="panel-19-squareFocusHaloBW-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="squareFocusHalo1" image="panel-20-squareFocusHalo1-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="squareFocusHalo2" image="panel-21-squareFocusHalo2-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="squareFocusHalo3" image="panel-22-squareFocusHalo3-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="squareFocusHalo4" image="panel-23-squareFocusHalo4-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="squareFocusHalo5" image="panel-24-squareFocusHalo5-neutral.png" left_border="6" right_border="6" top_border="6" bottom_border="6" hborder_out_portion="1.0" />
+  <element type="selectionHalo" image="panel-25-selectionHalo-neutral.png" />
+  <element type="focusHalo" image="panel-26-focusHalo-neutral.png" />
+  <element type="spinner" state="neutral" image="panel-27-spinner-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner" state="focused" image="panel-28-spinner-focused.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner" state="deactivated" image="panel-29-spinner-deactivated.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner_rainbow" state="neutral" image="panel-30-spinner_rainbow-neutral.png" left_border="104" right_border="104" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner_rainbow" state="focused" image="panel-31-spinner_rainbow-focused.png" left_border="104" right_border="104" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner_rainbow" state="deactivated" image="panel-32-spinner_rainbow-deactivated.png" left_border="104" right_border="104" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner1" state="neutral" image="panel-33-spinner1-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner2" state="neutral" image="panel-34-spinner2-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner3" state="neutral" image="panel-35-spinner3-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner4" state="neutral" image="panel-36-spinner4-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner5" state="neutral" image="panel-37-spinner5-neutral.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="spinner" state="down" image="panel-38-spinner-down.png" left_border="110" right_border="110" top_border="0" bottom_border="36" preserve_h_aspect_ratios="true" hborder_out_portion="0.0" />
+  <element type="checkbox" state="neutral+unchecked" image="panel-39-checkbox-neutral+unchecked.png" />
+  <element type="checkbox" state="neutral+checked" image="panel-40-checkbox-neutral+checked.png" />
+  <element type="checkbox" state="focused+unchecked" image="panel-41-checkbox-focused+unchecked.png" />
+  <element type="checkbox" state="focused+checked" image="panel-42-checkbox-focused+checked.png" />
+  <element type="checkbox" state="deactivated+unchecked" image="panel-43-checkbox-deactivated+unchecked.png" />
+  <element type="checkbox" state="deactivated+checked" image="panel-44-checkbox-deactivated+checked.png" />
+  <element type="gaugefill" image="panel-45-gaugefill-neutral.png" />
+  <element type="gaugefillrainbow" image="panel-46-gaugefillrainbow-neutral.png" />
+  <element type="list" image="panel-47-list-neutral.png" left_border="15" right_border="15" top_border="7" bottom_border="7" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="listitem" state="focused" image="panel-48-listitem-focused.png" left_border="0" right_border="0" top_border="0" bottom_border="0" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="scrollbar_background" image="panel-49-scrollbar_background-neutral.png" left_border="7" right_border="7" top_border="7" bottom_border="7" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="scrollbar_thumb" image="panel-50-scrollbar_thumb-neutral.png" left_border="7" right_border="7" top_border="7" bottom_border="7" hborder_out_portion="-1.0" vborder_out_portion="-1.0" />
+  <element type="scrollbar_button" image="panel-51-scrollbar_button-neutral.png" />
+  <element type="scrollbar_button" state="down" image="panel-52-scrollbar_button-down.png" />
+  <element type="left_arrow" state="neutral" image="panel-53-left_arrow-neutral.png" />
+  <element type="right_arrow" state="neutral" image="panel-54-right_arrow-neutral.png" />
+  <element type="left_arrow" state="focus" image="panel-55-left_arrow-focus.png" />
+  <element type="right_arrow" state="focus" image="panel-56-right_arrow-focus.png" />
+  <element type="list_header" state="neutral" image="panel-57-list_header-neutral.png" />
+  <element type="list_sort_up" state="neutral" image="panel-58-list_sort_up-neutral.png" />
+  <element type="list_sort_down" state="neutral" image="panel-59-list_sort_down-neutral.png" />
+  <element type="list_header" state="down" image="panel-60-list_header-down.png" />
+  <element type="section" image="panel-61-section-neutral.png" left_border="15" right_border="15" top_border="15" bottom_border="15" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="section" state="selected" image="panel-62-section-selected.png" left_border="15" right_border="15" top_border="15" bottom_border="15" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="rounded_section" image="panel-63-rounded_section-neutral.png" left_border="15" right_border="15" top_border="15" bottom_border="15" hborder_out_portion="0.0" vborder_out_portion="0.0" />
+  <element type="window" image="panel-64-window-neutral.png" left_border="7" right_border="7" top_border="7" bottom_border="7" hborder_out_portion="1.0" vborder_out_portion="0.2" />
+  <element type="tooltip" image="panel-65-tooltip-neutral.png" left_border="10" right_border="10" top_border="10" bottom_border="10" hborder_out_portion="1.0" vborder_out_portion="1.0" />
+  <color type="text" state="neutral" r="238" g="227" b="200" />
+  <color type="brighttext" state="neutral" r="184" g="153" b="89" />
+  <color type="text" state="focused" r="238" g="227" b="200" />
+  <color type="credits_text" state="neutral" r="238" g="227" b="200" />
+  <color type="emphasis_text" state="neutral" r="184" g="153" b="89" />
+  <color type="emphasis_text" state="focused" r="112" g="217" b="222" />
+  <color type="list_blue" state="neutral" r="112" g="217" b="222" />
+  <color type="list_blue" state="focused" r="112" g="217" b="222" />
+  <color type="list_red" state="neutral" r="160" g="76" b="67" />
+  <color type="list_red" state="focused" r="160" g="76" b="67" />
+  <color type="dialog_background" state="neutral" a="120" r="8" g="17" b="24" />
+  <color type="tips_background" state="neutral" a="120" r="8" g="17" b="24" />
+  <color type="text_field" state="background" a="255" r="27" g="42" b="53" />
+  <color type="text_field" state="background_focused" a="255" r="27" g="42" b="53" />
+  <color type="text_field" state="background_deactivated" a="255" r="27" g="42" b="53" />
+  <color type="text_field" state="background_marked" a="128" r="27" g="42" b="53" />
+  <color type="text_field" state="neutral" a="255" r="238" g="227" b="200" />
+  <color type="text_field" state="focused" a="255" r="238" g="227" b="200" />
+  <color type="text_field" state="deactivated" a="255" r="238" g="227" b="200" />
+  <element type="rating" state="neutral" image="panel-66-rating-neutral.png" />
+  <color type="font" state="top" a="255" r="238" g="227" b="200" />
+  <color type="font" state="bottom" a="255" r="184" g="153" b="89" />
+  <color type="font" state="normal" a="255" r="238" g="227" b="200" />
+  <advanced normal_ttf="LiberationSans-Regular.ttf" digit_ttf="LiberationSans-Bold.ttf" />
+</skin>

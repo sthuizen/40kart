@@ -378,7 +378,7 @@ def build(kart_id,display_name,weight,primary,make):
         for obj in objects: obj.location+=center
     if extras.get("export_motion"):
         extras["export_motion"](out)
-    root=ET.Element("kart",{"name":display_name,"version":"3","model-file":kart_id+".spm","icon-file":"icon.png","minimap-icon-file":"minimap.png","shadow-file":"shadow.png","type":weight,"groups":"standard warhammer","rgb":" ".join(map(str,COLORS[primary]))})
+    root=ET.Element("kart",{"name":display_name,"version":"3","model-file":kart_id+".spm","icon-file":"icon.png","minimap-icon-file":"minimap.png","shadow-file":"shadow.png","type":weight,"groups":"warhammer","rgb":" ".join(map(str,COLORS[primary]))})
     ET.SubElement(root,"sounds",engine="large" if weight=="heavy" else "small")
     ET.SubElement(root,"voices",file="voices.xml")
     ET.SubElement(root,"animations",{**{name:str(frame-1) for name,frame in markers.items()},"speed":"25"})

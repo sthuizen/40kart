@@ -197,7 +197,9 @@ void TracksAndGPScreen::beforeAddingWidget()
     // Add other groups after
     for (int n=0; n<group_amount; n++)
     {
-        if (groups[n] == "standard") // Fix capitalization (#4622)
+        if (groups[n] == "warhammer")
+            tabs->addTextChild( _("Faction Worlds"), groups[n]);
+        else if (groups[n] == "standard") // Fix capitalization (#4622)
             tabs->addTextChild( _("Standard") , groups[n]);
         else // Try to translate group names
             tabs->addTextChild( _(groups[n].c_str()) , groups[n]);
@@ -230,6 +232,9 @@ void TracksAndGPScreen::init()
     for (int n=0; n<gpAmount; n++)
     {
         const GrandPrixData* gp = grand_prix_manager->getGrandPrix(n);
+        if (gp->getId() != "5_warhammer_circuit" &&
+            gp->getGroup() != GrandPrixData::GP_USER_DEFINED)
+            continue;
         const std::vector<std::string> tracks = gp->getTrackNames(true);
 
         //Skip empty GPs

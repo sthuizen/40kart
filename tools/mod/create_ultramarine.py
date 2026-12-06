@@ -402,7 +402,7 @@ for name, objects in wheel_parts.items():
 OUT.joinpath("kart.xml").write_text('''<?xml version="1.0"?>
 <kart name="Ultramarine" version="3" model-file="ultramarine_trike.spm"
       icon-file="icon.png" minimap-icon-file="minimap.png"
-      shadow-file="shadow.png" type="heavy" groups="standard warhammer"
+      shadow-file="shadow.png" type="heavy" groups="warhammer"
       rgb="0.08 0.25 0.80">
   <sounds engine="small"/>
   <voices file="voices.xml"/>

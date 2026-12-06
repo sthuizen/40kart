@@ -124,7 +124,7 @@ void KartStatsWidget::setValues(const KartProperties* props, HandicapLevel h)
     // Nitro efficiency is hence 90/nitro_consumption
     setSkillValues(SKILL_NITRO_EFFICIENCY,
                     90.0f/kp_computed.getCombinedCharacteristic()->getNitroConsumption(),
-                   "nitro.png", "nitro", _("Nitro efficiency"));
+                   "nitro.png", "nitro", _("Plasma efficiency"));
     
     RaceManager::get()->setDifficulty(previous_difficulty);
 }   // setValues

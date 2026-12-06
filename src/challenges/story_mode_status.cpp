@@ -94,6 +94,9 @@ void StoryModeStatus::addStatus(ChallengeStatus *cs)
 //-----------------------------------------------------------------------------
 bool StoryModeStatus::isLocked(const std::string& feature)
 {
+    // These modes no longer have an upstream campaign entry point to unlock them.
+    if (feature == "difficulty_best" || feature == IDENT_FTL)
+        return false;
     if (UserConfigParams::m_unlock_everything > 0)
         return false;
 

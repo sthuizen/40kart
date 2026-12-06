@@ -90,17 +90,9 @@ MainMenuScreen::MainMenuScreen() : Screen("main_menu.stkgui")
 void MainMenuScreen::loadedFromFile()
 {
     LabelWidget* w = getWidget<LabelWidget>("info_addons");
-    w->setScrollSpeed(0.5f);
+    w->setScrollSpeed(0.0f);
     
-    RibbonWidget* rw_top = getWidget<RibbonWidget>("menu_toprow");
-    assert(rw_top != NULL);
     
-    if (track_manager->getTrack("overworld") == NULL ||
-        track_manager->getTrack("introcutscene") == NULL ||
-        track_manager->getTrack("introcutscene2") == NULL)
-    {
-        rw_top->removeChildNamed("story");
-    }
 
 #if DEBUG_MENU_ITEM != 1
     RibbonWidget* rw = getWidget<RibbonWidget>("menu_bottomrow");
@@ -164,75 +156,8 @@ void MainMenuScreen::init()
     input_manager->getDeviceManager()->clearLatestUsedDevice();
 
 #ifndef SERVER_ONLY
-    if (addons_manager && addons_manager->isLoading())
-    {
-        IconButtonWidget* w = getWidget<IconButtonWidget>("addons");
-        w->setActive(false);
-        w->resetAllBadges();
-        w->setBadge(LOADING_BADGE);
-    }
-
-    // Initialize news iteration, show dialog when there's important news
-    NewsManager::get()->resetNewsPtr(NewsManager::NTYPE_MAINMENU);
-
-    core::stringw important_message = L"";
-    int news_len = NewsManager::get()->getNewsCount(NewsManager::NTYPE_MAINMENU);
-    int chosen_id = -1;
-
-    // Iterate through every news
-    // Find the unread important message with smallest id
-    while (news_len--)
-    {
-        int id = NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
-
-        if (NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU)
-            && (id < chosen_id || chosen_id == -1)
-            && id > UserConfigParams::m_last_important_message_id)
-        {
-            chosen_id = id;
-            important_message =
-                NewsManager::get()->getCurrentNewsMessage(NewsManager::NTYPE_MAINMENU);
-        }
-    }
-    if (chosen_id != -1)
-    {
-        UserConfigParams::m_last_important_message_id = chosen_id;
-        new MessageDialog(important_message,
-                        MessageDialog::MESSAGE_DIALOG_OK,
-                        NULL, true);
-    }   // if important_message
-
-    // Back to the first news
-    NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
-
-    // Check if there's new news
-
-    IconButtonWidget* online_icon = getWidget<IconButtonWidget>("online");
-    if (online_icon != NULL)
-    {
-        NewsManager::get()->resetNewsPtr(NewsManager::NTYPE_LIST);
-        online_icon->resetAllBadges();
-
-        int news_list_len = NewsManager::get()->getNewsCount(NewsManager::NTYPE_LIST);
-
-        while (news_list_len--)
-        {
-            int id = NewsManager::get()->getNextNewsID(NewsManager::NTYPE_LIST);
-
-            if (UserConfigParams::m_news_list_shown_id < id)
-            {
-                online_icon->setBadge(REDDOT_BADGE);
-            }
-        }
-        
-        // Back to the first news
-        NewsManager::get()->getNextNewsID(NewsManager::NTYPE_LIST);
-    }
-
-    m_news_text = L"";
-    LabelWidget* w = getWidget<LabelWidget>("info_addons");
-    w->setText(m_news_text, true);
-    w->update(0.01f);
+    getWidget<LabelWidget>("info_addons")->setText(
+        L"EIGHT FACTIONS. ONE VERY SMALL GRID.", false);
 #endif
 
     RibbonWidget* r = getWidget<RibbonWidget>("menu_bottomrow");
@@ -259,111 +184,13 @@ void MainMenuScreen::onUpdate(float delta)
 {
 #ifndef SERVER_ONLY
     NewsManager::get()->joinDownloadThreadIfExit();
-
-    IconButtonWidget* addons_icon = getWidget<IconButtonWidget>("addons");
-    if (addons_icon != NULL)
-    {
-        if (addons_manager->wasError())
-        {
-            addons_icon->setActive(true);
-            addons_icon->resetAllBadges();
-            addons_icon->setBadge(BAD_BADGE);
-        }
-        else if (addons_manager->isLoading() && UserConfigParams::m_internet_status
-            == Online::RequestManager::IPERM_ALLOWED)
-        {
-            // Addons manager is still initialising/downloading.
-            addons_icon->setActive(false);
-            addons_icon->resetAllBadges();
-            addons_icon->setBadge(LOADING_BADGE);
-        }
-        else
-        {
-            addons_icon->setActive(true);
-            addons_icon->resetAllBadges();
-            if (addons_manager->hasNewAddons())
-                addons_icon->setBadge(DOWN_BADGE);
-        }
-        // maybe add a new badge when not allowed to access the net
-    }
-
-    LabelWidget* w = getWidget<LabelWidget>("info_addons");
-    
-    if (w->getText().empty() || w->scrolledOff())
-    {
-        // Show important messages seperately
-        // Concatrate adjacent unimportant messages together
-        m_news_text = L"";
-        
-        int news_count = NewsManager::get()->getNewsCount(NewsManager::NTYPE_MAINMENU);
-
-        while (news_count--)
-        {
-            bool important = NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU);
-            if (!m_news_text.empty())
-            {
-                m_news_text += "  +++  ";
-            }
-            m_news_text += NewsManager::get()->getCurrentNewsMessage(NewsManager::NTYPE_MAINMENU);
-
-            NewsManager::get()->getNextNewsID(NewsManager::NTYPE_MAINMENU);
-
-            if (important || NewsManager::get()->isCurrentNewsImportant(NewsManager::NTYPE_MAINMENU))
-            {
-                break;
-            }
-        }
-
-        w->setText(m_news_text, true);
-    }
-    w->update(delta);
-
-    PlayerProfile *player = PlayerManager::getCurrentPlayer();
-    if (!player)
-        return;
-    if(PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_GUEST  ||
-       PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_IN)
-    {
-        m_user_id->setText(player->getLastOnlineName() + "@stk");
-    }
-    else if (PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_OUT)
+    getWidget<LabelWidget>("info_addons")->setText(L"EIGHT FACTIONS. ONE VERY SMALL GRID.", false);
+    PlayerProfile* player = PlayerManager::getCurrentPlayer();
+    if (player)
     {
         m_user_id->setText(player->getName());
+        if (player->getUseFrequency() == 0) player->incrementUseFrequency();
     }
-    else
-    {
-        // now must be either logging in or logging out
-        m_user_id->setText(player->getName());
-    }
-
-    // Ask if user want to play tutorial when profile is newly created
-    if (player->getUseFrequency() != 0)
-        return;
-
-#ifdef ANDROID
-    // Don't show tutorial dialog on Android TV
-    if (SDL_IsAndroidTV())
-        return;
-#endif
-
-    player->incrementUseFrequency();
-    class PlayTutorial :
-          public MessageDialog::IConfirmDialogListener
-    {
-    public:
-        virtual void onConfirm()
-        {
-            GUIEngine::ModalDialog::dismiss();
-            TutorialUtils::startTutorial();
-        }   // onConfirm
-    };   // PlayTutorial
-
-    MessageDialog* dialog =
-    new MessageDialog(_("Would you like to play the tutorial of the game?"),
-        MessageDialog::MESSAGE_DIALOG_YESNO, new PlayTutorial(),
-        true/*delete_listener*/, true/*from_queue*/);
-    GUIEngine::DialogQueue::get()->pushDialog(dialog,
-        false/*closes_any_dialog*/);
 #endif
 }   // onUpdate
 
@@ -471,7 +298,7 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
 
         if (selection == "test_unlocked")
         {
-            scene->addUnlockedKart(kart_properties_manager->getKart("tux"));
+            scene->addUnlockedKart(kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue()));
             scene->addUnlockedTrack(track_manager->getTrack("lighthouse"));
             scene->push();
         }
@@ -535,12 +362,13 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     }
     else
 #endif
-    if (selection == "new")
+    if (selection == "new" || selection == "story")
     {
         NetworkConfig::get()->unsetNetworking();
         KartSelectionScreen* s = OfflineKartSelectionScreen::getInstance();
         s->setMultiplayer(false);
         s->setFromOverworld(false);
+        s->setFactionCircuit(selection == "story");
         s->push();
     }
     else if (selection == "multiplayer")
@@ -549,6 +377,7 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
         NetworkConfig::get()->unsetNetworking();
         s->setMultiplayer(true);
         s->setFromOverworld(false);
+        s->setFactionCircuit(false);
         s->push();
     }
     else if (selection == "options")
@@ -571,50 +400,6 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     else if (selection == "startTutorial")
     {
         TutorialUtils::startTutorial();
-    }
-    else if (selection == "story")
-    {
-        NetworkConfig::get()->unsetNetworking();
-        PlayerProfile *player = PlayerManager::getCurrentPlayer();
-
-        // Start the story mode (and speedrun) timer
-        story_mode_timer->startTimer();
-
-        if (player->isFirstTime())
-        {
-            CutsceneWorld::setUseDuration(true);
-            StateManager::get()->enterGameState();
-            RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
-            RaceManager::get()->setNumKarts( 0 );
-            RaceManager::get()->setNumPlayers(0);
-            RaceManager::get()->startSingleRace("introcutscene", 999, false);
-
-            std::vector<std::string> parts;
-            parts.push_back("introcutscene");
-            parts.push_back("introcutscene2");
-            ((CutsceneWorld*)World::getWorld())->setParts(parts);
-            //RaceManager::get()->startSingleRace("introcutscene2", 999, false);
-            
-            CutSceneGeneral* scene = CutSceneGeneral::getInstance();
-            scene->push();
-            return;
-        }
-        else
-        {
-            // Unpause the story mode timer when entering back the story mode
-            story_mode_timer->unpauseTimer(/* exit loading pause */ false);
-
-            const std::string default_kart = UserConfigParams::m_default_kart;
-            if (player->isLocked(default_kart))
-            {
-                KartSelectionScreen *next = OfflineKartSelectionScreen::getInstance();
-                next->setGoToOverworldNext();
-                next->setMultiplayer(false);
-                next->push();
-                return;
-            }
-            OverWorld::enterOverWorld();
-        }
     }
     else if (selection == "online")
     {
@@ -690,7 +475,7 @@ void MainMenuScreen::onDisabledItemClicked(const std::string& item)
             new MessageDialog( _("Sorry, an error occurred while contacting "
                                  "the add-ons website. Make sure you are "
                                  "connected to the Internet and that "
-                                 "SuperTuxKart is not blocked by a firewall"));
+                                 "40-K(art) is not blocked by a firewall"));
         }
         else if (addons_manager->isLoading())
         {

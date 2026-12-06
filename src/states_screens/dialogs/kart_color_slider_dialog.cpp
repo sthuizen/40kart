@@ -98,7 +98,7 @@ void KartColorSliderDialog::beforeAddingWidgets()
     {
         Log::warn("KartColorSliderDialog", "Unknown kart %s, fallback to tux",
             UserConfigParams::m_default_kart.c_str());
-        props = kart_properties_manager->getKart(std::string("tux"));
+        props = kart_properties_manager->getKart(UserConfigParams::m_default_kart.getDefaultValue());
     }
     const KartModel& kart_model = props->getMasterKartModel();
 

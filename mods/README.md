@@ -1,4 +1,4 @@
-# Warhammer kart mod
+# 40-K(art)
 
 A light-hearted faction racer: oversized drivers on absurdly undersized vehicles.
 Eight factions are playable, each with an oversized driver and a tiny vehicle.
@@ -14,9 +14,37 @@ From the repository root:
 ```
 
 Alternatively, start `play.sh` normally and select a character from the
-standard or **warhammer** kart group. Select any of the eight faction tracks from
-the standard or **warhammer** track group. Pickups, weapons and
+**Factions** kart group. Select any of the eight faction tracks from
+the **Faction Worlds** track group. Pickups, weapons and
 their HUD art use the 40K arsenal described below.
+
+
+## Command Deck interface
+
+The game is now **40-K(art)**, with an original gunmetal, brass and cyan skin,
+custom logo, eight-racer menu lineup, icons, settings panels, race HUD and field
+manual. The playable roster and random AI draws contain only the eight faction
+racers; upstream mascot vehicles are excluded by `data/warhammer/roster.xml`.
+
+Launch **40-K(art)** from the desktop application launcher, or run
+`./tools/mod/play.sh` to open the menu. **Race** opens faction selection and race
+setup. **Faction Circuit** opens the eight-world, three-lap championship after
+you pick a driver. **Split-screen** keeps local multiplayer available.
+
+Existing profiles receive the new skin and faction defaults once. Audio levels,
+voice settings, controls and progress are preserved. The SuperTuxKart executable
+and configuration directory names remain internal compatibility details; the
+window, launcher and interface use the new name. Original engine attribution and
+asset licenses remain in Credits.
+
+Editable interface artwork lives in `mods/source/interface/`, with the actual
+racer lineup scene in `mods/source/interface-lineup.blend`. Rebuild with
+`python tools/mod/create_interface.py` and
+`tools/mod/blender.sh -b --python tools/mod/create_interface_lineup.py`.
+Install shortcuts with `python tools/mod/install_launchers.py --install`.
+Validate assets with `python tools/mod/check_interface.py`; add `--live` for
+native screenshots and fourteen menu/navigation and race UI checks using an isolated legacy
+profile. Preview screenshots are in `mods/previews/interface/`.
 
 ## Faction roster
 

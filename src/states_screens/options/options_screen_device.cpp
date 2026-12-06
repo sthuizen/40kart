@@ -263,7 +263,7 @@ void OptionsScreenDevice::updateInputButtons()
     renameRow(actions, i++, _("Fire"), PA_FIRE);
 
     //I18N: Key binding name
-    renameRow(actions, i++, _("Nitro"), PA_NITRO);
+    renameRow(actions, i++, _("Plasma boost"), PA_NITRO);
 
     //I18N: Key binding name
     renameRow(actions, i++, _("Skidding"), PA_DRIFT);

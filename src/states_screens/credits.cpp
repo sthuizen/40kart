@@ -220,7 +220,7 @@ void CreditsScreen::init()
     Screen::init();
 
     GUIEngine::ButtonWidget *link = getWidget<GUIEngine::ButtonWidget>("stk-website");
-    link->setText("supertuxkart.net");
+    link->setText("40-K(art) on GitHub");
     onResize(); // Ensure the icon-button is properly sized
 
     reset();
@@ -416,7 +416,7 @@ void CreditsScreen::eventCallback(GUIEngine::Widget* widget,
     if (name == "stk-website")
     {
         // Open stk website main page
-        Online::LinkHelper::openURL(stk_config->m_stk_website_url);
+        Online::LinkHelper::openURL("https://github.com/sthuizen/stk-code");
     }
 }
 
