@@ -249,7 +249,7 @@ void GrandPrixWin::onUpdate(float dt)
 
                 core::vector3df kart_pos(m_kart_x[k], m_kart_y[k], m_kart_z[k]);
                 core::vector3df kart_rot(0, m_kart_rotation[k], 0);
-                core::vector3df kart_scale(1.0f, 1.0f, 1.0f);
+                core::vector3df kart_scale(1.6f, 1.6f, 1.6f);
                 m_kart_node[k]->move(kart_pos, kart_rot, kart_scale, false, true);
             }
         } // end for
@@ -272,7 +272,7 @@ void GrandPrixWin::onUpdate(float dt)
 
                     core::vector3df kart_pos(m_kart_x[k], m_kart_y[k], m_kart_z[k]);
                     core::vector3df kart_rot(0, m_kart_rotation[k], 0);
-                    core::vector3df kart_scale(1.0f, 1.0f, 1.0f);
+                    core::vector3df kart_scale(1.6f, 1.6f, 1.6f);
                     m_kart_node[k]->move(kart_pos, kart_rot, kart_scale, false, true);
 
                     core::vector3df podium_pos = m_podium_steps[k]->getInitXYZ();
@@ -300,7 +300,7 @@ void GrandPrixWin::onUpdate(float dt)
                     m_kart_y[k] += dt * PODIUMS_AND_KARTS_SPEED_Y[k];
                     core::vector3df kart_pos(m_kart_x[k], m_kart_y[k], m_kart_z[k]);
                     core::vector3df kart_rot(0, m_kart_rotation[k], 0);
-                    core::vector3df kart_scale(1.0f, 1.0f, 1.0f);
+                    core::vector3df kart_scale(1.6f, 1.6f, 1.6f);
                     m_kart_node[k]->move(kart_pos, kart_rot, kart_scale, false, true);
                 }
 
@@ -322,8 +322,8 @@ void GrandPrixWin::onUpdate(float dt)
 
     static int test_y = 0;
 
-    irr::core::stringw message = (m_player_won) ? _("You won the Grand Prix!") :
-                                                  _("You completed the Grand Prix!");
+    irr::core::stringw message = (m_player_won) ? _("The Golden Tricycle is yours!") :
+                                                  _("The Golden Tricycle podium");
 
     GUIEngine::getTitleFont()->draw(message, core::rect< s32 >( 0, test_y, w, h/10 ),
                                     color, true/* center h */, true /* center v */ );
@@ -408,7 +408,7 @@ void GrandPrixWin::setKarts(const std::pair<std::string, float> idents_arg[3])
 
         core::vector3df kart_pos(m_kart_x[i], m_kart_y[i], m_kart_z[i]);
         core::vector3df kart_rot(0, 0, 0);
-        core::vector3df kart_scale(1.0f, 1.0f, 1.0f);
+        core::vector3df kart_scale(1.6f, 1.6f, 1.6f);
 
         //FIXME: it's not ideal that both the track object and the presentation
         // know the initial coordinates of the object

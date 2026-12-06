@@ -17,6 +17,7 @@
 //  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "tracks/track_manager.hpp"
+#include "utils/string_utils.hpp"
 
 #include "config/stk_config.hpp"
 #include "graphics/irr_driver.hpp"
@@ -205,6 +206,18 @@ bool TrackManager::loadTrack(const std::string& dirname)
     std::string config_file = dirname+"track.xml";
     if(!file_manager->fileExists(config_file))
         return false;
+
+    // Replace the two internal championship stages without duplicating track
+    // IDs or changing the established camera and podium animation contracts.
+    for (const std::string id : { "gpwin", "gplose" })
+    {
+        if (StringUtils::hasSuffix(dirname, "/" + id + "/"))
+        {
+            const std::string themed = file_manager->getAsset(
+                "warhammer/cinematics/" + id + "/track.xml");
+            if (!themed.empty()) config_file = themed;
+        }
+    }
 
     Track *track;
 

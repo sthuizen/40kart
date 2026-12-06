@@ -47,6 +47,7 @@ bool ProfileWorld::m_voice_audit_enabled = false;
 float ProfileWorld::m_screenshot_interval = 0.0f;
 bool ProfileWorld::m_arsenal_audit_enabled = false;
 bool ProfileWorld::m_music_audit_enabled = false;
+bool ProfileWorld::m_vehicle_audio_audit = false;
 
 //-----------------------------------------------------------------------------
 /** The constructor sets the number of (local) players to 0, since only AI
@@ -128,6 +129,10 @@ std::shared_ptr<AbstractKart> ProfileWorld::createKart
         std::make_shared<KartWithStats>(kart_ident, /*world kart id*/ index,
         /*position*/ index + 1, init_pos, handicap);
     new_kart->init(RaceManager::KT_AI);
+    if (m_vehicle_audio_audit)
+        Log::info("VehicleAudioAudit", "kart=%s engine=%s skid=%s",
+            kart_ident.c_str(), new_kart->getKartProperties()->getEngineSfxType().c_str(),
+            new_kart->getKartProperties()->getSkidSound().c_str());
     Controller *controller = loadAIController(new_kart.get());
     new_kart->setController(controller);
 

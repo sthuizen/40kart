@@ -46,6 +46,49 @@ Validate assets with `python tools/mod/check_interface.py`; add `--live` for
 native screenshots and fourteen menu/navigation and race UI checks using an isolated legacy
 profile. Preview screenshots are in `mods/previews/interface/`.
 
+## Race marshal, ceremonies and vehicle audio
+
+Faction shortcuts now keep the starting countdown while skipping the menus.
+The original bird referee is replaced by an animated servo-skull carrying the
+red READY / amber SET / green GO countdown sign. During rescues it retracts the sign, extends its recovery chains
+and wobbles under the driver's weight. Countdown colors, start timing and rescue
+physics still use the native game rules.
+
+Every faction has an original four-second mono engine loop and a matching skid
+loop. The Marine has a chain-driven motor with a tiny-wheel squeak; the Ork a
+rough scrap motor; the Eldar a singing gravitic hum; the Necron a mechanical pulse;
+Chaos a lurching furnace; Tau a smooth electric turbine; Guard a piston gearbox;
+and the Sisters an organ-like chain-drive motor with small bells. These use the
+Sound Effects slider. Character voice banks and the separate voice slider are
+preserved.
+
+Championship wins take place at **The Golden Tricycle** stage, with brass-trimmed
+armoured podiums, faction banners and tricycle relic trophies. Championship losses
+visit **Tactical Pit Stop**, where the maintenance department insists that this
+is scheduled servicing. Each faction has a different celebration and disappointed
+performance. Stage camera timing and the original podium animation coordinates
+are preserved; cinematic racers are scaled for the new roster.
+
+Six original editable MIDI cues replace race win/neutral/loss, championship
+win/loss and unlock music. Sources and licenses are in `mods/source/race-audio/`;
+the scores use the existing TinySoundFont/GeneralUser GS toolchain. Vehicle
+recordings are synthesized from scratch; no commercial samples are included.
+
+Regenerate with:
+
+```bash
+python tools/mod/create_race_audio.py
+tools/mod/blender.sh -b --python tools/mod/create_race_ceremonies.py
+tools/mod/blender.sh -b --python tools/mod/create_celebrations.py
+```
+
+Run these after rebuilding base kart models to restore custom audio bindings and
+performances. Validate with `python tools/mod/check_race_scenes.py`. Add `--live`
+for native start/rescue and both ceremony screenshots with mixer captures; add
+`--vehicles` to check all eight engines through the actual mixer. Previews are in
+`mods/previews/ceremonies/`. Native audits use isolated profiles and a silent wave
+backend, preserving normal player preferences.
+
 ## Faction roster
 
 ![Ork, Eldar and Necron on their tiny vehicles](previews/warhammer-roster.png)

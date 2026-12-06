@@ -167,12 +167,12 @@
        -->
   <music title="wh_menu.music"
          default="kart_grand_prix.music"
-         race-win="race_win_theme.music"
-         race-neutral="race_summary.music"
-         race-lose="lose_theme.music"
-         gp-win="win_theme.music"
-         gp-lose="lose_theme.music"
-         unlock="win_theme.music"/>
+         race-win="wh_finish_race_win.music"
+         race-neutral="wh_finish_race_neutral.music"
+         race-lose="wh_finish_race_lose.music"
+         gp-win="wh_finish_gp_win.music"
+         gp-lose="wh_finish_gp_lose.music"
+         unlock="wh_finish_unlock.music"/>
 
   <!--  Replay related values, mostly concerned with saving less data
         and using interpolation instead.

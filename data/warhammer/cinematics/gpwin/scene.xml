@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <track model="gpwin_track.spm" x="0" y="0" z="0" />
+  <object id="." type="cutscene_camera" xyz="-7.86 5.28 39.01" hpr="-76.3 83.4 0.0" scale="1.00 1.00 1.00" interaction="static" model="" skeletal-animation="false">
+    <curve channel="LocX" interpolation="bezier" extend="const">
+      <p c="1.000 -7.858" h1="-116.514 -7.858" h2="118.514 -7.858" />
+      <p c="302.000 7.940" h1="184.486 7.940" h2="419.514 7.940" />
+    </curve>
+    <curve channel="LocZ" interpolation="bezier" extend="const">
+      <p c="1.000 39.006" h1="-116.514 39.006" h2="118.514 39.006" />
+      <p c="302.000 39.582" h1="184.486 39.582" h2="419.514 39.582" />
+    </curve>
+    <curve channel="LocY" interpolation="bezier" extend="const">
+      <p c="1.000 5.283" h1="-116.514 5.283" h2="118.514 5.283" />
+      <p c="302.000 1.795" h1="184.486 1.795" h2="419.514 1.795" />
+    </curve>
+    <curve channel="RotX" interpolation="bezier" extend="const">
+      <p c="302.000 -76.318" h1="301.000 -76.318" h2="303.000 -76.318" />
+    </curve>
+    <curve channel="RotZ" interpolation="bezier" extend="const">
+      <p c="302.000 -0.000" h1="301.000 -0.000" h2="303.000 -0.000" />
+    </curve>
+    <curve channel="RotY" interpolation="bezier" extend="const">
+      <p c="302.000 83.411" h1="301.000 83.411" h2="303.000 83.411" />
+    </curve>
+    <curve channel="ScaleX" interpolation="bezier" extend="const">
+      <p c="302.000 1.000" h1="301.000 1.000" h2="303.000 1.000" />
+    </curve>
+    <curve channel="ScaleZ" interpolation="bezier" extend="const">
+      <p c="302.000 1.000" h1="301.000 1.000" h2="303.000 1.000" />
+    </curve>
+    <curve channel="ScaleY" interpolation="bezier" extend="const">
+      <p c="302.000 1.000" h1="301.000 1.000" h2="303.000 1.000" />
+    </curve>
+  </object>
+  <object id="Cylinder" type="animation" xyz="20.50 -2.51 44.90" hpr="-0.0 -0.0 -0.0" scale="1.00 1.00 1.00" interaction="ghost" model="gpwin_podium1.spm" skeletal-animation="false">
+  </object>
+  <object id="Cylinder.001" type="animation" xyz="20.75 -2.61 40.90" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="ghost" model="gpwin_podium2.spm" skeletal-animation="false">
+  </object>
+  <object id="Cylinder.002" type="animation" xyz="21.00 -2.51 36.90" hpr="-0.0 -0.0 -0.0" scale="1.00 1.00 1.00" interaction="ghost" model="gpwin_podium3.spm" skeletal-animation="false">
+  </object>
+  <camera far="2000.0" />
+  <default-start karts-per-row="3" forwards-distance="2.00" sidewards-distance="2.00" upwards-distance="1.10" />
+  <sun xyz="-80 120 30" ambient="155 166 177" sun-diffuse="210 199 169" sun-specular="180 190 205" fog="false" />
+  <light id="Ceremonial floodlight 33.7" xyz="16 6 33.7" color="220 200 150" distance="35" energy="2.5" />
+  <light id="Ceremonial floodlight 48.3" xyz="16 6 48.3" color="220 200 150" distance="35" energy="2.5" />
+</scene>

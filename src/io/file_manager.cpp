@@ -789,7 +789,9 @@ std::string FileManager::getAssetChecked(FileManager::AssetType type,
                                          const std::string& name,
                                          bool abort_on_error) const
 {
-    std::string path = m_subdir_name[type]+name;
+    // Checked model/music lookups must use the same mod overlays as unchecked
+    // lookups (the race referee is loaded through this checked path).
+    std::string path = (type == MODEL || type == MUSIC) ? getAsset(type, name) : m_subdir_name[type]+name;
     if(fileExists(path))
         return path;
 

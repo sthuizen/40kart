@@ -27,4 +27,4 @@ case "$driver" in
   sister_sidecar) home_track=sisters_convent ;;
 esac
 exec "$mod_dir/play.sh" --kart="$driver" --ai="$opponents" \
-  --track="${STK_TRACK:-$home_track}" --laps=3 --race-now "$@"
+  --track="${STK_TRACK:-$home_track}" --laps=3 --no-start-screen "$@"

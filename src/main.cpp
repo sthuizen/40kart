@@ -1102,6 +1102,8 @@ int handleCmdLinePreliminary()
         ProfileWorld::enableVoiceAudit();
     if (CommandLine::has("--music-audit"))
         ProfileWorld::enableMusicAudit();
+    if (CommandLine::has("--vehicle-audio-audit"))
+        ProfileWorld::enableVehicleAudioAudit();
 #ifndef SERVER_ONLY
     if (CommandLine::has("--audio-settings-audit"))
         OptionsScreenAudio::enableAudit();
@@ -1917,7 +1919,13 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
 
     CommandLine::reportInvalidParameters();
 
-    if (ProfileWorld::isMusicAuditEnabled())
+    if (ProfileWorld::isVehicleAudioAuditEnabled())
+    {
+        UserConfigParams::m_sfx = true;
+        UserConfigParams::m_music = false;
+        UserConfigParams::m_voice_volume = 0.0f;
+    }
+    else if (ProfileWorld::isMusicAuditEnabled())
     {
         UserConfigParams::m_sfx = false;
         UserConfigParams::m_music = true;
@@ -2809,7 +2817,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
  */
 static void cleanSuperTuxKart()
 {
-    delete main_loop;
 
     if(Online::RequestManager::isRunning())
         Online::RequestManager::get()->stopNetworkThread();
@@ -2843,6 +2850,10 @@ static void cleanSuperTuxKart()
     // Race manager needs to be deleted after sfx manager as it checks for
     // the kart size structure from race manager
     RaceManager::destroy();
+    // CutsceneWorld's destructor restores the loop timing policy. Keep the
+    // loop alive until the world and its ceremony screen have been released.
+    delete main_loop;
+    main_loop = nullptr;
     if(grand_prix_manager)      delete grand_prix_manager;
     if(highscore_manager)       delete highscore_manager;
     if(attachment_manager)      delete attachment_manager;

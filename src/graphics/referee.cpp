@@ -69,6 +69,7 @@ void Referee::init()
     }
     std::string model_filename;
     node->get("model", &model_filename);
+    Log::info("Referee", "Loading race marshal: %s", model_filename.c_str());
 
     m_st_referee_mesh = irr_driver->getAnimatedMesh(
                                  file_manager->getAsset(FileManager::MODEL,
@@ -204,6 +205,8 @@ Referee::Referee(const AbstractKart &kart)
     m_scene_node->grab();
     m_scene_node->setScale(m_st_scale.toIrrVector());
     m_scene_node->setPosition(core::vector3df(0, kart.getKartHeight() + 0.4f, 0));
+    // Face the driver/camera while the recovery chains do the lifting.
+    m_scene_node->setRotation(core::vector3df(0, 180, 0));
 
 }   // Referee
 

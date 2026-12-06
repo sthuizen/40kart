@@ -1,0 +1,3 @@
+Original 40-K(art) stage, podium and banner geometry: CC BY-SA 4.0.
+Camera animation and podium coordinates adapted from the original STK cinematic; upstream credits retained.
+Original stage author(s): mmg.

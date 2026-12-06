@@ -1,0 +1,130 @@
+{
+  "ultramarine_trike": {
+    "winning": "Codex-approved salute",
+    "losing": "Helmet bowed over the handlebars",
+    "meshes": 147,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "ork_scrapbuggy": {
+    "winning": "Two-fist victory bounce",
+    "losing": "Angry head shake and slumped shoulders",
+    "meshes": 74,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "eldar_gravbike": {
+    "winning": "Graceful spirit-rune salute",
+    "losing": "A dignified, disappointed head tilt",
+    "meshes": 51,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "necron_skimmer": {
+    "winning": "Perfectly synchronised mechanical triumph",
+    "losing": "A malfunctioning reboot twitch",
+    "meshes": 79,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "chaos_minidozer": {
+    "winning": "Defiant fists and a theatrical horned nod",
+    "losing": "Dramatic, lurching indignation",
+    "meshes": 72,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "tau_monowheel": {
+    "winning": "Balanced one-arm pilot salute",
+    "losing": "Dashboard check and a rueful nod",
+    "meshes": 50,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "guard_scoutwalker": {
+    "winning": "A very proper parade-ground salute",
+    "losing": "Quietly contemplating the paperwork",
+    "meshes": 59,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  },
+  "sister_sidecar": {
+    "winning": "A joyful, measured two-arm blessing",
+    "losing": "A gentle bow and a moment of reflection",
+    "meshes": 64,
+    "win_frames": [
+      60,
+      75,
+      105,
+      120
+    ],
+    "lose_frames": [
+      140,
+      155,
+      180
+    ]
+  }
+}

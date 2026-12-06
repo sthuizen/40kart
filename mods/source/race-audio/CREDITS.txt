@@ -1,0 +1,3 @@
+Original procedural vehicle and skid recordings, finish compositions and MIDI: 40-K(art), CC BY 4.0.
+MIDI rendered using TinySoundFont and GeneralUser GS; instrument and renderer licenses are retained in mods/source/music.
+No commercial music, samples or engine recordings are included.

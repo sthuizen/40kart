@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<referee model="servo_skull_marshal.spm" scale="0.8 0.8 0.8" first-start-frame="0" last-start-frame="48" first-rescue-frame="60" last-rescue-frame="120" start-offset="-1.2 1.8 2.2" start-rotation="0 180 0" />

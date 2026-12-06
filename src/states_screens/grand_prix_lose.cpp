@@ -64,7 +64,7 @@ const float DURATION = 15.0f;
 
 const float DISTANCE_BETWEEN_KARTS = 2.0f;
 
-const float KART_SCALE = 0.75f;
+const float KART_SCALE = 1.5f;
 
 const float KART_START_X = -17.0f;
 const float KART_END_X = -5.0f;
@@ -154,7 +154,7 @@ void GrandPrixLose::onUpdate(float dt)
     static int test_y = 0;
 
     //I18N: when failing a GP
-    GUIEngine::getTitleFont()->draw(_("Better luck next time!"),
+    GUIEngine::getTitleFont()->draw(_("A tactical pit stop. Requisition more practice."),
                                     core::rect< s32 >( 0, test_y, w, h ),
                                     color,
                                     true/* center h */, false /* center v */ );

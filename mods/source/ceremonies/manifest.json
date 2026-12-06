@@ -1,0 +1,59 @@
+{
+  "exports": [
+    {
+      "file": "data/warhammer/models/servo_skull_marshal.spm",
+      "parts": 22,
+      "animated": true
+    },
+    {
+      "file": "data/warhammer/models/trophy_gold.spm",
+      "parts": 39,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/models/trophy_silver.spm",
+      "parts": 39,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/models/trophy_bronze.spm",
+      "parts": 39,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/models/trophy_platinum.spm",
+      "parts": 39,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/cinematics/gpwin/gpwin_podium1.spm",
+      "parts": 9,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/cinematics/gpwin/gpwin_podium2.spm",
+      "parts": 8,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/cinematics/gpwin/gpwin_podium3.spm",
+      "parts": 10,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/cinematics/gpwin/gpwin_track.spm",
+      "parts": 141,
+      "animated": false
+    },
+    {
+      "file": "data/warhammer/cinematics/gplose/gplose_track.spm",
+      "parts": 60,
+      "animated": false
+    }
+  ],
+  "marshal": "servo_skull_marshal.spm",
+  "stages": [
+    "gpwin",
+    "gplose"
+  ]
+}

@@ -64,6 +64,11 @@
 #include "states_screens/credits.hpp"
 #include "states_screens/dialogs/race_paused_dialog.hpp"
 #include "karts/abstract_kart.hpp"
+#include "karts/rescue_animation.hpp"
+#include "states_screens/grand_prix_win.hpp"
+#include "states_screens/grand_prix_lose.hpp"
+#include "tracks/track.hpp"
+#include "audio/music_information.hpp"
 #endif
 #include "states_screens/state_manager.hpp"
 #include "utils/profiler.hpp"
@@ -594,8 +599,9 @@ void MainLoop::run()
                 // Exercise real navigation callbacks and render the native UI.
                 if (!m_interface_audit.empty())
                 {
-                    const bool race_audit = m_interface_audit == "hud" ||
-                        m_interface_audit == "results" || m_interface_audit == "pause";
+                    const bool ceremony_audit = m_interface_audit == "gpwin" || m_interface_audit == "gplose";
+                    const bool race_audit = ceremony_audit || m_interface_audit == "marshal" || m_interface_audit == "rescue" ||
+                        m_interface_audit == "hud" || m_interface_audit == "results" || m_interface_audit == "pause";
                     const float previous = m_interface_audit_time;
                     m_interface_audit_time += frame_duration;
                     if (previous < 0.5f && m_interface_audit_time >= 0.5f)
@@ -624,21 +630,56 @@ void MainLoop::run()
                         if (m_interface_audit == "tracks") TracksAndGPScreen::getInstance()->push();
                         if (race_audit)
                         {
-                            UserConfigParams::m_race_now = true;
+                            UserConfigParams::m_race_now = m_interface_audit != "marshal";
                             UserConfigParams::m_no_high_scores = true;
-                            RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
-                            RaceManager::get()->setNumKarts(8);
-                            RaceManager::get()->startSingleRace("macragge_outpost", 1, false);
-                            for (unsigned i = 0; i < World::getWorld()->getNumKarts(); i++)
-                                Log::info("InterfaceAudit", "grid=%s", World::getWorld()->getKart(i)->getIdent().c_str());
+                            if (ceremony_audit)
+                            {
+                                RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_CUTSCENE);
+                                RaceManager::get()->setNumKarts(0);
+                                RaceManager::get()->setNumPlayers(0);
+                                RaceManager::get()->startSingleRace(m_interface_audit, 999, false);
+                                if (m_interface_audit == "gpwin")
+                                {
+                                    auto stage = GrandPrixWin::getInstance();
+                                    stage->push(); stage->setNumGPKarts(8);
+                                    const std::pair<std::string, float> winners[3] = {
+                                        {"ultramarine_trike", 0.0f}, {"ork_scrapbuggy", 0.0f}, {"necron_skimmer", 0.0f} };
+                                    stage->setKarts(winners); stage->setPlayerWon(true);
+                                }
+                                else
+                                {
+                                    auto stage = GrandPrixLose::getInstance(); stage->push();
+                                    stage->setKarts({ {"ultramarine_trike",0.0f}, {"tau_monowheel",0.0f},
+                                        {"chaos_minidozer",0.0f}, {"sister_sidecar",0.0f} });
+                                }
+                                auto music = Track::getCurrentTrack()->getTrackMusic();
+                                Log::info("RaceSceneAudit", "stage=%s music=%s", m_interface_audit.c_str(),
+                                    music ? music->getNormalFilename().c_str() : "none");
+                            }
+                            else
+                            {
+                                RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
+                                RaceManager::get()->setNumKarts(8);
+                                RaceManager::get()->startSingleRace("macragge_outpost", 1, false);
+                                for (unsigned i = 0; i < World::getWorld()->getNumKarts(); i++)
+                                    Log::info("InterfaceAudit", "grid=%s", World::getWorld()->getKart(i)->getIdent().c_str());
+                            }
                         }
                     }
                     if (previous < 4.5f && m_interface_audit_time >= 4.5f && race_audit)
                     {
                         if (m_interface_audit == "results") World::getWorld()->terminateRace();
                         else if (m_interface_audit == "pause") new RacePausedDialog(0.8f, 0.8f);
+                        else if (m_interface_audit == "rescue")
+                        {
+                            auto actor = World::getWorld()->getLocalPlayerKart(0);
+                            RescueAnimation::create(actor);
+                            Log::info("RaceSceneAudit", "Created servo-skull rescue for %s", actor->getIdent().c_str());
+                        }
                     }
-                    const float screenshot_time = m_interface_audit == "results" ? 9.5f : race_audit ? 5.5f : 2.8f;
+                    const float screenshot_time = m_interface_audit == "gpwin" ? 15.0f :
+                        m_interface_audit == "gplose" ? 7.5f : m_interface_audit == "marshal" ? 5.0f :
+                        m_interface_audit == "rescue" ? 5.1f : m_interface_audit == "results" ? 9.5f : race_audit ? 5.5f : 2.8f;
                     if (m_interface_audit_time >= screenshot_time && !m_interface_audit_shot)
                     {
                         Log::info("InterfaceAudit", "page=%s screen=%s skin=%s racers=%u",
@@ -648,7 +689,14 @@ void MainLoop::run()
                         irr_driver->requestScreenshot();
                         m_interface_audit_shot = true;
                     }
-                    if (m_interface_audit_time >= screenshot_time + 1.0f) abort();
+                    if (m_interface_audit == "marshal" &&
+                        ((previous < 6.0f && m_interface_audit_time >= 6.0f) ||
+                         (previous < 7.0f && m_interface_audit_time >= 7.0f)))
+                    {
+                        MessageQueue::update(10.0f); // Expire the previous capture's toast.
+                        irr_driver->requestScreenshot();
+                    }
+                    if (m_interface_audit_time >= screenshot_time + (m_interface_audit == "marshal" ? 3.0f : 1.0f)) abort();
                 }
 #endif
                 PROFILER_POP_CPU_MARKER();

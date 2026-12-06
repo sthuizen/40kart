@@ -273,6 +273,8 @@ void MaterialManager::loadMaterial()
                                                            "deprecated/materials.xml");
     if(deprecated.size()>0)
         addSharedMaterial(deprecated, true);
+    const std::string ceremony = file_manager->getAsset("warhammer/models/ceremony-materials.xml");
+    if (!ceremony.empty()) addSharedMaterial(ceremony);
 
     // Save index of shared textures
     m_shared_material_index = (int)m_materials.size();

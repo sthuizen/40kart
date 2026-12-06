@@ -30,7 +30,9 @@ for name in manifest["icons"]:
     data=(icons/("wh40k-"+name+".png")).read_bytes()
     assert struct.unpack_from(">II",data,16)==(128,128)
     assert data[25]==6, "HUD icon lost RGBA transparency"
-for model in models.glob("*.spm"):
+ceremony_names={"servo_skull_marshal.spm", *("trophy_"+metal+".spm" for metal in ("gold","silver","bronze","platinum"))}
+arsenal_files=[p for p in models.glob("*.spm") if p.name not in ceremony_names]
+for model in arsenal_files:
     data=model.read_bytes()
     assert data[:2]==b"SP"
     bounds=struct.unpack_from("<6f",data,4)
@@ -47,7 +49,7 @@ for name in (n for n in manifest["models"] if n!="bubblegum_shield"):
     a=struct.unpack_from("<6f",(models/(name+".spm")).read_bytes(),4)
     b=struct.unpack_from("<6f",(code.parent/"stk-assets/models"/(name+".spm")).read_bytes(),4)
     assert all(abs(x-y)<.003 for x,y in zip(a,b)),(name,a,b)
-print(f"PASS: unchanged weapon tuning; {len(list(models.glob('*.spm')))} themed models incl. distant pickups; 15 transparent icons; animated attachments")
+print(f"PASS: unchanged weapon tuning; {len(arsenal_files)} themed models incl. distant pickups; 15 transparent icons; animated attachments")
 if len(sys.argv)>1:
     log=re.sub(r"\x1b\[[0-9;]*m","",Path(sys.argv[1]).read_text())
     assert set(map(int,re.findall(r"ArsenalAudit: Step (\d+):",log)))==set(range(25)),"Incomplete weapon audit"

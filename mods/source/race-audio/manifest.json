@@ -1,0 +1,128 @@
+{
+  "vehicles": {
+    "ultramarine_trike": {
+      "description": "Armoured gearbox, rattling chain and an occasional tiny-wheel squeak",
+      "base_hz": 72,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.149439065308295,
+      "peak": 0.31969411580397517
+    },
+    "ork_scrapbuggy": {
+      "description": "Uneven scrap motor, loose metal and chugging exhaust",
+      "base_hz": 39,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.14955830163977266,
+      "peak": 0.4751636710380536
+    },
+    "eldar_gravbike": {
+      "description": "Airy gravitic hum and singing crystal harmonics",
+      "base_hz": 180,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.14946256083319842,
+      "peak": 0.3308294447445695
+    },
+    "necron_skimmer": {
+      "description": "Clocked tomb-drive pulses and metallic electrical ticks",
+      "base_hz": 55,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.1495987180565322,
+      "peak": 0.3570733433563614
+    },
+    "chaos_minidozer": {
+      "description": "Detuned furnace motor and lurching track clatter",
+      "base_hz": 45,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.14928666653793082,
+      "peak": 0.41888082659438336
+    },
+    "tau_monowheel": {
+      "description": "Smooth electric turbine and clean cycling control tones",
+      "base_hz": 155,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.14946084229908732,
+      "peak": 0.23371236583382335
+    },
+    "guard_scoutwalker": {
+      "description": "Alternating piston knocks and a rattling field gearbox",
+      "base_hz": 52,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.1495549099453985,
+      "peak": 0.4271947819606427
+    },
+    "sister_sidecar": {
+      "description": "Chapel-organ motor hum, chain drive and small resonant bells",
+      "base_hz": 88,
+      "seconds": 4,
+      "engine": "engine.ogg",
+      "skid": "skid.ogg",
+      "rms": 0.14947416781365766,
+      "peak": 0.32891299346909236
+    }
+  },
+  "cues": {
+    "race_win": {
+      "title": "Laurels for Very Small Wheels",
+      "descriptor": "wh_finish_race_win.music",
+      "audio": "wh_finish_race_win.ogg",
+      "seconds": 16.98387755102041,
+      "midi": "mods/source/race-audio/wh_finish_race_win.mid",
+      "sha256": "73db9b8f6be1d143a368173f8ea5df0b405c040388583ebae6aa93ddd3df606c"
+    },
+    "race_neutral": {
+      "title": "Respectable Tactical Parking",
+      "descriptor": "wh_finish_race_neutral.music",
+      "audio": "wh_finish_race_neutral.ogg",
+      "seconds": 20.7,
+      "midi": "mods/source/race-audio/wh_finish_race_neutral.mid",
+      "sha256": "7acae90149efc739d4adb0eea841a673af79b37c047dec58a92f38f11a058a74"
+    },
+    "race_lose": {
+      "title": "A Minor Administrative Defeat",
+      "descriptor": "wh_finish_race_lose.music",
+      "audio": "wh_finish_race_lose.ogg",
+      "seconds": 22.36956916099773,
+      "midi": "mods/source/race-audio/wh_finish_race_lose.mid",
+      "sha256": "b2b54641c3113193358651af5105ba11d54d7ce31c3fc7b5bbd79167799c8ea6"
+    },
+    "gp_win": {
+      "title": "The Golden Tricycle Procession",
+      "descriptor": "wh_finish_gp_win.music",
+      "audio": "wh_finish_gp_win.ogg",
+      "seconds": 34.60344671201814,
+      "midi": "mods/source/race-audio/wh_finish_gp_win.mid",
+      "sha256": "d8ba6bd35ceae6b8b0fee69893988a68556127194487efc315d0cd6c22b69acc"
+    },
+    "gp_lose": {
+      "title": "The Pit Lane of Quiet Reflection",
+      "descriptor": "wh_finish_gp_lose.music",
+      "audio": "wh_finish_gp_lose.ogg",
+      "seconds": 34.227278911564625,
+      "midi": "mods/source/race-audio/wh_finish_gp_lose.mid",
+      "sha256": "4778d98d4cffff6835639adfec22cec5720c17f2f1cf33084442f071b479fc00"
+    },
+    "unlock": {
+      "title": "Requisition Approved",
+      "descriptor": "wh_finish_unlock.music",
+      "audio": "wh_finish_unlock.ogg",
+      "seconds": 9.0,
+      "midi": "mods/source/race-audio/wh_finish_unlock.mid",
+      "sha256": "c4f8881a73d85e952c6533591116f45710624bbbd0c4d3cce28ab78719d2840d"
+    }
+  },
+  "license": "CC BY 4.0",
+  "sample_rate": 44100
+}
