@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <light xyz="0.00 1.24 0.00" id="Lamp" distance="15.00" energy="0.80" color="224 168 185">
+  </light>
+  <object id="stklib_oldLibraryLamp_a_main" type="animation" model="faction_lamp.spm" xyz="-0.0000 0.0854 0.0000" hpr="0 0 0" scale="1.1725 0.4934 1.2328" interaction="ghost" skeletal-animation="false" />
+</scene>

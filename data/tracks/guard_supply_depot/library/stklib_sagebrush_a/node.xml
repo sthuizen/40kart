@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_sagebrush_a_main" type="animation" model="faction_crate.spm" xyz="0.1476 -0.4403 0.2360" hpr="0 0 0" scale="1.5739 2.8084 2.5364" interaction="ghost" skeletal-animation="false" />
+</scene>

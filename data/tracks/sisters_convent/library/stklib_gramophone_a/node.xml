@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_gramophone_main" type="animation" model="faction_crate.spm" xyz="0.8531 0.6758 1.0121" hpr="0 0 0" scale="4.0000 4.0000 3.2409" interaction="ghost" skeletal-animation="false" />
+</scene>

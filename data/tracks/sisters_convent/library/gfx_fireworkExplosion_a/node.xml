@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <light xyz="0.00 -10.89 0.00" id="Lamp" distance="5.00" energy="5.00" color="224 168 185">
+    <curve channel="LocX" interpolation="bezier" extend="cyclic">
+      <p c="1.000 0.000" h1="-18.911 0.000" h2="20.911 0.000" />
+      <p c="52.000 0.000" h1="32.089 0.000" h2="60.199 0.000" />
+      <p c="73.000 0.000" h1="67.144 0.000" h2="74.171 0.000" />
+      <p c="76.000 0.000" h1="74.829 0.000" h2="77.171 0.000" />
+    </curve>
+    <curve channel="LocZ" interpolation="bezier" extend="cyclic">
+      <p c="1.000 0.000" h1="-18.911 0.000" h2="20.911 0.000" />
+      <p c="52.000 0.000" h1="32.089 0.000" h2="60.199 0.000" />
+      <p c="73.000 0.000" h1="67.144 0.000" h2="74.171 0.000" />
+      <p c="76.000 0.000" h1="74.829 0.000" h2="77.171 0.000" />
+    </curve>
+    <curve channel="LocY" interpolation="bezier" extend="cyclic">
+      <p c="1.000 -10.889" h1="-18.911 -10.889" h2="20.911 -10.889" />
+      <p c="52.000 -0.189" h1="32.089 -0.189" h2="60.199 -0.189" />
+      <p c="73.000 -0.189" h1="71.048 -0.189" h2="73.390 -0.189" />
+      <p c="74.000 -12.189" h1="73.610 -12.189" h2="75.952 -12.189" />
+      <p c="94.000 -12.189" h1="86.192 -12.189" h2="101.808 -12.189" />
+    </curve>
+  </light>
+  <object id="gfx_fireworkExplosion__a_0" type="animation" model="faction_lamp.spm" xyz="0.0000 -0.1600 0.0000" hpr="0 0 0" scale="0.0885 0.0800 0.0842" interaction="ghost" skeletal-animation="false" />
+</scene>

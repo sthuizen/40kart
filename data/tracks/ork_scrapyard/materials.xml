@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material name="cavrern-rock.png" high-adhesion="Y" />
+  <material name="chrome.png" shader="spheremap" />
+  <material name="crystal_halo.png" shader="additive" />
+  <material name="emerald.png" shader="alphablend" />
+  <material name="fence_chain.png" shader="alphatest" />
+  <material name="GrassTall.png" shader="alphatest" />
+  <material name="halo_lamp.png" shader="additive" />
+  <material name="lantern_glow.png" shader="additive" />
+  <material name="lightHaloG.png" shader="additive" />
+  <material name="lightHaloR.png" shader="additive" />
+  <material name="lightHaloY.png" shader="additive" />
+  <material name="lightLenFlareY.png" shader="additive" />
+  <material name="metal_rusted_lamp.jpg" shader="unlit" />
+  <material name="mine_road.png">
+    <particles base="smoke.xml" condition="skid" />
+  </material>
+  <material name="mine_water_reset.png" shader="alphablend" />
+  <material name="plants.png" grass-speed="1.50" shader="grass" />
+  <material name="transparence.png" falling-effect="Y" reset="Y" shader="alphatest" />
+  <material name="wood_beam.png">
+    <sfx filename="wooden_bridge.ogg" rolloff="0.60" min_speed="9.00" max_speed="22.00" min_pitch="1.00" max_pitch="1.70" positional="yes" volume="1.00" />
+  </material>
+  <material name="stktex_generic_WoodA.png" has-gravity="Y">
+    <sfx filename="wooden_bridge.ogg" rolloff="0.60" min_speed="9.00" max_speed="22.00" min_pitch="1.00" max_pitch="1.70" positional="Y" volume="1.00" />
+  </material>
+  <material name="gfx_distord_AlphaTested.png" shader="displace" ignore="Y" />
+  <material name="stk_generic_grid_b.png" shader="alphatest" />
+  <material name="gfxGlow_red_a.png" gloss-map="gfxGlow_generic_a_gloss.png" />
+  <material name="gfxGlow_green_a.png" gloss-map="gfxGlow_generic_a_gloss.png" />
+  <material name="city_checker.png">
+    <particles base="smoke.xml" condition="skid" />
+  </material>
+  <material name="dark-wall-wood.png" normal-map="dark-wall-wood_nm.jpg">
+    <sfx filename="wooden_bridge.ogg" min_speed="5.00" max_speed="15.00" min_pitch="0.80" max_pitch="1.20" positional="true" rolloff="0.10" />
+  </material>
+  <material name="ork_scrapyard_palette.png" shader="solid" />
+</materials>

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_accacia_a_main" type="animation" model="faction_tree.spm" xyz="0.0139 0.2640 0.0000" hpr="0 0 0" scale="2.5340 0.5891 3.3333" interaction="ghost" skeletal-animation="false" />
+</scene>

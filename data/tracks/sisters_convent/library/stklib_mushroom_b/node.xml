@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_mushroom_b_main" type="animation" model="faction_groundprop.spm" xyz="-0.0080 0.7394 -0.1621" hpr="0 0 0" scale="2.0000 2.0000 1.7963" interaction="ghost" skeletal-animation="false" />
+</scene>

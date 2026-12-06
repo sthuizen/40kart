@@ -39,6 +39,13 @@ data/tracks
 !data/tracks/
 data/tracks/*
 !data/tracks/macragge_outpost/
+!data/tracks/ork_scrapyard/
+!data/tracks/eldar_spirit_garden/
+!data/tracks/necron_tombway/
+!data/tracks/chaos_warpforge/
+!data/tracks/tau_orbital_port/
+!data/tracks/guard_supply_depot/
+!data/tracks/sisters_convent/
 data/wip-tracks
 data/.svn
 

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_woodLittleBridge_a_main" type="animation" model="faction_crate.spm" xyz="0.0508 -0.2185 0.1029" hpr="0 0 0" scale="4.0000 0.2637 4.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="Sphere" type="animation" model="faction_crate.spm" xyz="2.0490 -0.3476 -0.9482" hpr="0 0 0" scale="4.0000 0.3275 3.5033" interaction="ghost" skeletal-animation="false" />
+</scene>

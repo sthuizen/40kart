@@ -1,0 +1,33 @@
+"""Shared, dependency-free catalog for the seven faction track derivatives."""
+TRACKS = {
+    "ork_scrapyard": dict(base="mines", name="Da Scrap Speedway", faction="Orks",
+        driver="ork_scrapbuggy", style="ork", motto="MORE DAKKA. LESS BRAKES.",
+        secondary="RED WUNZ CORNER FASTA", ground="#554936", road="#464641",
+        primary="#a32e20", trim="#b6a57a", dark="#242928", glow="#9ec944", sky="#666348"),
+    "eldar_spirit_garden": dict(base="zengarden", name="Spiritstone Gardens", faction="Eldar",
+        driver="eldar_gravbike", style="eldar", motto="THE FUTURE HAS TINY WHEELS",
+        secondary="FOLLOW THE RACING RUNE", ground="#51576a", road="#958d78",
+        primary="#ded1ac", trim="#337b75", dark="#253446", glow="#79e7d2", sky="#766b91"),
+    "necron_tombway": dict(base="sandtrack", name="Tombworld Wake-up Call", faction="Necrons",
+        driver="necron_skimmer", style="necron", motto="SIXTY MILLION YEARS. STILL LATE.",
+        secondary="DO NOT WAKE THE PIT CREW", ground="#56564b", road="#353e39",
+        primary="#354b40", trim="#a8a581", dark="#172725", glow="#80ef42", sky="#55645a"),
+    "chaos_warpforge": dict(base="fortmagma", name="Warpforge Wrong Turn", faction="Chaos",
+        driver="chaos_minidozer", style="chaos", motto="EIGHT POINTS. FOUR TINY TYRES.",
+        secondary="HERESY AT THE HAIRPIN", ground="#39313f", road="#4a3c46",
+        primary="#862f3e", trim="#ae8750", dark="#241f30", glow="#e57fae", sky="#59445c"),
+    "tau_orbital_port": dict(base="stk_enterprise", name="Greater Good Spaceport", faction="Tau",
+        driver="tau_monowheel", style="tau", motto="FOR THE GREATER GRID POSITION",
+        secondary="DRONES HAVE RIGHT OF WAY", ground="#56616a", road="#71818a",
+        primary="#d4d6c5", trim="#c58943", dark="#283b4d", glow="#6bd5ec", sky="#283b56"),
+    "guard_supply_depot": dict(base="hacienda", name="Last Ration Depot", faction="Imperial Guard",
+        driver="guard_scoutwalker", style="guard", motto="HOLD THE LINE. MIND THE QUEUE.",
+        secondary="CADIAN MOTOR POOL - TEA AT 1600", ground="#8a7857", road="#716c55",
+        primary="#59644b", trim="#c8b17c", dark="#343c35", glow="#e3bd65", sky="#93836a"),
+    "sisters_convent": dict(base="ravenbridge_mansion", name="Saint Celestine's School Run", faction="Sisters of Battle",
+        driver="sister_sidecar", style="sisters", motto="FAITH. FIRE. INDICATE LEFT.",
+        secondary="BLESSED ARE THE SMALL WHEELS", ground="#58515b", road="#77717b",
+        primary="#58323e", trim="#ceb482", dark="#2b2b37", glow="#e0a8b9", sky="#706477"),
+}
+
+ROSTER = ["ultramarine_trike"] + [t["driver"] for t in TRACKS.values()]

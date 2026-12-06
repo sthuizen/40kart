@@ -1,0 +1,7 @@
+Last Ration Depot is a modified hacienda track for SuperTuxKart.
+Original track by Jean-Manuel Clémençon.
+Upstream: https://svn.code.sf.net/p/supertuxkart/code/stk-assets/tracks/hacienda
+Original assets retain their respective licenses: see preserved License.txt and library/*/licenses.txt.
+New procedural scenery, SVG textures and scene dressing by sthuizen's kart mod: CC-BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Warhammer and its factions are Games Workshop properties. Unofficial fan project.

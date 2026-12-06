@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_airConditioner_a_main" type="animation" xyz="0.00 0.00 0.00" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="physicsonly" shape="box" model="stklib_airConditioner_a_main.spm" skeletal-animation="false" geometry-level="1">
+  </object>
+  <object id="Circle" type="animation" model="faction_crate.spm" xyz="0.3224 -0.5284 0.0134" hpr="0 0 0" scale="0.4587 0.7548 0.6980" interaction="ghost" skeletal-animation="false" />
+</scene>

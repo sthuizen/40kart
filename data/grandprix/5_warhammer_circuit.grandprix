@@ -1,0 +1,10 @@
+<supertuxkart_grand_prix name="Tiny Wheels, Big Galaxy">
+  <track id="macragge_outpost" laps="3" reverse="false" />
+  <track id="ork_scrapyard" laps="3" reverse="false" />
+  <track id="eldar_spirit_garden" laps="3" reverse="false" />
+  <track id="necron_tombway" laps="3" reverse="false" />
+  <track id="chaos_warpforge" laps="3" reverse="false" />
+  <track id="tau_orbital_port" laps="3" reverse="false" />
+  <track id="guard_supply_depot" laps="3" reverse="false" />
+  <track id="sisters_convent" laps="3" reverse="false" />
+</supertuxkart_grand_prix>

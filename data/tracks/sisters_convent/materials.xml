@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material name="stk_generic_grassC.png" shader="solid" slowdown-time="2.00" max-speed="0.50" />
+  <material name="stk_mudpot_a.png" shader="solid" tex-layer-2="stk_mudpot_a_gloss.png" reset="Y" />
+  <material name="swamp_water.png" water-splash="Y" surface="Y" shader="displace">
+    <sfx filename="splash.ogg" min_speed="0.00" max_speed="0.00" min_pitch="0.80" max_pitch="1.20" positional="true" rolloff="0.10" />
+    <particles base="splash.xml" condition="skid drive" />
+  </material>
+  <material name="zipper_mansion.png" shader="alphablend">
+    <zipper duration="1.0" max-speed-increase="8.0" fade-out-time="1.2000000476837158" speed-gain="0.800000011920929" min-speed="10.0" />
+  </material>
+  <material name="stkflag_blueBooster_a.png" shader="alphatest" has-gravity="Y" />
+  <material name="stk_generic_gridA.png" shader="alphatest" has-gravity="Y" />
+  <material name="stktex_generic_cobbleStoneA.png" has-gravity="Y" graphical-effect="normal_map" normal-map="stktex_generic_cobbleStoneA_Normal.png" />
+  <material name="stktex_pupleCarpet_a.png" has-gravity="Y" />
+  <material name="stktex_generic_WoodA.png" has-gravity="Y">
+    <sfx filename="wooden_bridge.ogg" rolloff="0.60" min_speed="9.00" max_speed="22.00" min_pitch="1.00" max_pitch="1.70" positional="Y" volume="1.00" />
+  </material>
+  <material name="gfx_booster_AlphaTest.png" shader="alphatest">
+    <zipper duration="3.5" max-speed-increase="15.0" fade-out-time="3.0" speed-gain="4.5" min-speed="37.0" />
+  </material>
+  <material name="stkcrowd_ghost_a.png" shader="alphablend" ignore="Y" />
+  <material name="stk_spiderWeb_a.png" shader="alphablend" ignore="Y" />
+  <material name="stktex_mansionLocationAtlas_a.png" shader="alphatest" />
+  <material name="stktex_deadTree_a.png" shader="alphatest" ignore="Y" />
+  <material name="stktex_windowsSet_a.png" normal-map="stktex_windowsSet_a_Normal.png" gloss-map="stktex_windowsSet_a_gloss.png" />
+  <material name="stktex_churchRosette_a.png" normal-map="stk_greyMetal_a_Normal.png" gloss-map="stk_greyMetal_a_gloss.png" shader="alphatest" />
+  <material name="stktex_ivyVines_a.png" shader="grass" ignore="Y" />
+  <material name="gfx_resetWaterSplash_AlphaTested.png" falling-effect="Y" reset="Y" shader="alphatest" />
+  <material name="stk_grasscliff_a.png" shader="grass" />
+  <material name="stk_grassAlpha.png" shader="grass" ignore="Y" />
+  <material name="stk_greyMetal_a.png" graphical-effect="normal_map" normal-map="stk_greyMetal_a_Normal.png" gloss-map="stk_greyMetal_a_gloss.png" />
+  <material name="stk_metalRustedBlue_a.png" graphical-effect="normal_map" normal-map="stk_greyMetal_a_Normal.png" gloss-map="stk_greyMetal_a_gloss.png" />
+  <material name="stk_blueMetal_a.png" graphical-effect="normal_map" normal-map="stk_greyMetal_a_Normal.png" gloss-map="stk_lightGreyMetal_a_gloss.png" />
+  <material name="stktex_generic_WoodB.png" graphical-effect="normal_map" normal-map="stktex_generic_WoodB_Normal.png" gloss-map="stktex_generic_WoodB_gloss.png" />
+  <material name="sisters_convent_palette.png" shader="solid" />
+</materials>

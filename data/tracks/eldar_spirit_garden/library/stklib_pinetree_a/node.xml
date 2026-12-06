@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_pinetree_a_main" type="animation" model="faction_tree.spm" xyz="0.1096 0.5586 -0.2299" hpr="0 0 0" scale="2.2523 1.7882 4.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

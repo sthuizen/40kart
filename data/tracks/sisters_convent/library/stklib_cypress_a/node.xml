@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_cypress_a_main" type="animation" model="faction_tree.spm" xyz="-0.1514 0.1625 0.2004" hpr="0 0 0" scale="1.0477 1.3172 3.4462" interaction="ghost" skeletal-animation="false" />
+</scene>

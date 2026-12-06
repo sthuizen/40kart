@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_lowPalmTree_a_main" type="animation" model="faction_tree.spm" xyz="0.8003 2.0806 -0.1090" hpr="0 0 0" scale="4.0000 3.0856 4.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

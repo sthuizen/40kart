@@ -142,6 +142,12 @@ SPShaderManager::SPShaderManager()
 // ----------------------------------------------------------------------------
 SPShaderManager::~SPShaderManager()
 {
+    // Cached meshes may retain shared shader references beyond renderer/device
+    // teardown. Release GL programs while the context is still alive; their
+    // later shared_ptr destruction can then call unload() safely a second time.
+    for (auto& shader : m_official_shaders)
+        shader->unload();
+    unloadAll();
     m_official_shaders.clear();
     m_shaders.clear();
 }   // ~SPShaderManager

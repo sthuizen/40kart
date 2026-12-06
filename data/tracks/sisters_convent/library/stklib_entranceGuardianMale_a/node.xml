@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <light xyz="-7.88 14.96 3.41" id="Lamp" distance="25.00" energy="2.00" color="224 168 185">
+  </light>
+  <light xyz="9.02 15.26 3.32" id="Lamp.001" distance="25.00" energy="2.00" color="224 168 185">
+  </light>
+  <object id="stklib_entranceGuardianMale_a_main" type="animation" model="faction_crate.spm" xyz="0.4892 5.7914 1.5125" hpr="0 0 0" scale="4.0000 4.0000 4.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

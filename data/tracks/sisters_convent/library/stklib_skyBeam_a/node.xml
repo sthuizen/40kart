@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_skyBeam_a_beam" type="animation" model="faction_lamp.spm" xyz="0.0053 62.8860 31.4815" hpr="0 0 0" scale="2.0000 2.0000 2.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

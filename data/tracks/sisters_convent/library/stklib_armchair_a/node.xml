@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_armchair_a_main" type="animation" xyz="0.00 0.00 0.00" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="physicsonly" shape="cylinderY" model="stklib_armchair_a_main.spm" skeletal-animation="false">
+  </object>
+  <object id="faction-visual" type="animation" model="faction_crate.spm" xyz="0.0000 0.0667 0.0107" hpr="0 0 0" scale="0.5333 1.3333 0.5562" interaction="ghost" skeletal-animation="false" />
+</scene>

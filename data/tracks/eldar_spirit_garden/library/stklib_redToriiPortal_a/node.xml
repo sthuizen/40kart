@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="Cube" type="animation" xyz="9.60 -1.61 -0.11" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="physicsonly" shape="box" model="toriBox1.spm" skeletal-animation="false">
+  </object>
+  <object id="Cube.001" type="animation" xyz="-10.15 -1.77 -0.11" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="physicsonly" shape="box" model="toriBox2.spm" skeletal-animation="false">
+  </object>
+  <object id="stklib_redToriiPortal_a_main" type="animation" model="faction_gate_0.spm" xyz="0.0000 0.0000 0.0000" hpr="0 0 0" scale="1.4182 1.9152 1.2402" interaction="ghost" skeletal-animation="false" />
+</scene>

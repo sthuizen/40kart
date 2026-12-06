@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material name="arc1.png" shader="alphablend" />
+  <material name="arc2.png" shader="alphablend" />
+  <material name="blueZipper.png" shader="alphablend">
+    <zipper duration="3.5" max-speed-increase="15.0" fade-out-time="3.0" speed-gain="4.5" min-speed="31.0" />
+  </material>
+  <material name="ceil1_inner.png" shader="alphatest" />
+  <material name="earthHalo.png" shader="alphablend" />
+  <material name="glassWindows.png" shader="alphablend" />
+  <material name="lightHaloB.png" shader="alphablend" />
+  <material name="lightHaloG.png" shader="alphablend" />
+  <material name="lightHaloY.png" shader="alphablend" />
+  <material name="lightLenFlareR.png" shader="alphablend" />
+  <material name="moonHalo.png" shader="alphablend" />
+  <material name="reset.png" falling-effect="Y" reset="Y" />
+  <material name="supp1k.png" reset="Y" mirror-axis="U" />
+  <material name="trak3_light1a.png" shader="alphablend" />
+  <material name="stkflag_blueStartingLine_a.png" shader="alphatest" />
+  <material name="stk_solarPanel_a.png" gloss-map="stk_solarPanel_gloss.png" graphical-effect="normal_map" normal-map="stk_solarPanel_a_Normal.png" ignore="y" />
+  <material name="city_checker.png">
+    <particles base="smoke.xml" condition="skid" />
+  </material>
+  <material name="metal_plates.png" />
+  <material name="tau_orbital_port_palette.png" shader="solid" />
+</materials>

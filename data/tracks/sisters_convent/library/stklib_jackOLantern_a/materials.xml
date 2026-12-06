@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material name="gfxGlow_yellow_a.png" gloss-map="gfxGlow_generic_a_gloss.png" />
+  <material name="sisters_convent_palette.png" shader="solid" />
+</materials>

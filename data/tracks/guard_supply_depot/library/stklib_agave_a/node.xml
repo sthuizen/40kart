@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_agave_a_main" type="animation" model="faction_groundprop.spm" xyz="-0.0414 0.1529 0.0410" hpr="0 0 0" scale="2.0000 1.9742 2.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

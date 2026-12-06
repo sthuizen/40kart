@@ -1,0 +1,2942 @@
+{
+  "id": "ork_scrapyard",
+  "theme": {
+    "base": "mines",
+    "name": "Da Scrap Speedway",
+    "faction": "Orks",
+    "driver": "ork_scrapbuggy",
+    "style": "ork",
+    "motto": "MORE DAKKA. LESS BRAKES.",
+    "secondary": "RED WUNZ CORNER FASTA",
+    "ground": "#554936",
+    "road": "#464641",
+    "primary": "#a32e20",
+    "trim": "#b6a57a",
+    "dark": "#242928",
+    "glow": "#9ec944",
+    "sky": "#666348"
+  },
+  "upstream_svn_revision": 18627,
+  "route_hashes": {
+    "mines_track.spm": "43b7751950e5ae5e112a07ef6fd5275347c8d2ef0db46c5994d7df25a0510b48",
+    "quads.xml": "5fe2976c15286735adc66e1aeb2e55eee3651595256943b77c4f0d3db5d79ff3",
+    "graph.xml": "67a08b67799a28048b9e91ca74797ae5af90166b956f5e82e245342b1bd77204"
+  },
+  "placements": [
+    {
+      "model": "faction_gate_0",
+      "category": "gate",
+      "position": [
+        0.3489999771118164,
+        -0.12049999833106995,
+        15.353750228881836
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_gate_1",
+      "category": "gate",
+      "position": [
+        95.29199981689453,
+        -7.672499656677246,
+        -118.55474853515625
+      ],
+      "heading": -128.54788118602676,
+      "scale": 1
+    },
+    {
+      "model": "faction_gate_2",
+      "category": "gate",
+      "position": [
+        136.37075805664062,
+        -7.424500465393066,
+        -259.469970703125
+      ],
+      "heading": -112.22571628723922,
+      "scale": 1
+    },
+    {
+      "model": "faction_gate_3",
+      "category": "gate",
+      "position": [
+        -26.945999145507812,
+        -5.487249374389648,
+        -270.4884948730469
+      ],
+      "heading": 116.73477129022659,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -6.921234130859375,
+        -0.12049999833106995,
+        15.644763946533203
+      ],
+      "heading": 92.2922212922142,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -8.919633865356445,
+        -0.12049999833106995,
+        15.724756240844727
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -11.91723346710205,
+        -0.12049999833106995,
+        15.844744682312012
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -7.92043399810791,
+        -0.12049999833106995,
+        15.684760093688965
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        7.619234085083008,
+        -0.12049999833106995,
+        15.062736511230469
+      ],
+      "heading": 92.2922212922142,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        9.617633819580078,
+        -0.12049999833106995,
+        14.982744216918945
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        12.615233421325684,
+        -0.12049999833106995,
+        14.86275577545166
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        8.618433952331543,
+        -0.12049999833106995,
+        15.022740364074707
+      ],
+      "heading": 2.2922212922141876,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        4.254241943359375,
+        -1.0635000467300415,
+        45.10945129394531
+      ],
+      "heading": 131.0302267100877,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        14.25225830078125,
+        -1.0635000467300415,
+        36.40904235839844
+      ],
+      "heading": 131.0302267100877,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        32.634056091308594,
+        -2.0369999408721924,
+        55.88513946533203
+      ],
+      "heading": 184.01132600260104,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        32.773963928222656,
+        -2.0369999408721924,
+        57.88024139404297
+      ],
+      "heading": 94.01132600260104,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        31.624441146850586,
+        -2.0369999408721924,
+        41.48786163330078
+      ],
+      "heading": 184.01132600260104,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        31.484535217285156,
+        -2.0369999408721924,
+        39.492759704589844
+      ],
+      "heading": 94.01132600260104,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        81.71306610107422,
+        -1.194000005722046,
+        46.050148010253906
+      ],
+      "heading": 191.93087024747766,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        82.74671936035156,
+        -1.194000005722046,
+        50.942134857177734
+      ],
+      "heading": 101.93087024747766,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        78.71894073486328,
+        -1.194000005722046,
+        31.879852294921875
+      ],
+      "heading": 191.93087024747766,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        77.68528747558594,
+        -1.194000005722046,
+        26.987865447998047
+      ],
+      "heading": 101.93087024747766,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        135.52764892578125,
+        -1.0255000591278076,
+        26.424158096313477
+      ],
+      "heading": 211.14020701791742,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        136.56192016601562,
+        -1.0255000591278076,
+        28.135967254638672
+      ],
+      "heading": 121.14020701791743,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        136.04478454589844,
+        -1.0255000591278076,
+        27.28006362915039
+      ],
+      "heading": 121.14020701791743,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        128.037841796875,
+        -1.0255000591278076,
+        14.02784538269043
+      ],
+      "heading": 211.14020701791742,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        127.00357818603516,
+        -1.0255000591278076,
+        12.316036224365234
+      ],
+      "heading": 121.14020701791743,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        127.52070617675781,
+        -1.0255000591278076,
+        13.171939849853516
+      ],
+      "heading": 121.14020701791743,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        167.9301300048828,
+        -1.3575000762939453,
+        -10.683677673339844
+      ],
+      "heading": 253.5166731292699,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        154.04136657714844,
+        -1.3575000762939453,
+        -14.79332160949707
+      ],
+      "heading": 253.5166731292699,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        175.47421264648438,
+        -0.47600001096725464,
+        -49.657623291015625
+      ],
+      "heading": 261.807077221314,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        177.45379638671875,
+        -0.47600001096725464,
+        -49.37261199951172
+      ],
+      "heading": 171.80707722131396,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        180.4231719970703,
+        -0.47600001096725464,
+        -48.945091247558594
+      ],
+      "heading": 171.80707722131396,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        162.27926635742188,
+        -0.47600001096725464,
+        -51.55738067626953
+      ],
+      "heading": 261.807077221314,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        160.2996826171875,
+        -0.47600001096725464,
+        -51.84239196777344
+      ],
+      "heading": 171.80707722131396,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        157.33030700683594,
+        -0.47600001096725464,
+        -52.26991271972656
+      ],
+      "heading": 171.80707722131396,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        175.41864013671875,
+        -2.9744997024536133,
+        -81.72471618652344
+      ],
+      "heading": -75.9612479100341,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        162.4853515625,
+        -2.9744997024536133,
+        -78.49078369140625
+      ],
+      "heading": -75.9612479100341,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        164.29515075683594,
+        -4.890000343322754,
+        -100.6385726928711
+      ],
+      "heading": -40.373438020326574,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        165.59068298339844,
+        -4.890000343322754,
+        -102.16224670410156
+      ],
+      "heading": -130.37343802032657,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        164.9429168701172,
+        -4.890000343322754,
+        -101.4004135131836
+      ],
+      "heading": -130.37343802032657,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        155.85484313964844,
+        -4.890000343322754,
+        -90.71192169189453
+      ],
+      "heading": -40.373438020326574,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        154.55931091308594,
+        -4.890000343322754,
+        -89.18824768066406
+      ],
+      "heading": -130.37343802032657,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        155.2070770263672,
+        -4.890000343322754,
+        -89.95008087158203
+      ],
+      "heading": -130.37343802032657,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        143.83082580566406,
+        -6.349499702453613,
+        -106.89791107177734
+      ],
+      "heading": -3.2708136848008706,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        144.11610412597656,
+        -6.349499702453613,
+        -111.88976287841797
+      ],
+      "heading": -93.27081368480087,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        143.07017517089844,
+        -6.349499702453613,
+        -93.58808135986328
+      ],
+      "heading": -3.2708136848008706,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        142.78489685058594,
+        -6.349499702453613,
+        -88.59622955322266
+      ],
+      "heading": -93.27081368480087,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        123.43101501464844,
+        -7.561500549316406,
+        -105.32550048828125
+      ],
+      "heading": 3.7281867209585755,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        123.30097198486328,
+        -7.561500549316406,
+        -107.3212661743164
+      ],
+      "heading": -86.27181327904142,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        124.34548950195312,
+        -7.561500549316406,
+        -91.29150390625
+      ],
+      "heading": 3.7281867209585755,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        124.47553253173828,
+        -7.561500549316406,
+        -89.29573822021484
+      ],
+      "heading": -86.27181327904142,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        113.3747787475586,
+        -7.046999931335449,
+        -108.18891906738281
+      ],
+      "heading": -39.22376884058099,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        104.48123931884766,
+        -7.046999931335449,
+        -97.29359436035156
+      ],
+      "heading": -39.22376884058099,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        103.95809936523438,
+        -6.992000102996826,
+        -120.43902587890625
+      ],
+      "heading": -42.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        105.29778289794922,
+        -6.992000102996826,
+        -121.92403411865234
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        107.30730438232422,
+        -6.992000102996826,
+        -124.15154266357422
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        104.62793731689453,
+        -6.992000102996826,
+        -121.18153381347656
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        94.53790283203125,
+        -6.992000102996826,
+        -109.99696350097656
+      ],
+      "heading": -42.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        93.1982192993164,
+        -6.992000102996826,
+        -108.51195526123047
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        91.1886978149414,
+        -6.992000102996826,
+        -106.2844467163086
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        93.8680648803711,
+        -6.992000102996826,
+        -109.25445556640625
+      ],
+      "heading": -132.05485615997978,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        85.72637176513672,
+        -8.826499938964844,
+        -131.8895263671875
+      ],
+      "heading": -34.765694195593724,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        78.13463592529297,
+        -8.826499938964844,
+        -120.95248413085938
+      ],
+      "heading": -34.765694195593724,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        81.83721160888672,
+        -8.26300048828125,
+        -140.5755615234375
+      ],
+      "heading": -79.66584281185925,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        83.80477142333984,
+        -8.26300048828125,
+        -140.934326171875
+      ],
+      "heading": -169.66584281185925,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        68.12378692626953,
+        -8.26300048828125,
+        -138.074951171875
+      ],
+      "heading": -79.66584281185925,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        66.1562271118164,
+        -8.26300048828125,
+        -137.7161865234375
+      ],
+      "heading": -169.66584281185925,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        74.46658325195312,
+        -6.678999900817871,
+        -155.4232635498047
+      ],
+      "heading": -64.96382378509779,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        78.99678802490234,
+        -6.678999900817871,
+        -157.53921508789062
+      ],
+      "heading": -154.9638237850978,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        61.64642333984375,
+        -6.678999900817871,
+        -149.4352569580078
+      ],
+      "heading": -64.96382378509779,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        57.11621856689453,
+        -6.678999900817871,
+        -147.31930541992188
+      ],
+      "heading": -154.9638237850978,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        75.23182678222656,
+        -6.678999900817871,
+        -166.2334747314453
+      ],
+      "heading": 249.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        77.09989166259766,
+        -6.678999900817871,
+        -165.51910400390625
+      ],
+      "heading": 159.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        76.16586303710938,
+        -6.678999900817871,
+        -165.87628173828125
+      ],
+      "heading": 159.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        62.09516906738281,
+        -6.678999900817871,
+        -171.2570343017578
+      ],
+      "heading": 249.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        60.22710037231445,
+        -6.678999900817871,
+        -171.97140502929688
+      ],
+      "heading": 159.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        61.161136627197266,
+        -6.678999900817871,
+        -171.61422729492188
+      ],
+      "heading": 159.07270627927613,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        84.43014526367188,
+        -8.037500381469727,
+        -175.86988830566406
+      ],
+      "heading": 202.06540452354992,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        78.15435791015625,
+        -8.037500381469727,
+        -191.3520965576172
+      ],
+      "heading": 202.06540452354992,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        101.50949096679688,
+        -7.000499725341797,
+        -178.2024383544922
+      ],
+      "heading": 184.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        101.67572021484375,
+        -7.000499725341797,
+        -176.2093505859375
+      ],
+      "heading": 94.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        101.9250717163086,
+        -7.000499725341797,
+        -173.2197265625
+      ],
+      "heading": 94.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        100.218505859375,
+        -7.000499725341797,
+        -193.68104553222656
+      ],
+      "heading": 184.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        100.05227661132812,
+        -7.000499725341797,
+        -195.67413330078125
+      ],
+      "heading": 94.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        99.80292510986328,
+        -7.000499725341797,
+        -198.66375732421875
+      ],
+      "heading": 94.76768466920342,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        123.60774230957031,
+        -6.853999614715576,
+        -191.83677673339844
+      ],
+      "heading": 215.56324184719335,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        115.42826843261719,
+        -6.853999614715576,
+        -203.27723693847656
+      ],
+      "heading": 215.56324184719335,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        134.69046020507812,
+        -7.093000411987305,
+        -195.77838134765625
+      ],
+      "heading": 189.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        135.01539611816406,
+        -7.093000411987305,
+        -193.80496215820312
+      ],
+      "heading": 99.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        134.85293579101562,
+        -7.093000411987305,
+        -194.7916717529297
+      ],
+      "heading": 99.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        132.25405883789062,
+        -7.093000411987305,
+        -210.57562255859375
+      ],
+      "heading": 189.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        131.9291229248047,
+        -7.093000411987305,
+        -212.54904174804688
+      ],
+      "heading": 99.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        132.09158325195312,
+        -7.093000411987305,
+        -211.5623321533203
+      ],
+      "heading": 99.35005180035554,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        152.95806884765625,
+        -7.099999904632568,
+        -203.99156188964844
+      ],
+      "heading": 221.6906897069094,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        156.2836151123047,
+        -7.099999904632568,
+        -200.25784301757812
+      ],
+      "heading": 131.6906897069094,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        142.90243530273438,
+        -7.099999904632568,
+        -215.2814483642578
+      ],
+      "heading": 221.6906897069094,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        139.57688903808594,
+        -7.099999904632568,
+        -219.01516723632812
+      ],
+      "heading": 131.6906897069094,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        163.0254364013672,
+        -7.031499862670898,
+        -222.89877319335938
+      ],
+      "heading": 265.44729174344945,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        165.0191192626953,
+        -7.031499862670898,
+        -222.74002075195312
+      ],
+      "heading": 175.44729174344943,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        148.5210723876953,
+        -7.031499862670898,
+        -224.0537109375
+      ],
+      "heading": 265.44729174344945,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        146.5273895263672,
+        -7.031499862670898,
+        -224.21246337890625
+      ],
+      "heading": 175.44729174344943,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        160.29150390625,
+        -6.897249698638916,
+        -242.81410217285156
+      ],
+      "heading": -74.05397027842781,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        144.90200805664062,
+        -6.897249698638916,
+        -238.4169158935547
+      ],
+      "heading": -74.05397027842781,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        150.33189392089844,
+        -6.852250099182129,
+        -259.84381103515625
+      ],
+      "heading": -42.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        151.6787872314453,
+        -6.852250099182129,
+        -261.3222961425781
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        153.69912719726562,
+        -6.852250099182129,
+        -263.5400085449219
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        151.00534057617188,
+        -6.852250099182129,
+        -260.58306884765625
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        139.8516082763672,
+        -6.852250099182129,
+        -248.3396759033203
+      ],
+      "heading": -42.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        138.5047149658203,
+        -6.852250099182129,
+        -246.8612060546875
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        136.484375,
+        -6.852250099182129,
+        -244.64349365234375
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        139.17816162109375,
+        -6.852250099182129,
+        -247.60043334960938
+      ],
+      "heading": -132.33357145095866,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        133.26876831054688,
+        -7.7482500076293945,
+        -268.7535095214844
+      ],
+      "heading": -14.888960391707101,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        129.24224853515625,
+        -7.7482500076293945,
+        -253.60897827148438
+      ],
+      "heading": -14.888960391707101,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        112.78038024902344,
+        -9.739500045776367,
+        -270.78875732421875
+      ],
+      "heading": 5.61337546786892,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        112.58475494384766,
+        -9.739500045776367,
+        -272.7791748046875
+      ],
+      "heading": -84.38662453213108,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        114.35311889648438,
+        -9.739500045776367,
+        -254.7872314453125
+      ],
+      "heading": 5.61337546786892,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        114.54874420166016,
+        -9.739500045776367,
+        -252.7968292236328
+      ],
+      "heading": -84.38662453213108,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        93.2267837524414,
+        -12.768499374389648,
+        -274.486083984375
+      ],
+      "heading": -37.01285617604188,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        96.23675537109375,
+        -12.768499374389648,
+        -278.47857666015625
+      ],
+      "heading": -127.01285617604188,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        82.9392318725586,
+        -12.768499374389648,
+        -260.84039306640625
+      ],
+      "heading": -37.01285617604188,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        79.92926025390625,
+        -12.768499374389648,
+        -256.847900390625
+      ],
+      "heading": -127.01285617604188,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        69.2300033569336,
+        -12.895999908447266,
+        -292.681884765625
+      ],
+      "heading": -11.888581805491967,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        69.64202117919922,
+        -12.895999908447266,
+        -294.63897705078125
+      ],
+      "heading": -101.88858180549197,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        69.4360122680664,
+        -12.895999908447266,
+        -293.6604309082031
+      ],
+      "heading": -101.88858180549197,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        65.77249908447266,
+        -12.895999908447266,
+        -276.25860595703125
+      ],
+      "heading": -11.888581805491967,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        65.36048126220703,
+        -12.895999908447266,
+        -274.301513671875
+      ],
+      "heading": -101.88858180549197,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        65.56649017333984,
+        -12.895999908447266,
+        -275.2800598144531
+      ],
+      "heading": -101.88858180549197,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        35.89993667602539,
+        -13.055000305175781,
+        -278.5527038574219
+      ],
+      "heading": 62.783623306867085,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        50.23306655883789,
+        -13.055000305175781,
+        -271.1813049316406
+      ],
+      "heading": 62.783623306867085,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        27.145427703857422,
+        -12.827500343322754,
+        -253.62161254882812
+      ],
+      "heading": 56.09452257863005,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        25.485511779785156,
+        -12.827500343322754,
+        -254.7372589111328
+      ],
+      "heading": -33.90547742136995,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        22.99563217163086,
+        -12.827500343322754,
+        -256.4107360839844
+      ],
+      "heading": -33.90547742136995,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        40.55207443237305,
+        -12.827500343322754,
+        -244.61087036132812
+      ],
+      "heading": 56.09452257863005,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        42.21199035644531,
+        -12.827500343322754,
+        -243.49522399902344
+      ],
+      "heading": -33.90547742136995,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        44.70186996459961,
+        -12.827500343322754,
+        -241.82174682617188
+      ],
+      "heading": -33.90547742136995,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        12.639628410339355,
+        -13.19474983215332,
+        -242.4405975341797
+      ],
+      "heading": 25.999761866022084,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        19.5988712310791,
+        -13.19474983215332,
+        -228.17189025878906
+      ],
+      "heading": 25.999761866022084,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -7.865606307983398,
+        -12.190999984741211,
+        -236.8596649169922
+      ],
+      "heading": 11.870515822199351,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -8.277008056640625,
+        -12.190999984741211,
+        -238.81689453125
+      ],
+      "heading": -78.12948417780065,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -8.071307182312012,
+        -12.190999984741211,
+        -237.83827209472656
+      ],
+      "heading": -78.12948417780065,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -4.658893585205078,
+        -12.190999984741211,
+        -221.6038055419922
+      ],
+      "heading": 11.870515822199351,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -4.247491836547852,
+        -12.190999984741211,
+        -219.64657592773438
+      ],
+      "heading": -78.12948417780065,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -4.453192710876465,
+        -12.190999984741211,
+        -220.6251983642578
+      ],
+      "heading": -78.12948417780065,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -22.25311851501465,
+        -11.33324909210205,
+        -236.13963317871094
+      ],
+      "heading": -2.546232177568484,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -22.030990600585938,
+        -11.33324909210205,
+        -241.13470458984375
+      ],
+      "heading": -92.54623217756848,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -23.05938148498535,
+        -11.33324909210205,
+        -218.0088653564453
+      ],
+      "heading": -2.546232177568484,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -23.281509399414062,
+        -11.33324909210205,
+        -213.0137939453125
+      ],
+      "heading": -92.54623217756848,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -28.548812866210938,
+        -9.90524959564209,
+        -238.1680908203125
+      ],
+      "heading": -41.73167488218061,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -27.217527389526367,
+        -9.90524959564209,
+        -239.66062927246094
+      ],
+      "heading": -131.7316748821806,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -40.62969207763672,
+        -9.90524959564209,
+        -224.6239013671875
+      ],
+      "heading": -41.73167488218061,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -41.96097946166992,
+        -9.90524959564209,
+        -223.13136291503906
+      ],
+      "heading": -131.7316748821806,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -31.060800552368164,
+        -8.783499717712402,
+        -244.2435302734375
+      ],
+      "heading": -83.73842468547699,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -49.102195739746094,
+        -8.783499717712402,
+        -242.26397705078125
+      ],
+      "heading": -83.73842468547699,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -29.148662567138672,
+        -7.7204999923706055,
+        -255.423583984375
+      ],
+      "heading": 244.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -27.343509674072266,
+        -7.7204999923706055,
+        -254.56251525878906
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -24.635780334472656,
+        -7.7204999923706055,
+        -253.27093505859375
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -28.24608612060547,
+        -7.7204999923706055,
+        -254.9930419921875
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -45.52983474731445,
+        -7.7204999923706055,
+        -263.2374267578125
+      ],
+      "heading": 244.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -47.33498764038086,
+        -7.7204999923706055,
+        -264.0984802246094
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -50.04271697998047,
+        -7.7204999923706055,
+        -265.39007568359375
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -46.432411193847656,
+        -7.7204999923706055,
+        -263.66796875
+      ],
+      "heading": 154.49877156097128,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -22.86357879638672,
+        -5.487249374389648,
+        -262.3837585449219
+      ],
+      "heading": 206.7347712902266,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -31.028419494628906,
+        -5.487249374389648,
+        -278.5932312011719
+      ],
+      "heading": 206.7347712902266,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -14.990850448608398,
+        -4.572750091552734,
+        -262.48760986328125
+      ],
+      "heading": 160.65269758027512,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -15.653437614440918,
+        -4.572750091552734,
+        -260.6005554199219
+      ],
+      "heading": 70.65269758027512,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -8.978147506713867,
+        -4.572750091552734,
+        -279.61187744140625
+      ],
+      "heading": 160.65269758027512,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -8.315560340881348,
+        -4.572750091552734,
+        -281.4989318847656
+      ],
+      "heading": 70.65269758027512,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -9.06643009185791,
+        -4.912499904632568,
+        -258.3719482421875
+      ],
+      "heading": 123.52705530925596,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -13.234556198120117,
+        -4.912499904632568,
+        -255.6103057861328
+      ],
+      "heading": 33.527055309255964,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        6.0634307861328125,
+        -4.912499904632568,
+        -268.396484375
+      ],
+      "heading": 123.52705530925596,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        10.231555938720703,
+        -4.912499904632568,
+        -271.15814208984375
+      ],
+      "heading": 33.527055309255964,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -5.715622901916504,
+        -5.69350004196167,
+        -245.9005126953125
+      ],
+      "heading": 92.09922079729571,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -7.71428108215332,
+        -5.69350004196167,
+        -245.82725524902344
+      ],
+      "heading": 2.0992207972957133,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -6.714951515197754,
+        -5.69350004196167,
+        -245.86387634277344
+      ],
+      "heading": 2.0992207972957133,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        11.212122917175293,
+        -5.69350004196167,
+        -246.52099609375
+      ],
+      "heading": 92.09922079729571,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        13.21078109741211,
+        -5.69350004196167,
+        -246.59425354003906
+      ],
+      "heading": 2.0992207972957133,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        12.211451530456543,
+        -5.69350004196167,
+        -246.55763244628906
+      ],
+      "heading": 2.0992207972957133,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        5.784027099609375,
+        -5.64300012588501,
+        -216.46380615234375
+      ],
+      "heading": 119.3110330653425,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        19.44547462463379,
+        -5.64300012588501,
+        -224.13369750976562
+      ],
+      "heading": 119.3110330653425,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        17.50963020324707,
+        -5.64300012588501,
+        -192.08677673339844
+      ],
+      "heading": 97.02974399521986,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        15.524664878845215,
+        -5.64300012588501,
+        -191.8419952392578
+      ],
+      "heading": 7.029743995219861,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        12.547216415405273,
+        -5.64300012588501,
+        -191.474853515625
+      ],
+      "heading": 7.029743995219861,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        33.05936813354492,
+        -5.64300012588501,
+        -194.0042266845703
+      ],
+      "heading": 97.02974399521986,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        35.044334411621094,
+        -5.64300012588501,
+        -194.24900817871094
+      ],
+      "heading": 7.029743995219861,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        38.02178192138672,
+        -5.64300012588501,
+        -194.61614990234375
+      ],
+      "heading": 7.029743995219861,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        17.567401885986328,
+        -3.3310000896453857,
+        -170.06475830078125
+      ],
+      "heading": 75.77492251695722,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        32.754600524902344,
+        -3.3310000896453857,
+        -166.2147216796875
+      ],
+      "heading": 75.77492251695722,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        10.518654823303223,
+        -1.4765000343322754,
+        -153.3941650390625
+      ],
+      "heading": 48.89080917435863,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        9.011738777160645,
+        -1.4765000343322754,
+        -154.7091522216797
+      ],
+      "heading": -41.10919082564137,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        9.765196800231934,
+        -1.4765000343322754,
+        -154.05166625976562
+      ],
+      "heading": -41.10919082564137,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        21.698345184326172,
+        -1.4765000343322754,
+        -143.63833618164062
+      ],
+      "heading": 48.89080917435863,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        23.20526123046875,
+        -1.4765000343322754,
+        -142.32334899902344
+      ],
+      "heading": -41.10919082564137,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        22.451801300048828,
+        -1.4765000343322754,
+        -142.9808349609375
+      ],
+      "heading": -41.10919082564137,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -10.197999954223633,
+        -3.7214999198913574,
+        -127.627197265625
+      ],
+      "heading": 53.98514455724824,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -14.242321968078613,
+        -3.7214999198913574,
+        -130.56716918945312
+      ],
+      "heading": -36.01485544275176,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        1.5799994468688965,
+        -3.7214999198913574,
+        -119.0653076171875
+      ],
+      "heading": 53.98514455724824,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        5.624321937561035,
+        -3.7214999198913574,
+        -116.12533569335938
+      ],
+      "heading": -36.01485544275176,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -25.312091827392578,
+        -3.0510001182556152,
+        -96.11811065673828
+      ],
+      "heading": 86.91683710389452,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -27.30919647216797,
+        -3.0510001182556152,
+        -96.22567749023438
+      ],
+      "heading": -3.083162896105471,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -11.467411041259766,
+        -3.0510001182556152,
+        -95.37238311767578
+      ],
+      "heading": 86.91683710389452,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -9.470306396484375,
+        -3.0510001182556152,
+        -95.26481628417969
+      ],
+      "heading": -3.083162896105471,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -20.80565643310547,
+        -3.3585000038146973,
+        -70.92281341552734
+      ],
+      "heading": 95.65302053251048,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -6.961341381072998,
+        -3.3585000038146973,
+        -72.2931900024414
+      ],
+      "heading": 95.65302053251048,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -10.796213150024414,
+        -3.2360000610351562,
+        -43.72247314453125
+      ],
+      "heading": 119.27470128452177,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        -12.540782928466797,
+        -3.2360000610351562,
+        -42.744476318359375
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        -15.157639503479004,
+        -3.2360000610351562,
+        -41.27748489379883
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        -11.668498039245605,
+        -3.2360000610351562,
+        -43.23347473144531
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -0.4222869873046875,
+        -3.2360000610351562,
+        -49.53802490234375
+      ],
+      "heading": 119.27470128452177,
+      "scale": 1
+    },
+    {
+      "model": "faction_banner",
+      "category": "banner",
+      "position": [
+        1.3222832679748535,
+        -3.2360000610351562,
+        -50.516021728515625
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_tree",
+      "category": "vegetation",
+      "position": [
+        3.9391393661499023,
+        -3.2360000610351562,
+        -51.98301315307617
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_lamp",
+      "category": "lamp",
+      "position": [
+        0.4499979019165039,
+        -3.2360000610351562,
+        -50.02702331542969
+      ],
+      "heading": 29.274701284521765,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        -7.378608703613281,
+        -0.7084999680519104,
+        -13.224200248718262
+      ],
+      "heading": 88.20865293702923,
+      "scale": 1
+    },
+    {
+      "model": "faction_barrier",
+      "category": "barrier",
+      "position": [
+        7.166608810424805,
+        -0.7084999680519104,
+        -12.76929759979248
+      ],
+      "heading": 88.20865293702923,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -2.139720916748047,
+        -0.6650000214576721,
+        37.245750427246094
+      ],
+      "heading": 46.09311538952617,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        118.93408203125,
+        -0.5205000042915344,
+        35.92019271850586
+      ],
+      "heading": 133.54165850419668,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        178.00794982910156,
+        -1.6069999933242798,
+        -72.57106018066406
+      ],
+      "heading": -154.28910576399048,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        126.72599029541016,
+        -7.201999664306641,
+        -106.71660614013672
+      ],
+      "heading": -60.59340168906192,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        92.20115661621094,
+        -8.382999420166016,
+        -129.80271911621094
+      ],
+      "heading": -97.25361266904478,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        74.54938507080078,
+        -6.678999900817871,
+        -160.76345825195312
+      ],
+      "heading": 186.0501501665587,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        116.71977996826172,
+        -6.678999900817871,
+        -185.57049560546875
+      ],
+      "heading": 147.0073547460018,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        162.11117553710938,
+        -7.015250205993652,
+        -215.03567504882812
+      ],
+      "heading": 176.8099859206245,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        139.7127685546875,
+        -7.424500465393066,
+        -267.6488342285156
+      ],
+      "heading": -92.22571628723922,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        81.91692352294922,
+        -12.897000312805176,
+        -288.4856872558594
+      ],
+      "heading": -105.39682003789565,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        16.969026565551758,
+        -13.291749954223633,
+        -245.78416442871094
+      ],
+      "heading": -43.87083963905554,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -26.73102569580078,
+        -10.437999725341797,
+        -238.13986206054688
+      ],
+      "heading": -96.61169121257402,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -24.4854736328125,
+        -6.215000152587891,
+        -260.09136962890625
+      ],
+      "heading": 150.9930820176047,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -7.238030910491943,
+        -5.604249954223633,
+        -251.21730041503906
+      ],
+      "heading": 28.272277198542227,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        17.38893699645996,
+        -4.21150016784668,
+        -175.8724822998047
+      ],
+      "heading": 17.680699855353605,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -24.325847625732422,
+        -3.873999834060669,
+        -105.8046646118164
+      ],
+      "heading": -0.41413708096290236,
+      "scale": 1
+    },
+    {
+      "model": "faction_crate",
+      "category": "supply",
+      "position": [
+        -8.091784477233887,
+        -1.5080000162124634,
+        -23.949174880981445
+      ],
+      "heading": 18.780247453484947,
+      "scale": 1
+    },
+    {
+      "model": "faction_landmark",
+      "category": "landmark",
+      "position": [
+        -24.258987426757812,
+        -0.4399999976158142,
+        33.38833236694336
+      ],
+      "heading": -4.365300863016362,
+      "scale": 1
+    },
+    {
+      "model": "faction_landmark",
+      "category": "landmark",
+      "position": [
+        100.88711547851562,
+        -8.382999420166016,
+        -146.66493225097656
+      ],
+      "heading": -137.2536126690448,
+      "scale": 1
+    },
+    {
+      "model": "faction_landmark",
+      "category": "landmark",
+      "position": [
+        138.1930694580078,
+        -7.7482500076293945,
+        -287.27471923828125
+      ],
+      "heading": -124.8889603917071,
+      "scale": 1
+    },
+    {
+      "model": "faction_landmark",
+      "category": "landmark",
+      "position": [
+        -17.306547164916992,
+        -4.908249855041504,
+        -245.525634765625
+      ],
+      "heading": 80.55523826855354,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        -14.628993034362793,
+        -0.4399999976158142,
+        30.693302154541016
+      ],
+      "heading": -4.365300863016362,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        122.7828598022461,
+        -7.561500549316406,
+        -115.27252197265625
+      ],
+      "heading": -106.27181327904142,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        132.04624938964844,
+        -7.141749858856201,
+        -185.71359252929688
+      ],
+      "heading": 79.33921398445024,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        23.36359405517578,
+        -13.019999504089355,
+        -269.5775451660156
+      ],
+      "heading": -31.30932228902715,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        -15.673126220703125,
+        -4.912499904632568,
+        -253.99459838867188
+      ],
+      "heading": 13.527055309255964,
+      "scale": 1
+    },
+    {
+      "model": "faction_bunker",
+      "category": "bunker",
+      "position": [
+        -16.81364631652832,
+        -1.5080000162124634,
+        -24.13488006591797
+      ],
+      "heading": -21.219752546515053,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        -29.073984146118164,
+        -0.4399999976158142,
+        34.73584747314453
+      ],
+      "heading": -4.365300863016362,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        194.47711181640625,
+        -4.055000305175781,
+        -102.40133666992188
+      ],
+      "heading": -172.18185619257983,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        100.35906219482422,
+        -7.6464996337890625,
+        -160.98558044433594
+      ],
+      "heading": -168.00598912887943,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        176.764892578125,
+        -7.0602498054504395,
+        -193.74574279785156
+      ],
+      "heading": 121.69866140933073,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        53.697784423828125,
+        -12.878999710083008,
+        -316.6089172363281
+      ],
+      "heading": -102.48531691697808,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        -72.06736755371094,
+        -8.629999160766602,
+        -251.08604431152344
+      ],
+      "heading": 195.69868117897346,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        -5.877437591552734,
+        -5.199999809265137,
+        -182.31024169921875
+      ],
+      "heading": -16.423854756947907,
+      "scale": 1
+    },
+    {
+      "model": "faction_ruin",
+      "category": "ruin",
+      "position": [
+        -32.09710693359375,
+        -0.03400000184774399,
+        1.5179109573364258
+      ],
+      "heading": -18.649107019836183,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        -13.665992736816406,
+        -0.4399999976158142,
+        30.423799514770508
+      ],
+      "heading": -4.365300863016362,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        161.05055236816406,
+        -5.2870001792907715,
+        -113.16464233398438
+      ],
+      "heading": -128.0782798979094,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        84.91993713378906,
+        -6.935499668121338,
+        -165.4506378173828
+      ],
+      "heading": 125.0343803943677,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        149.3441925048828,
+        -7.172749996185303,
+        -270.7973327636719
+      ],
+      "heading": -141.31211190346102,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        -14.980978965759277,
+        -11.889999389648438,
+        -243.80653381347656
+      ],
+      "heading": -99.31890136868756,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        -12.463970184326172,
+        -5.674499988555908,
+        -238.11251831054688
+      ],
+      "heading": -9.86776303679205,
+      "scale": 1
+    },
+    {
+      "model": "faction_wreck",
+      "category": "wreck",
+      "position": [
+        -16.48076629638672,
+        -2.424999952316284,
+        -31.305599212646484
+      ],
+      "heading": -9.508616441355827,
+      "scale": 1
+    }
+  ],
+  "library_replacements": [
+    {
+      "library": "stklib_mineLantern_a",
+      "model": "faction_lamp",
+      "visual_id": "stklib_mineLantern_a_main",
+      "instances": 23,
+      "collisions": []
+    },
+    {
+      "library": "stklib_oldLantern_a",
+      "model": "faction_lamp",
+      "visual_id": "stklib_oldLantern_a_main",
+      "instances": 2,
+      "collisions": []
+    },
+    {
+      "library": "stklib_oldschoolLampVerticalSupport_a",
+      "model": "faction_lamp",
+      "visual_id": "stklib_oldschoolLampVerticalSupport_a_main",
+      "instances": 31,
+      "collisions": []
+    },
+    {
+      "library": "stklib_woodPostLamp_a",
+      "model": "faction_lamp",
+      "visual_id": "stklib_woodPostLamp_a_main",
+      "instances": 2,
+      "collisions": [
+        {
+          "model": "stklib_woodPostLamp_a_collision.spm",
+          "sha256": "bf9fad446cf9589687845a1ec65c16024dbf272c81c012cc0df5a856b7494f3b",
+          "original": {
+            "id": "Cube",
+            "type": "animation",
+            "xyz": "0.03 0.08 -0.01",
+            "hpr": "0.0 -0.0 0.0",
+            "scale": "1.00 1.00 1.00",
+            "interaction": "physicsonly",
+            "shape": "box",
+            "model": "stklib_woodPostLamp_a_collision.spm",
+            "skeletal-animation": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "textures": {
+    "GrassTall.png": "ground",
+    "bulb.png": "glow",
+    "candle.png": "panel",
+    "cavrern-rock.png": "ground",
+    "chrome.png": "panel",
+    "city_checker.png": "check",
+    "clip.png": "panel",
+    "crate1_diffuse.jpg": "panel",
+    "crate1_diffuseBIS.jpg": "panel",
+    "crate2_diffuse.jpg": "panel",
+    "crate_explose.jpg": "panel",
+    "crate_wood.jpg": "metal",
+    "crate_wood_colored.jpg": "metal",
+    "crate_wood_nitro.jpg": "metal",
+    "crystal_halo.png": "glow",
+    "dark-wall-wood.png": "wall",
+    "emerald.png": "panel",
+    "fence_chain.png": "metal",
+    "gfxGlow_green_a.png": "panel",
+    "gfxGlow_red_a.png": "panel",
+    "halo_lamp.png": "glow",
+    "l_lampstruct0.png": "panel",
+    "lantern_glow.png": "glow",
+    "lightHaloG.png": "glow",
+    "lightHaloR.png": "glow",
+    "lightHaloY.png": "glow",
+    "lightLenFlareY.png": "glow",
+    "metal_rusted.jpg": "metal",
+    "metal_rusted_circle.jpg": "metal",
+    "metal_rusted_lamp.jpg": "metal",
+    "metal_transfo.png": "metal",
+    "mine_rail.jpg": "metal",
+    "mine_road.jpg": "road",
+    "mine_road.png": "road",
+    "mine_rock.png": "ground",
+    "mine_rock2.jpg": "ground",
+    "modern_mine_beam.png": "metal",
+    "plants.png": "hidden",
+    "red_sign_ao_test.png": "screen",
+    "roller.png": "panel",
+    "rope.png": "metal",
+    "sign_backside.png": "screen",
+    "stk_generic_grid_b.png": "metal",
+    "stktex_generic_WoodA.png": "road",
+    "stop_sign.png": "screen",
+    "tnt-bomb.png": "panel",
+    "wall_wood1.jpg": "wall",
+    "wood_beam.png": "metal",
+    "wood_beam2.png": "metal",
+    "wood_beam3.png": "metal"
+  },
+  "note": "Original course meshes, route, checks, pickups, hazards and library instance transforms retained. Original library collision meshes preserved as hidden static bodies. All new visual dressing is non-colliding."
+}

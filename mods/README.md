@@ -14,8 +14,8 @@ From the repository root:
 ```
 
 Alternatively, start `play.sh` normally and select a character from the
-standard or **warhammer** kart group. Select **Macragge Motor Pool** from the standard or
-**warhammer** track group to race on the themed course. Pickups, weapons and
+standard or **warhammer** kart group. Select any of the eight faction tracks from
+the standard or **warhammer** track group. Pickups, weapons and
 their HUD art use the 40K arsenal described below.
 
 ## Faction roster
@@ -62,8 +62,8 @@ Race all eight factions with any one under player control:
 Local shortcuts **Play Ork**, **Play Eldar**, **Play Necron** and **Play Macragge**
 plus **Play Chaos**, **Play Tau**, **Play Guard** and **Play Sisters** are in the
 workspace's `warhammer-kart/` folder. Their app-launcher entries begin
-with **Warhammer Kart**. Each starts a normal three-lap Macragge race against the
-other seven factions. Player voice preferences, including the independent Voice
+with **Warhammer Kart**. Each starts a normal three-lap race on that driver's
+home track against the other seven factions. Player voice preferences, including the independent Voice
 volume control, apply normally.
 
 Faction recordings are from the public Dawn of War catalogs for the
@@ -181,6 +181,80 @@ For repeatable in-game captures, add `--profile-laps=1 --profile-screenshots=8`
 to a race command. Screenshots are saved under the project’s local
 `../.local/data/supertuxkart/screenshots/` folder. Profiling drives automatically
 and mutes audio.
+
+## Seven more faction tracks
+
+Each faction now has a home course, with distinct silhouettes and scenery rather
+than just a different colour scheme. The original stock tracks remain available.
+
+![Eight faction circuits in the native game](previews/faction-tracks.jpg)
+
+| Faction | Home course | Source track | New setting |
+| --- | --- | --- | --- |
+| Orks | **Da Scrap Speedway** | Old Mine | Looted mineworks, scrap cranes, red armour, tusk gates, glyph signs and industrial lanterns |
+| Eldar | **Spiritstone Gardens** | Zen Garden | Wraithbone growths, spirit stones, sweeping webway arches, rounded sanctums and a violet horizon |
+| Necrons | **Tombworld Wake-up Call** | Shifting Sands | Ash dunes, stepped tomb monoliths, gauss pylons, green conduits and abandoned skimmers |
+| Chaos | **Warpforge Wrong Turn** | Fort Magma | Spiked foundries, eight-point markings, warp crystals, basalt thorns and ruined fortifications |
+| T'au | **Greater Good Spaceport** | STK Enterprise | Rounded orbital docks, control domes, drone lamps, sensor dishes and orange/white port panels |
+| Imperial Guard | **Last Ration Depot** | Hacienda | Desert command bunkers, vox towers, supply stacks, tank wrecks and scorched vegetation |
+| Sisters of Battle | **Saint Celestine's School Run** | Ravenbridge Mansion | Convent bell towers, stained glass, reliquary lanterns, fleur-de-lis banners and sanctuary ruins |
+
+Road and terrain textures, sky/background surfaces, architecture, signs, crates,
+vegetation, lamps, water and atmospheric lighting are restyled. Each track has
+14 original prop models and four humorous gate signs, plus bunkers, a major
+faction landmark, ruins and abandoned vehicles around the lap. There are 2,213
+new placements and 908 restyled instances of the original scenery libraries.
+The menu thumbnails show the actual tracks in the native game.
+
+Race meshes, route graphs, lap checks, pickup positions, scripted hazards and
+forward/reverse conditions are retained. Track-local library overrides keep the
+original collision meshes, shapes and transforms as hidden physical bodies;
+the replacement art and extra dressing are non-colliding. Original lantern light
+positions and the mansion's script-referenced prop identity are retained.
+Local copies of shared material definitions preserve gravity, adhesion, surface
+effects and slowdown settings when textures are replaced. In particular, the
+convent's banked sections still use the original gravity-enabled surfaces.
+
+Existing faction shortcuts now select their home track automatically. To race
+a different driver on any themed course, choose it in the game's track menu or:
+
+```bash
+STK_TRACK=necron_tombway ./tools/mod/race_factions.sh ork_scrapbuggy
+```
+
+The **Tiny Wheels, Big Galaxy** Grand Prix visits all eight faction tracks,
+including Macragge, for three laps each.
+
+Runtime variants are `data/tracks/<track_id>/`. Each contains a
+`faction-manifest.json` with source hashes, placement records, texture mappings
+and preserved library colliders. Editable prop collections are in
+`mods/source/<track_id>.blend`; original texture SVGs are in the matching source
+directory. The generator reads installed stock assets and overwrites generated
+variants and sources; save manual edits separately before regenerating.
+Original track, shared texture and library credits are preserved, with new art
+attributed in each variant's `MOD-CREDITS.txt`.
+
+The graphical depot audit also exposed a shutdown lifetime bug: cached mesh
+buffers could retain shader references after the OpenGL device was destroyed.
+The shader manager now unloads its programs while the context is alive, so a
+later shared-reference destructor safely performs an empty unload.
+
+```bash
+./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_faction_tracks.py
+python tools/mod/check_faction_tracks.py
+python tools/mod/audit_faction_tracks.py --jobs 2
+```
+
+The builder accepts `-- --only chaos_warpforge` for one variant. The native
+audit runs full eight-racer laps in both directions with isolated preferences.
+For graphical checks, use `--graphical --only ork_scrapyard eldar_spirit_garden
+--jobs 2` (then the other tracks); this captures 38 seconds of each race with
+advanced lighting. Run `check_faction_tracks.py --live` after both sets of checks.
+Run `python tools/mod/update_faction_previews.py` to refresh the menu thumbnails
+and contact sheet from those captures.
+Logs and raw screenshots stay outside the repository in `../logs/` and
+`../.local/data/supertuxkart/screenshots/`.
 
 ## 40K arsenal and road pickups
 

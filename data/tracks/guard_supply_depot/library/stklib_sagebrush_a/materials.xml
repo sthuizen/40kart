@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material name="stktex_bushSageBrush_diff_a.png" ignore="Y" grass-speed="1.50" shader="grass" />
+  <material name="stktex_branches_diff_a.png" ignore="Y" grass-speed="1.50" shader="grass" />
+  <material name="stktex_flowerSageBrush_diff_a.png" ignore="Y" grass-speed="1.50" shader="grass" />
+  <material name="guard_supply_depot_palette.png" shader="solid" />
+</materials>

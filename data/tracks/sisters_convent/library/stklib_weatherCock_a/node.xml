@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_weatherCock_a_main" type="animation" model="faction_tree.spm" xyz="0.0000 0.1541 0.0166" hpr="0 0 0" scale="0.0800 0.3047 2.7248" interaction="ghost" skeletal-animation="false" />
+</scene>

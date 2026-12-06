@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <light xyz="0.00 1.09 0.00" id="Lamp" distance="10.00" energy="0.50" color="224 168 185">
+    <curve channel="LocX" interpolation="bezier" extend="cyclic">
+      <p c="1.000 0.000" h1="-20.863 0.000" h2="22.863 0.000" />
+      <p c="57.000 0.000" h1="35.137 0.000" h2="81.596 0.000" />
+      <p c="120.000 0.000" h1="95.404 0.000" h2="144.596 0.000" />
+    </curve>
+    <curve channel="LocZ" interpolation="bezier" extend="cyclic">
+      <p c="1.000 0.000" h1="-20.863 0.000" h2="22.863 0.000" />
+      <p c="57.000 0.000" h1="35.137 0.000" h2="81.596 0.000" />
+      <p c="120.000 0.000" h1="95.404 0.000" h2="144.596 0.000" />
+    </curve>
+    <curve channel="LocY" interpolation="bezier" extend="cyclic">
+      <p c="1.000 1.088" h1="-20.863 1.088" h2="22.863 1.088" />
+      <p c="57.000 0.593" h1="35.137 0.593" h2="81.596 0.593" />
+      <p c="120.000 1.088" h1="95.404 1.088" h2="144.596 1.088" />
+    </curve>
+  </light>
+  <object id="Icosphere" type="animation" model="faction_lamp.spm" xyz="0.0000 -0.8696 0.0000" hpr="0 0 0" scale="1.4907 0.4348 1.4177" interaction="ghost" skeletal-animation="false" />
+</scene>

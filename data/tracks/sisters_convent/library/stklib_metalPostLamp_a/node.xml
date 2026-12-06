@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="stklib_metalPostLamp_a_main" type="animation" model="faction_lamp.spm" xyz="0.0000 -0.1114 0.0000" hpr="0 0 0" scale="1.2255 1.1496 0.7064" interaction="ghost" skeletal-animation="false" />
+</scene>

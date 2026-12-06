@@ -1,0 +1,7 @@
+Da Scrap Speedway is a modified mines track for SuperTuxKart.
+Original track by Jean-Manuel Clémençon & Ivar Ten Cate.
+Upstream: https://svn.code.sf.net/p/supertuxkart/code/stk-assets/tracks/mines
+Original assets retain their respective licenses: see preserved License.txt and library/*/licenses.txt.
+New procedural scenery, SVG textures and scene dressing by sthuizen's kart mod: CC-BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Warhammer and its factions are Games Workshop properties. Unofficial fan project.

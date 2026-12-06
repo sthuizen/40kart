@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="gfx_fireflies_a_flypath" type="animation" model="faction_lamp.spm" xyz="0.0145 -2.1775 -0.0000" hpr="0 0 0" scale="2.0000 1.1558 2.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

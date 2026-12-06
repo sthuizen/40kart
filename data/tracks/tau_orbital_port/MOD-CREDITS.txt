@@ -1,0 +1,7 @@
+Greater Good Spaceport is a modified stk_enterprise track for SuperTuxKart.
+Original track by rubberduck & Jean-Manuel Clémençon.
+Upstream: https://svn.code.sf.net/p/supertuxkart/code/stk-assets/tracks/stk_enterprise
+Original assets retain their respective licenses: see preserved licenses.txt and library/*/licenses.txt.
+New procedural scenery, SVG textures and scene dressing by sthuizen's kart mod: CC-BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Warhammer and its factions are Games Workshop properties. Unofficial fan project.

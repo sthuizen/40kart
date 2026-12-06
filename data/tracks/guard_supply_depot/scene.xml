@@ -1,0 +1,461 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <lod>
+    <group name="lantern">
+      <static-object lod_distance="50" lod_group="lantern" model="Mesh.spm" xyz="-14.00 3.85 0.00" hpr="-90.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="static" skeletal-animation="false" />
+      <static-object lod_distance="225" lod_group="lantern" model="Mesh.001.spm" xyz="-14.00 3.85 -3.00" hpr="-90.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="static" skeletal-animation="false" />
+    </group>
+  </lod>
+  <track model="hacienda_track.spm" x="0" y="0" z="0">
+    <static-object lod_instance="true" lod_group="lantern" xyz="10.14 6.63 0.06" hpr="-90.0 -0.0 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="22.17 7.75 -34.18" hpr="-90.0 -0.0 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="11.09 7.33 39.96" hpr="-90.0 -0.0 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="13.06 7.33 77.28" hpr="-90.0 14.6 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="46.18 5.93 109.09" hpr="-90.0 -83.7 -0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="225.33 7.74 98.55" hpr="-90.0 -12.5 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="230.10 15.52 104.96" hpr="-90.0 -12.5 0.0" scale="1.00 1.00 1.00" />
+    <static-object lod_instance="true" lod_group="lantern" xyz="142.94 -11.38 -81.16" hpr="-90.0 -12.5 0.0" scale="1.00 1.00 1.00" />
+    <static-object model="InvisibleWalls.spm" xyz="-10.00 0.00 0.00" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="physics-only" />
+    <static-object model="arrow.spm" xyz="305.46 5.51 116.76" hpr="-0.0 -157.4 0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper.png" dy="1.50000" />
+    </static-object>
+    <static-object model="arrow2.spm" xyz="305.57 5.51 116.71" hpr="-0.0 -157.4 0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper-effect.png" dy="0.10000" />
+    </static-object>
+    <static-object model="Plane.021.spm" xyz="93.92 5.44 103.47" hpr="0.0 -0.0 -100.0" scale="1.40 1.40 1.40" />
+    <static-object model="Plane.023.spm" xyz="93.92 5.24 96.52" hpr="0.0 -0.0 -100.0" scale="1.98 1.98 1.98" />
+    <static-object model="Plane.024.spm" xyz="82.68 5.24 102.69" hpr="-2.4 -0.1 -91.5" scale="1.98 1.98 1.98" />
+    <static-object model="Plane.025.spm" xyz="73.05 5.24 95.99" hpr="-2.4 -0.1 -91.5" scale="2.35 2.35 2.35" />
+    <static-object model="Plane.026.spm" xyz="107.74 5.24 98.91" hpr="0.0 -0.0 -100.0" scale="1.98 1.98 1.98" />
+    <static-object model="boost_arrows.spm" xyz="90.97 5.51 105.53" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper.png" dy="1.50000" />
+    </static-object>
+    <static-object model="Plane.043.spm" xyz="388.00 4.05 13.78" hpr="-0.0 86.7 -0.0" scale="2.51 2.51 2.51" />
+    <static-object model="Plane.044.spm" xyz="388.00 11.03 153.43" hpr="-0.0 56.7 -0.0" scale="2.88 2.88 2.88" />
+    <static-object model="Plane.045.spm" xyz="388.00 1.69 -116.02" hpr="-0.0 32.7 -0.0" scale="3.76 3.76 3.76" />
+    <static-object model="Plane.046.spm" xyz="311.03 4.97 68.85" hpr="-0.0 56.7 -0.0" scale="2.88 2.88 2.88" />
+    <static-object model="Plane.047.spm" xyz="309.84 -3.36 13.81" hpr="-0.0 56.7 -0.0" scale="2.88 2.88 2.88" />
+    <static-object model="Plane.050.spm" xyz="384.46 -7.07 -25.18" hpr="-90.0 45.0 -0.0" scale="1.00 1.00 1.00" />
+    <static-object model="arrow2.spm" xyz="150.00 -10.92 -5.08" hpr="-0.0 83.1 -0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper-effect.png" dy="0.10000" />
+    </static-object>
+    <static-object model="arrow.spm" xyz="150.02 -10.92 -5.21" hpr="-0.0 83.1 -0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper.png" dy="1.50000" />
+    </static-object>
+    <static-object model="arrow2.spm" xyz="44.49 -3.15 -69.72" hpr="0.0 105.2 0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper-effect.png" dy="0.10000" />
+    </static-object>
+    <static-object model="arrow.spm" xyz="44.46 -3.15 -69.84" hpr="0.0 105.2 0.0" scale="1.00 1.00 1.00">
+      <animated-texture name="zipper.png" dy="1.50000" />
+    </static-object>
+  </track>
+  <object id="Circle.028" type="animation" xyz="113.41 1.08 103.22" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00" interaction="ghost" model="mini_pillar.spm" skeletal-animation="false">
+  </object>
+  <sun fog="true" fog-color="147 131 106" fog-max="0.55" fog-start="65" fog-end="420" xyz="195.75 343.26 138.14" sun-diffuse="205 197 180" ambient="125 132 139" />
+  <sky-box texture="faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg" sh-texture="faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg" />
+  <camera far="2500.0" />
+  <checks>
+    <check-lap kind="lap" same-group="0 8 9" other-ids="1" />
+    <check-line kind="activate" other-ids="2" p1="64.36 -0.40 87.06" p2="64.36 -0.40 113.05" same-group="1" />
+    <check-line kind="activate" other-ids="3 4" p1="231.02 -0.40 87.06" p2="231.02 -0.40 113.05" same-group="2" />
+    <check-line kind="activate" other-ids="5" p1="292.42 3.96 177.24" p2="275.88 3.96 157.19" same-group="3 4" />
+    <check-line kind="activate" other-ids="5" p1="280.86 4.15 163.23" p2="275.28 -2.27 156.47" same-group="3 4" />
+    <check-line kind="activate" other-ids="6" p1="242.52 4.14 54.28" p2="216.72 4.14 51.09" same-group="5" />
+    <check-line kind="activate" other-ids="7" p1="152.89 -19.95 -33.17" p2="127.49 -19.95 -27.66" same-group="6" />
+    <check-line kind="activate" other-ids="0 8 9" p1="49.41 -10.68 -106.40" p2="73.85 -10.68 -97.53" same-group="7" />
+    <check-line kind="lap" other-ids="1" p1="-6.06 -0.45 0.02" p2="-4.01 -0.45 0.02" same-group="0 8 9" />
+    <check-line kind="lap" other-ids="1" p1="4.02 -0.45 -0.02" p2="6.07 -0.45 -0.02" same-group="0 8 9" />
+  </checks>
+  <item id="Empty.000" x="74.00" y="-0.13" z="98.24" />
+  <small-nitro id="Empty.001" x="96.66" y="-13.19" z="-135.58" h="-96.66" />
+  <item id="Empty.002" x="74.00" y="-0.13" z="101.83" />
+  <big-nitro id="Empty.004" x="105.00" y="2.41" z="105.00" />
+  <item id="Empty.005" x="224.82" y="9.64" z="98.00" />
+  <item id="Empty.006" x="228.00" y="1.20" z="98.00" />
+  <item id="Empty.007" x="228.00" y="1.15" z="102.00" />
+  <item id="Empty.008" x="229.05" y="9.64" z="98.00" />
+  <item id="Empty.009" x="237.50" y="2.38" z="22.00" />
+  <small-nitro id="Empty.010" x="239.58" y="2.01" z="23.37" />
+  <small-nitro id="Empty.011" x="196.94" y="2.01" z="-49.28" />
+  <item id="Empty.012" x="140.94" y="-17.91" z="-36.27" h="-14.32" />
+  <item id="Empty.013" x="136.10" y="-17.91" z="-35.03" h="-14.32" />
+  <item id="Empty.014" x="53.34" y="-7.91" z="-82.39" h="-32.34" />
+  <item id="Empty.015" x="241.62" y="2.38" z="24.56" />
+  <small-nitro id="Empty.016" x="239.36" y="2.01" z="-52.18" />
+  <small-nitro id="Empty.017" x="243.98" y="2.01" z="-56.45" />
+  <small-nitro id="Empty.018" x="241.71" y="2.01" z="-54.25" />
+  <small-nitro id="Empty.019" x="193.20" y="2.01" z="-52.61" />
+  <item id="Empty.020" x="195.16" y="2.01" z="-50.66" />
+  <item id="Empty.021" x="51.66" y="-7.91" z="-84.88" h="-32.34" />
+  <item id="Empty.022" x="49.95" y="-7.91" z="-87.42" h="-32.34" />
+  <small-nitro id="Empty.023" x="288.08" y="6.41" z="167.58" />
+  <small-nitro id="Empty.024" x="286.39" y="6.41" z="165.53" />
+  <small-nitro id="Empty.025" x="284.44" y="6.41" z="163.37" />
+  <small-nitro id="Empty.026" x="159.64" y="0.56" z="95.89" h="45.00" />
+  <small-nitro id="Empty.027" x="159.50" y="0.56" z="98.79" h="45.00" />
+  <small-nitro id="Empty.028" x="159.24" y="0.56" z="101.44" h="45.00" />
+  <small-nitro id="Empty.030" x="96.97" y="-13.19" z="-132.76" h="-98.92" />
+  <big-nitro id="Empty.031" x="96.23" y="-13.19" z="-138.55" h="-96.93" />
+  <object type="billboard" id="Plane.041" texture="halo.png" xyz="92.75 4.86 99.77" width="3.188" height="3.188">
+  </object>
+  <light xyz="92.59 3.52 99.85" id="Point" distance="25.00" energy="2.00" color="227 189 101">
+  </light>
+  <light xyz="302.65 7.01 124.59" id="Point.001" distance="25.00" energy="1.50" color="227 189 101">
+  </light>
+  <light xyz="299.73 7.01 115.97" id="Point.002" distance="25.00" energy="1.50" color="227 189 101">
+  </light>
+  <light xyz="146.11 -9.82 -11.80" id="Point.003" distance="25.00" energy="2.00" color="227 189 101">
+  </light>
+  <light xyz="153.18 -9.82 -10.44" id="Point.004" distance="25.00" energy="2.00" color="227 189 101">
+  </light>
+  <light xyz="36.93 -2.31 -72.32" id="Point.006" distance="25.00" energy="1.30" color="227 189 101">
+  </light>
+  <light xyz="44.16 -2.31 -74.28" id="Point.007" distance="25.00" energy="1.30" color="227 189 101">
+  </light>
+  <default-start karts-per-row="2" forwards-distance="1.50" sidewards-distance="3.00" upwards-distance="0.10" />
+  <library name="stklib_accacia_a" id="stklib_accacia_a_main_proxy" xyz="-16.93 -0.62 84.79" hpr="0.0 -0.0 0.0" scale="1.94 1.94 1.94">
+  </library>
+  <library name="stklib_accacia_a" id="stklib_accacia_a_main_proxy.001" xyz="-10.19 -0.67 103.75" hpr="-0.0 62.2 -0.0" scale="2.30 2.30 2.30">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy" xyz="11.59 -0.30 -0.30" hpr="0.0 -0.0 0.0" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.001" xyz="23.75 0.48 -33.81" hpr="0.0 -0.0 0.0" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.002" xyz="13.03 0.11 40.22" hpr="-3.0 43.6 7.8" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.003" xyz="-9.83 -0.57 77.19" hpr="3.2 42.8 3.2" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.004" xyz="-9.25 -0.45 88.24" hpr="-3.0 46.1 -13.9" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.005" xyz="41.26 0.53 85.65" hpr="6.1 5.7 10.2" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.006" xyz="-2.13 -0.59 98.67" hpr="-3.0 46.1 -13.9" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.007" xyz="128.33 -0.36 75.63" hpr="6.1 5.7 10.2" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.008" xyz="147.64 -0.36 75.03" hpr="6.1 5.7 10.2" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.009" xyz="197.03 0.07 79.71" hpr="6.1 5.7 10.2" scale="2.22 2.22 2.22">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.010" xyz="172.08 -0.36 109.64" hpr="6.1 5.7 10.2" scale="1.76 1.76 1.76">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.011" xyz="160.73 -0.36 128.39" hpr="6.1 5.7 10.2" scale="2.97 2.97 2.97">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.012" xyz="178.96 -0.36 137.34" hpr="6.1 5.7 10.2" scale="2.16 2.16 2.16">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.013" xyz="156.60 -0.36 143.36" hpr="6.1 5.7 10.2" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.014" xyz="138.88 -0.36 125.47" hpr="-7.6 -50.6 16.2" scale="2.19 2.19 2.19">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.015" xyz="124.08 -0.36 131.66" hpr="-53.2 -78.1 58.8" scale="2.60 2.60 2.60">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.016" xyz="176.04 1.22 63.54" hpr="6.1 5.7 10.2" scale="2.22 2.22 2.22">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.017" xyz="159.35 0.67 61.64" hpr="6.1 5.7 10.2" scale="1.81 1.81 1.81">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.018" xyz="258.12 -1.88 131.87" hpr="6.1 5.7 10.2" scale="1.81 1.81 1.81">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.019" xyz="257.31 -2.03 117.61" hpr="0.8 31.1 -5.5" scale="1.81 1.81 1.81">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.020" xyz="281.80 -0.66 138.91" hpr="6.1 5.7 10.2" scale="1.81 1.81 1.81">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.021" xyz="211.47 -0.30 89.83" hpr="8.5 13.6 7.4" scale="2.22 2.22 2.22">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.022" xyz="230.57 -4.20 -4.43" hpr="-5.0 17.3 5.1" scale="2.22 2.22 2.22">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.023" xyz="221.14 -6.82 -17.72" hpr="-5.0 17.3 5.1" scale="2.22 2.22 2.22">
+  </library>
+  <library name="stklib_agave_a" id="stklib_agave_a_main_proxy.024" xyz="13.89 -0.46 109.36" hpr="61.2 111.3 68.9" scale="1.74 1.74 1.74">
+  </library>
+  <library name="stklib_aztekVase_a" id="stklib_aztekVase_a_main_proxy" xyz="15.96 -0.55 103.21" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_aztekVase_a" id="stklib_aztekVase_a_main_proxy.001" xyz="53.46 -0.28 91.67" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_aztekVase_a" id="stklib_aztekVase_a_main_proxy.002" xyz="77.05 0.01 95.74" hpr="0.0 -0.0 0.0" scale="0.61 0.61 0.61">
+  </library>
+  <library name="stklib_aztekVase_a" id="stklib_aztekVase_a_main_proxy.003" xyz="94.69 -0.28 101.35" hpr="0.0 -0.0 0.0" scale="0.61 0.61 0.61">
+  </library>
+  <library name="stklib_logBarrier_a" id="stklib_logBarrier_a_main_proxy" xyz="-0.75 -1.06 87.83" hpr="0.0 -42.5 0.0" scale="0.75 0.75 0.75">
+  </library>
+  <library name="stklib_logBarrier_a" id="stklib_logBarrier_a_main_proxy.001" xyz="141.18 -1.18 109.83" hpr="-0.0 0.5 -0.0" scale="0.75 0.75 0.75">
+  </library>
+  <library name="stklib_logBarrier_a" id="stklib_logBarrier_a_main_proxy.002" xyz="188.19 -1.18 109.83" hpr="-0.0 0.5 -0.0" scale="0.75 0.75 0.75">
+  </library>
+  <library name="stklib_logBarrier_a" id="stklib_logBarrier_a_main_proxy.003" xyz="161.18 -1.18 89.96" hpr="-0.0 0.5 -0.0" scale="0.75 0.75 0.75">
+  </library>
+  <library name="stklib_logBarrier_a" id="stklib_logBarrier_a_main_proxy.004" xyz="127.16 -1.18 90.00" hpr="-0.0 0.5 -0.0" scale="0.75 0.75 0.75">
+  </library>
+  <library name="stklib_logBarrierEndPost_a" id="stklib_logBarrierEndPost_a_main_proxy" xyz="8.26 -2.57 96.25" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_logBarrierEndPost_a" id="stklib_logBarrierEndPost_a_main_proxy.001" xyz="153.49 -2.57 109.89" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_logBarrierEndPost_a" id="stklib_logBarrierEndPost_a_main_proxy.002" xyz="200.22 -2.57 109.88" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_logBarrierEndPost_a" id="stklib_logBarrierEndPost_a_main_proxy.003" xyz="173.47 -2.57 90.00" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_logBarrierEndPost_a" id="stklib_logBarrierEndPost_a_main_proxy.004" xyz="139.39 -2.57 90.07" hpr="0.0 -0.0 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_palmTree_a" id="stklib_palmTree_a_main_proxy" xyz="-15.73 0.10 132.11" hpr="0.0 -0.0 0.0" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_palmTree_a" id="stklib_palmTree_a_main_proxy.001" xyz="-41.22 -1.02 98.03" hpr="0.0 -0.0 0.0" scale="0.57 0.57 0.57">
+  </library>
+  <library name="stklib_palmTree_a" id="stklib_palmTree_a_main_proxy.002" xyz="-9.13 -1.02 93.95" hpr="0.0 -65.4 0.0" scale="0.34 0.34 0.34">
+  </library>
+  <library name="stklib_palmTree_a" id="stklib_palmTree_a_main_proxy.003" xyz="-1.12 -1.15 100.56" hpr="0.0 46.6 0.0" scale="0.34 0.34 0.34">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy" xyz="305.02 5.65 178.71" hpr="0.0 126.5 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.001" xyz="305.02 6.09 188.77" hpr="0.0 126.5 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.002" xyz="300.55 6.08 190.83" hpr="0.0 126.5 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.003" xyz="309.25 6.92 189.96" hpr="0.0 126.5 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.004" xyz="139.54 1.84 -2.71" hpr="-3.9 12.3 0.3" scale="1.59 1.59 1.59">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.005" xyz="134.90 1.19 -6.75" hpr="-2.2 17.2 0.1" scale="1.59 1.59 1.59">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.006" xyz="128.87 0.39 -10.68" hpr="-7.7 2.0 0.3" scale="1.59 1.59 1.59">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.007" xyz="-13.79 -0.58 89.52" hpr="-2.1 41.6 0.1" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.008" xyz="7.04 -0.58 105.65" hpr="-1.9 79.0 0.3" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.009" xyz="8.53 -0.58 106.43" hpr="-2.2 8.9 0.1" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.010" xyz="-12.87 -0.58 90.92" hpr="-2.2 -20.2 0.1" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.011" xyz="375.99 5.65 111.94" hpr="0.0 161.1 0.0" scale="1.51 1.51 1.51">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.012" xyz="381.87 5.65 116.65" hpr="0.0 179.4 0.0" scale="1.51 1.51 1.51">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.013" xyz="380.62 5.65 105.55" hpr="0.0 141.3 0.0" scale="1.51 1.51 1.51">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.014" xyz="375.48 5.65 94.90" hpr="0.0 178.4 0.0" scale="1.51 1.51 1.51">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.015" xyz="194.12 -0.43 117.27" hpr="0.0 108.4 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.016" xyz="196.14 -0.43 117.08" hpr="-0.0 24.8 -0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.017" xyz="168.01 -0.14 79.61" hpr="0.0 -70.3 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.018" xyz="166.04 -0.14 79.86" hpr="-0.0 -158.7 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.019" xyz="153.68 -0.79 120.06" hpr="0.0 115.5 0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.020" xyz="155.82 -0.79 119.96" hpr="-0.0 18.6 -0.0" scale="1.00 1.00 1.00">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.021" xyz="26.33 -0.58 105.57" hpr="-2.2 26.6 0.1" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_sagebrush_a" id="stklib_sagebrush_a_main_proxy.022" xyz="24.67 -0.58 105.28" hpr="-2.7 96.7 -0.5" scale="0.79 0.79 0.79">
+  </library>
+  <library name="stklib_stkVertical_a" id="stklib_stkVertical_a_main_proxy" xyz="64.70 8.34 104.84" hpr="-0.0 90.0 0.0" scale="0.78 0.78 0.78">
+  </library>
+  <library name="stklib_stkVertical_a" id="stklib_stkVertical_a_main_proxy.001" xyz="64.70 8.34 94.84" hpr="-0.0 90.0 0.0" scale="0.72 0.72 0.72">
+  </library>
+  <library name="stklib_windpump_a" id="stklib_windpump_a_main_proxy" xyz="248.68 11.09 -155.62" hpr="-0.0 60.6 -0.0" scale="2.05 2.05 2.05">
+  </library>
+  <library name="stklib_windpump_a" id="stklib_windpump_a_main_proxy.001" xyz="334.60 -11.29 -182.24" hpr="-0.0 88.9 -0.0" scale="2.34 2.34 2.34">
+  </library>
+  <library name="stklib_windpump_a" id="stklib_windpump_a_main_proxy.002" xyz="270.86 2.35 -280.01" hpr="0.0 83.1 0.0" scale="2.34 2.34 2.34">
+  </library>
+  <object id="faction-0000" type="animation" model="faction_gate_0.spm" xyz="0.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0001" type="animation" model="faction_gate_1.spm" xyz="277.000 0.599 112.454" hpr="0 59.054 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0002" type="animation" model="faction_gate_2.spm" xyz="231.859 2.188 41.845" hpr="0 164.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0003" type="animation" model="faction_gate_3.spm" xyz="136.828 -20.521 -45.980" hpr="0 -169.358 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0004" type="animation" model="faction_barrier.spm" xyz="-7.000 -0.990 5.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0005" type="animation" model="faction_banner.spm" xyz="-9.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0006" type="animation" model="faction_tree.spm" xyz="-12.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0007" type="animation" model="faction_lamp.spm" xyz="-8.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0008" type="animation" model="faction_barrier.spm" xyz="7.000 -0.990 5.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0009" type="animation" model="faction_banner.spm" xyz="9.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0010" type="animation" model="faction_tree.spm" xyz="12.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0011" type="animation" model="faction_lamp.spm" xyz="8.000 -0.990 5.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0012" type="animation" model="faction_barrier.spm" xyz="-6.983 -0.990 35.262" hpr="0 90.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0013" type="animation" model="faction_barrier.spm" xyz="7.017 -0.990 35.215" hpr="0 90.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0014" type="animation" model="faction_barrier.spm" xyz="-5.335 -0.990 64.367" hpr="0 98.931 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0015" type="animation" model="faction_banner.spm" xyz="-7.311 -0.990 64.677" hpr="0 8.931 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0016" type="animation" model="faction_barrier.spm" xyz="8.495 -0.990 62.194" hpr="0 98.931 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0017" type="animation" model="faction_banner.spm" xyz="10.471 -0.990 61.883" hpr="0 8.931 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0018" type="animation" model="faction_barrier.spm" xyz="4.214 -0.990 88.312" hpr="0 128.339 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0019" type="animation" model="faction_tree.spm" xyz="0.292 -0.990 91.414" hpr="0 38.339 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0020" type="animation" model="faction_barrier.spm" xyz="15.195 -0.990 79.627" hpr="0 128.339 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0021" type="animation" model="faction_tree.spm" xyz="19.117 -0.990 76.526" hpr="0 38.339 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0022" type="animation" model="faction_barrier.spm" xyz="28.099 -0.990 103.153" hpr="0 164.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0023" type="animation" model="faction_banner.spm" xyz="27.551 -0.990 105.076" hpr="0 74.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0024" type="animation" model="faction_lamp.spm" xyz="27.825 -0.990 104.114" hpr="0 74.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0025" type="animation" model="faction_barrier.spm" xyz="31.936 -0.990 89.689" hpr="0 164.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0026" type="animation" model="faction_banner.spm" xyz="32.484 -0.990 87.765" hpr="0 74.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0027" type="animation" model="faction_lamp.spm" xyz="32.210 -0.990 88.727" hpr="0 74.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0028" type="animation" model="faction_barrier.spm" xyz="70.625 -0.990 107.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0029" type="animation" model="faction_barrier.spm" xyz="70.625 -0.990 93.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0030" type="animation" model="faction_barrier.spm" xyz="134.375 -0.990 107.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0031" type="animation" model="faction_banner.spm" xyz="134.375 -0.990 109.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0032" type="animation" model="faction_tree.spm" xyz="134.375 -0.990 112.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0033" type="animation" model="faction_barrier.spm" xyz="134.375 -0.990 93.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0034" type="animation" model="faction_banner.spm" xyz="134.375 -0.990 91.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0035" type="animation" model="faction_tree.spm" xyz="134.375 -0.990 88.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0036" type="animation" model="faction_barrier.spm" xyz="198.125 -0.990 107.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0037" type="animation" model="faction_barrier.spm" xyz="198.125 -0.990 93.000" hpr="0 180.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0038" type="animation" model="faction_barrier.spm" xyz="245.180 -0.756 108.279" hpr="0 170.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0039" type="animation" model="faction_banner.spm" xyz="244.845 -0.756 110.251" hpr="0 80.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0040" type="animation" model="faction_lamp.spm" xyz="245.012 -0.756 109.265" hpr="0 80.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0041" type="animation" model="faction_barrier.spm" xyz="247.523 -0.756 94.476" hpr="0 170.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0042" type="animation" model="faction_banner.spm" xyz="247.857 -0.756 92.504" hpr="0 80.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0043" type="animation" model="faction_lamp.spm" xyz="247.690 -0.756 93.490" hpr="0 80.366 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0044" type="animation" model="faction_barrier.spm" xyz="273.401 0.599 118.457" hpr="0 149.054 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0045" type="animation" model="faction_tree.spm" xyz="270.830 0.599 122.746" hpr="0 59.054 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0046" type="animation" model="faction_barrier.spm" xyz="280.600 0.599 106.450" hpr="0 149.054 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0047" type="animation" model="faction_tree.spm" xyz="283.171 0.599 102.162" hpr="0 59.054 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0048" type="animation" model="faction_barrier.spm" xyz="289.701 2.421 135.047" hpr="0 113.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0049" type="animation" model="faction_banner.spm" xyz="287.862 2.421 135.834" hpr="0 23.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0050" type="animation" model="faction_barrier.spm" xyz="302.570 2.421 129.534" hpr="0 113.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0051" type="animation" model="faction_banner.spm" xyz="304.408 2.421 128.746" hpr="0 23.189 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0052" type="animation" model="faction_barrier.spm" xyz="287.184 3.776 153.600" hpr="0 56.464 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0053" type="animation" model="faction_barrier.spm" xyz="298.854 3.776 161.334" hpr="0 56.464 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0054" type="animation" model="faction_barrier.spm" xyz="263.303 4.244 167.295" hpr="0 -0.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0055" type="animation" model="faction_banner.spm" xyz="263.310 4.244 165.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0056" type="animation" model="faction_tree.spm" xyz="263.319 4.244 162.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0057" type="animation" model="faction_lamp.spm" xyz="263.306 4.244 166.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0058" type="animation" model="faction_barrier.spm" xyz="263.259 4.244 181.295" hpr="0 -0.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0059" type="animation" model="faction_banner.spm" xyz="263.252 4.244 183.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0060" type="animation" model="faction_tree.spm" xyz="263.243 4.244 186.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0061" type="animation" model="faction_lamp.spm" xyz="263.256 4.244 182.295" hpr="0 -90.183 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0062" type="animation" model="faction_barrier.spm" xyz="246.362 5.599 158.339" hpr="0 -54.009 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0063" type="animation" model="faction_barrier.spm" xyz="235.035 5.599 166.566" hpr="0 -54.009 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0064" type="animation" model="faction_barrier.spm" xyz="236.993 7.422 134.126" hpr="0 -78.622 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0065" type="animation" model="faction_banner.spm" xyz="238.954 7.422 133.732" hpr="0 -168.622 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0066" type="animation" model="faction_barrier.spm" xyz="223.268 7.422 136.888" hpr="0 -78.622 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0067" type="animation" model="faction_banner.spm" xyz="221.307 7.422 137.283" hpr="0 -168.622 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0068" type="animation" model="faction_barrier.spm" xyz="233.829 8.776 106.083" hpr="0 -87.369 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0069" type="animation" model="faction_tree.spm" xyz="238.823 8.776 105.853" hpr="0 -177.369 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0070" type="animation" model="faction_barrier.spm" xyz="219.843 8.776 106.726" hpr="0 -87.369 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0071" type="animation" model="faction_tree.spm" xyz="214.849 8.776 106.955" hpr="0 -177.369 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0072" type="animation" model="faction_barrier.spm" xyz="233.619 8.541 84.717" hpr="0 268.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0073" type="animation" model="faction_banner.spm" xyz="235.619 8.541 84.766" hpr="0 178.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0074" type="animation" model="faction_lamp.spm" xyz="234.619 8.541 84.741" hpr="0 178.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0075" type="animation" model="faction_barrier.spm" xyz="219.623 8.541 84.370" hpr="0 268.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0076" type="animation" model="faction_banner.spm" xyz="217.624 8.541 84.321" hpr="0 178.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0077" type="animation" model="faction_lamp.spm" xyz="218.623 8.541 84.346" hpr="0 178.583 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0078" type="animation" model="faction_barrier.spm" xyz="234.873 5.833 63.775" hpr="0 263.905 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0079" type="animation" model="faction_barrier.spm" xyz="220.952 5.833 62.289" hpr="0 263.905 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0080" type="animation" model="faction_barrier.spm" xyz="238.590 2.188 43.770" hpr="0 254.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0081" type="animation" model="faction_banner.spm" xyz="240.513 2.188 44.320" hpr="0 164.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0082" type="animation" model="faction_tree.spm" xyz="243.397 2.188 45.145" hpr="0 164.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0083" type="animation" model="faction_barrier.spm" xyz="225.129 2.188 39.920" hpr="0 254.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0084" type="animation" model="faction_banner.spm" xyz="223.206 2.188 39.370" hpr="0 164.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0085" type="animation" model="faction_tree.spm" xyz="220.322 2.188 38.545" hpr="0 164.038 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0086" type="animation" model="faction_barrier.spm" xyz="246.067 -0.521 26.720" hpr="0 237.162 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0087" type="animation" model="faction_barrier.spm" xyz="234.304 -0.521 19.128" hpr="0 237.162 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0088" type="animation" model="faction_barrier.spm" xyz="262.831 -1.459 2.967" hpr="0 245.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0089" type="animation" model="faction_banner.spm" xyz="264.648 -1.459 3.802" hpr="0 155.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0090" type="animation" model="faction_lamp.spm" xyz="263.739 -1.459 3.384" hpr="0 155.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0091" type="animation" model="faction_barrier.spm" xyz="250.111 -1.459 -2.883" hpr="0 245.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0092" type="animation" model="faction_banner.spm" xyz="248.294 -1.459 -3.718" hpr="0 155.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0093" type="animation" model="faction_lamp.spm" xyz="249.202 -1.459 -3.300" hpr="0 155.304 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0094" type="animation" model="faction_barrier.spm" xyz="264.970 -4.167 -30.313" hpr="0 -72.575 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0095" type="animation" model="faction_tree.spm" xyz="269.740 -4.167 -31.810" hpr="0 -162.575 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0096" type="animation" model="faction_barrier.spm" xyz="251.612 -4.167 -26.120" hpr="0 -72.575 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0097" type="animation" model="faction_tree.spm" xyz="246.841 -4.167 -24.623" hpr="0 -162.575 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0098" type="animation" model="faction_barrier.spm" xyz="248.784 -7.812 -56.275" hpr="0 -45.357 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0099" type="animation" model="faction_banner.spm" xyz="250.207 -7.812 -57.680" hpr="0 -135.357 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0100" type="animation" model="faction_barrier.spm" xyz="238.822 -7.812 -46.437" hpr="0 -45.357 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0101" type="animation" model="faction_banner.spm" xyz="237.399 -7.812 -45.031" hpr="0 -135.357 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0102" type="animation" model="faction_barrier.spm" xyz="226.911 -10.521 -71.782" hpr="0 -23.543 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0103" type="animation" model="faction_barrier.spm" xyz="221.318 -10.521 -58.947" hpr="0 -23.543 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0104" type="animation" model="faction_barrier.spm" xyz="201.244 -11.459 -67.519" hpr="0 42.284 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0105" type="animation" model="faction_banner.spm" xyz="199.898 -11.459 -68.999" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0106" type="animation" model="faction_tree.spm" xyz="197.880 -11.459 -71.218" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0107" type="animation" model="faction_lamp.spm" xyz="200.571 -11.459 -68.259" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0108" type="animation" model="faction_barrier.spm" xyz="210.663 -11.459 -57.161" hpr="0 42.284 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0109" type="animation" model="faction_banner.spm" xyz="212.009 -11.459 -55.682" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0110" type="animation" model="faction_tree.spm" xyz="214.027 -11.459 -53.462" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0111" type="animation" model="faction_lamp.spm" xyz="211.336 -11.459 -56.422" hpr="0 -47.716 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0112" type="animation" model="faction_barrier.spm" xyz="175.707 -14.167 -38.404" hpr="0 49.138 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0113" type="animation" model="faction_barrier.spm" xyz="186.296 -14.167 -29.245" hpr="0 49.138 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0114" type="animation" model="faction_barrier.spm" xyz="154.650 -17.812 -21.590" hpr="0 2.856 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0115" type="animation" model="faction_banner.spm" xyz="154.550 -17.812 -23.587" hpr="0 -87.144 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0116" type="animation" model="faction_barrier.spm" xyz="155.347 -17.812 -7.607" hpr="0 2.856 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0117" type="animation" model="faction_banner.spm" xyz="155.447 -17.812 -5.609" hpr="0 -87.144 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0118" type="animation" model="faction_barrier.spm" xyz="143.708 -20.521 -47.273" hpr="0 -79.358 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0119" type="animation" model="faction_tree.spm" xyz="148.622 -20.521 -48.197" hpr="0 -169.358 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0120" type="animation" model="faction_barrier.spm" xyz="129.949 -20.521 -44.688" hpr="0 -79.358 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0121" type="animation" model="faction_tree.spm" xyz="125.035 -20.521 -43.764" hpr="0 -169.358 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0122" type="animation" model="faction_barrier.spm" xyz="135.104 -20.521 -114.030" hpr="0 -72.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0123" type="animation" model="faction_banner.spm" xyz="137.007 -20.521 -114.646" hpr="0 -162.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0124" type="animation" model="faction_lamp.spm" xyz="136.056 -20.521 -114.338" hpr="0 -162.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0125" type="animation" model="faction_barrier.spm" xyz="121.785 -20.521 -109.720" hpr="0 -72.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0126" type="animation" model="faction_banner.spm" xyz="119.882 -20.521 -109.104" hpr="0 -162.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0127" type="animation" model="faction_lamp.spm" xyz="120.833 -20.521 -109.412" hpr="0 -162.068 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0128" type="animation" model="faction_barrier.spm" xyz="113.809 -17.812 -139.850" hpr="0 -23.733 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0129" type="animation" model="faction_barrier.spm" xyz="108.175 -17.812 -127.034" hpr="0 -23.733 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0130" type="animation" model="faction_barrier.spm" xyz="84.372 -14.167 -139.414" hpr="0 23.242 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0131" type="animation" model="faction_banner.spm" xyz="83.582 -14.167 -141.252" hpr="0 -66.758 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0132" type="animation" model="faction_tree.spm" xyz="82.398 -14.167 -144.008" hpr="0 -66.758 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0133" type="animation" model="faction_barrier.spm" xyz="89.896 -14.167 -126.550" hpr="0 23.242 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0134" type="animation" model="faction_banner.spm" xyz="90.685 -14.167 -124.712" hpr="0 -66.758 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0135" type="animation" model="faction_tree.spm" xyz="91.869 -14.167 -121.956" hpr="0 -66.758 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0136" type="animation" model="faction_barrier.spm" xyz="60.947 -11.459 -117.851" hpr="0 60.506 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0137" type="animation" model="faction_barrier.spm" xyz="73.133 -11.459 -110.959" hpr="0 60.506 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0138" type="animation" model="faction_barrier.spm" xyz="50.467 -10.521 -93.127" hpr="0 48.786 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0139" type="animation" model="faction_banner.spm" xyz="48.963 -10.521 -94.445" hpr="0 -41.214 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0140" type="animation" model="faction_lamp.spm" xyz="49.715 -10.521 -93.786" hpr="0 -41.214 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0141" type="animation" model="faction_barrier.spm" xyz="60.999 -10.521 -83.902" hpr="0 48.786 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0142" type="animation" model="faction_banner.spm" xyz="62.503 -10.521 -82.585" hpr="0 -41.214 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0143" type="animation" model="faction_lamp.spm" xyz="61.751 -10.521 -83.244" hpr="0 -41.214 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0144" type="animation" model="faction_barrier.spm" xyz="34.220 -7.813 -85.824" hpr="0 11.465 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0145" type="animation" model="faction_tree.spm" xyz="33.226 -7.813 -90.724" hpr="0 -78.535 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0146" type="animation" model="faction_barrier.spm" xyz="37.003 -7.813 -72.103" hpr="0 11.465 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0147" type="animation" model="faction_tree.spm" xyz="37.997 -7.813 -67.203" hpr="0 -78.535 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0148" type="animation" model="faction_barrier.spm" xyz="9.605 -4.168 -78.778" hpr="0 27.898 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0149" type="animation" model="faction_banner.spm" xyz="8.670 -4.168 -80.546" hpr="0 -62.102 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0150" type="animation" model="faction_barrier.spm" xyz="16.156 -4.168 -66.405" hpr="0 27.898 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0151" type="animation" model="faction_banner.spm" xyz="17.092 -4.168 -64.637" hpr="0 -62.102 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0152" type="animation" model="faction_barrier.spm" xyz="-7.289 -1.459 -52.219" hpr="0 82.503 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0153" type="animation" model="faction_barrier.spm" xyz="6.592 -1.459 -50.392" hpr="0 82.503 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0154" type="animation" model="faction_barrier.spm" xyz="-7.000 -0.990 -10.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0155" type="animation" model="faction_banner.spm" xyz="-9.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0156" type="animation" model="faction_tree.spm" xyz="-12.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0157" type="animation" model="faction_lamp.spm" xyz="-8.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0158" type="animation" model="faction_barrier.spm" xyz="7.000 -0.990 -10.000" hpr="0 90.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0159" type="animation" model="faction_banner.spm" xyz="9.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0160" type="animation" model="faction_tree.spm" xyz="12.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0161" type="animation" model="faction_lamp.spm" xyz="8.000 -0.990 -10.000" hpr="0 0.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0162" type="animation" model="faction_crate.spm" xyz="-8.000 -0.990 25.000" hpr="0 20.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0163" type="animation" model="faction_crate.spm" xyz="18.035 -0.990 100.429" hpr="0 83.974 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0164" type="animation" model="faction_crate.spm" xyz="176.875 -0.990 108.000" hpr="0 110.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0165" type="animation" model="faction_crate.spm" xyz="285.424 1.819 129.878" hpr="0 58.338 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0166" type="animation" model="faction_crate.spm" xyz="251.637 5.049 162.456" hpr="0 -108.500 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0167" type="animation" model="faction_crate.spm" xyz="234.483 8.911 91.571" hpr="0 199.136 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0168" type="animation" model="faction_crate.spm" xyz="243.987 0.162 32.408" hpr="0 173.663 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0169" type="animation" model="faction_crate.spm" xyz="256.142 -6.609 -49.281" hpr="0 -122.938 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0170" type="animation" model="faction_crate.spm" xyz="183.652 -13.068 -49.402" hpr="0 -19.279 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0171" type="animation" model="faction_crate.spm" xyz="139.029 -20.891 -100.021" hpr="0 -153.504 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0172" type="animation" model="faction_crate.spm" xyz="66.707 -12.141 -127.678" hpr="0 -21.571 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0173" type="animation" model="faction_crate.spm" xyz="17.733 -5.371 -83.152" hpr="0 -53.538 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0174" type="animation" model="faction_landmark.spm" xyz="-27.000 -0.990 15.000" hpr="0 -20.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0175" type="animation" model="faction_landmark.spm" xyz="267.814 1.201 138.928" hpr="0 29.946 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0176" type="animation" model="faction_landmark.spm" xyz="259.316 1.088 44.745" hpr="0 139.275 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0177" type="animation" model="faction_landmark.spm" xyz="160.171 -20.891 -77.006" hpr="0 -195.445 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0178" type="animation" model="faction_bunker.spm" xyz="-17.000 -0.990 15.000" hpr="0 -20.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0179" type="animation" model="faction_bunker.spm" xyz="219.375 -0.990 117.000" hpr="0 70.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0180" type="animation" model="faction_bunker.spm" xyz="245.316 7.972 123.217" hpr="0 -192.599 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0181" type="animation" model="faction_bunker.spm" xyz="269.711 -5.371 -44.722" hpr="0 -171.829 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0182" type="animation" model="faction_bunker.spm" xyz="138.376 -19.838 -130.774" hpr="0 -167.950 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0183" type="animation" model="faction_bunker.spm" xyz="-17.511 -1.089 -36.560" hpr="0 -15.923 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0184" type="animation" model="faction_ruin.spm" xyz="-32.000 -0.990 15.000" hpr="0 -20.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0185" type="animation" model="faction_ruin.spm" xyz="91.875 -0.990 132.000" hpr="0 70.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0186" type="animation" model="faction_ruin.spm" xyz="266.192 2.971 142.692" hpr="0 -15.638 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0187" type="animation" model="faction_ruin.spm" xyz="258.522 8.961 97.553" hpr="0 -198.374 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0188" type="animation" model="faction_ruin.spm" xyz="291.098 -2.142 -4.194" hpr="0 150.094 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0189" type="animation" model="faction_ruin.spm" xyz="149.882 -15.371 -47.430" hpr="0 -66.175 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0190" type="animation" model="faction_ruin.spm" xyz="60.643 -13.068 -154.452" hpr="0 -73.859 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0191" type="animation" model="faction_ruin.spm" xyz="-32.473 -1.089 -35.494" hpr="0 -15.923 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0192" type="animation" model="faction_wreck.spm" xyz="-16.000 -0.990 15.000" hpr="0 -20.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0193" type="animation" model="faction_wreck.spm" xyz="155.625 -0.990 116.000" hpr="0 70.000 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0194" type="animation" model="faction_wreck.spm" xyz="259.436 4.586 157.731" hpr="0 -129.383 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0195" type="animation" model="faction_wreck.spm" xyz="249.028 1.088 40.852" hpr="0 139.275 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0196" type="animation" model="faction_wreck.spm" xyz="186.172 -12.142 -64.831" hpr="0 -60.908 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <object id="faction-0197" type="animation" model="faction_wreck.spm" xyz="70.079 -13.068 -141.531" hpr="0 -73.859 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
+  <sky-color rgb="147 131 106" />
+</scene>

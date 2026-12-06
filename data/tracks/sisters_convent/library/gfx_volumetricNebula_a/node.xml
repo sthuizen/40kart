@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="Cube" type="animation" model="faction_lamp.spm" xyz="-9.3144 18.7207 10.3464" hpr="0 0 0" scale="2.0000 2.0000 2.0000" interaction="ghost" skeletal-animation="false" />
+</scene>

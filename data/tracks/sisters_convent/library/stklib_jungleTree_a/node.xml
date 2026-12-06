@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene>
+  <object id="Plane.000" type="animation" model="faction_tree.spm" xyz="-2.7719 -13.0360 -0.8207" hpr="0 0 0" scale="4.0000 2.5393 4.0000" interaction="ghost" skeletal-animation="false" />
+</scene>
