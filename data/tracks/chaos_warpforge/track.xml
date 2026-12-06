@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
-<track name="Warpforge Wrong Turn" version="7" groups="standard warhammer" designer="sthuizen; based on fortmagma by Jean-Manuel Clémençon" music="lava.music" screenshot="faction-cover.jpg" smooth-normals="false" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="N" shadows="Y">
+<track name="Warpforge Wrong Turn" version="7" groups="standard warhammer" designer="sthuizen; based on fortmagma by Jean-Manuel Clémençon" music="wh_chaos_warpforge.music" screenshot="faction-cover.jpg" smooth-normals="false" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="N" shadows="Y">
 </track>

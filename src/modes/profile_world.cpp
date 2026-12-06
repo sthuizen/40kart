@@ -26,6 +26,8 @@
 #include "karts/controller/controller.hpp"
 #include "tracks/track.hpp"
 #include "audio/sfx_manager.hpp"
+#include "audio/music_manager.hpp"
+#include "audio/music_information.hpp"
 #include "config/stk_config.hpp"
 #include "items/attachment.hpp"
 #include "items/powerup.hpp"
@@ -44,6 +46,7 @@ float ProfileWorld::m_time        = 0.0f;
 bool ProfileWorld::m_voice_audit_enabled = false;
 float ProfileWorld::m_screenshot_interval = 0.0f;
 bool ProfileWorld::m_arsenal_audit_enabled = false;
+bool ProfileWorld::m_music_audit_enabled = false;
 
 //-----------------------------------------------------------------------------
 /** The constructor sets the number of (local) players to 0, since only AI
@@ -185,6 +188,7 @@ void ProfileWorld::update(int ticks)
     StandardRace::update(ticks);
     if (m_voice_audit) updateVoiceAudit();
     if (m_arsenal_audit_enabled) updateArsenalAudit();
+    if (m_music_audit_enabled) updateMusicAudit();
     if (m_screenshot_interval > 0.0f && getTime() >= m_next_screenshot)
     {
         irr_driver->requestScreenshot();
@@ -203,6 +207,28 @@ void ProfileWorld::update(int ticks)
     m_num_trans_effect += attr->getAttributeAsInt("drawn_transparent_effect" );
 
 }   // update
+
+// ----------------------------------------------------------------------------
+// Music-only OpenAL capture check; normal profiling remains silent.
+void ProfileWorld::updateMusicAudit()
+{
+    if (m_music_audit_step == 0 && getTime() >= 2.0f)
+    {
+        MusicInformation* music = music_manager->getCurrentMusic();
+        Log::info("MusicAudit", "normal=%s playing=%s",
+            music ? music->getNormalFilename().c_str() : "none",
+            music && music->isPlaying() ? "true" : "false");
+        m_music_audit_step++;
+    }
+    if (m_music_audit_step == 1 && getTime() >= 12.0f)
+    {
+        MusicInformation* music = music_manager->getCurrentMusic();
+        music_manager->switchToFastMusic();
+        Log::info("MusicAudit", "queued final-lap=%s",
+            music ? music->getFastFilename().c_str() : "none");
+        m_music_audit_step++;
+    }
+}
 
 // ----------------------------------------------------------------------------
 // Opt-in graphical integration check: inventory icons, real fired projectiles,

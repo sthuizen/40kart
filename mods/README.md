@@ -256,6 +256,98 @@ and contact sheet from those captures.
 Logs and raw screenshots stay outside the repository in `../logs/` and
 `../.local/data/supertuxkart/screenshots/`.
 
+## Original faction soundtrack
+
+[Listen to the 103-second soundtrack preview](previews/faction-soundtrack-preview.mp3)
+([chapter timings](previews/faction-soundtrack-preview.json)).
+
+Nine original themes replace the music on all eight faction maps and the menu.
+Each racing theme has a separately rendered, faster final-lap arrangement with
+extra rhythmic detail. Keys and instrument tuning stay consistent across the
+transition. The game uses its normal final-lap crossfade and Music volume control;
+character voices keep their independent volume control.
+
+| Course / faction | Original theme | Musical character | Normal / final-lap BPM |
+| --- | --- | --- | --- |
+| Macragge / Ultramarines | **Pauldron Parade** | Noble brass, organ, choir and marching snare | 112 / 131 |
+| Scrapyard / Orks | **Da Brake Pedal Is Optional** | Distorted guitar, scrap percussion and syncopated bass | 138 / 161 |
+| Spiritstone Gardens / Eldar | **Runes in the Racing Line** | Flowing 6/8 harp, flute, spirit bells and airy strings | 100 / 117 |
+| Tombworld / Necrons | **Sixty Million Second Pit Stop** | Mechanical bass clock, metallic percussion and glassy sequences | 110 / 129 |
+| Warpforge / Chaos | **Warp Speed Wobble** | Lurching 7/8 drums, uneasy choir, distorted bass and furnace bells | 116 / 136 |
+| Spaceport / T'au | **Greater Grid Position** | Clean electronic pulse, synth brass and spacious pads | 126 / 147 |
+| Supply Depot / Guard | **Tea Break at Full Throttle** | Parade-ground snare, trumpet, trombone and pizzicato | 120 / 140 |
+| Convent / Sisters | **Hymn for the School Run** | Processional 3/4 organ, layered choir and sanctuary bells | 108 / 126 |
+| Menu / character selection | **Tiny Wheels, Big Galaxy** | Brass-and-choir overture with a playful celesta reply | 108 |
+
+The listening shortlist includes Doyle W. Donehoo's
+[Dawn of War II faction themes](https://warhammermusic.bandcamp.com/album/warhammer-40000-dawn-of-war-ii-original-soundtrack),
+Guillaume David's [Mechanicus](https://warhammermusic.bandcamp.com/album/warhammer-40000-mechanicus-original-soundtrack),
+Jesper Kyd's [Darktide](https://warhammermusic.bandcamp.com/album/warhammer-40000-darktide-original-soundtrack),
+the [Speed Freeks score](https://warhammermusic.bandcamp.com/album/warhammer-40000-speed-freeks-original-soundtrack),
+and Inon Zur's Dark Crusade T'au theme. Specific references, credits and selection
+notes are recorded in `mods/source/music/references.json`. Their instrumentation
+and atmosphere informed this original score; the compositions and note events
+are authored for the kart mod.
+
+There are 17 editable Type 1 Standard MIDI files (480 ticks per quarter note)
+and matching note-event JSON sources under `mods/source/music/`: nine normal
+themes plus eight final-lap variants. The runtime score is 44.1kHz stereo Vorbis
+under `data/warhammer/music/`, because STK's music streamer plays Ogg rather than
+MIDI. Each theme has nine instrumental/percussion stems and marked sections.
+Normal racing loops last roughly 67–80 seconds, with 57–69-second final-lap
+arrangements and a 53-second menu overture.
+
+Render instruments come from **GeneralUser GS 2.0.3**, by
+[S. Christian Collins](https://www.schristiancollins.com/generaluser.php), through
+the MIT-licensed TinySoundFont/TinyMidiLoader. The pinned bank and renderer
+dependencies are cached in `../.local/music-tools/`, with hashes verified by
+`setup_music_tools.py`. No system installation is needed. Bank and synthesizer
+licenses and the pinned dependency manifest are preserved with the music sources.
+Original MIDI compositions and rendered recordings are licensed **CC BY 4.0**;
+see `data/warhammer/music/MUSIC-CREDITS.txt`.
+
+The renderer warms sample releases across repeated cycles, adds circular room
+reflections, masters toward -19 LUFS, and applies short fades after processing.
+Whole-file EOF looping preserves the final partial Vorbis buffer. The generated
+`.music` definitions deliberately omit explicit loop-end values for full-file
+loops. The music overlay handles both the early title-music lookup and ordinary
+track music discovery. Art regeneration retains the new music assignments.
+
+```bash
+python tools/mod/setup_music_tools.py
+python tools/mod/create_faction_music.py --jobs 2
+python tools/mod/check_faction_music.py
+python tools/mod/preview_faction_music.py
+```
+
+Use `--only ork_scrapyard` on the composer for one faction. Regeneration
+overwrites generated MIDI, JSON, rendered Ogg and music descriptors; save manual
+DAW/MIDI edits separately. Edit the composition specifications in the generator
+to regenerate a changed arrangement.
+
+Native verification captures the actual OpenAL output with effects and voices
+muted. Audio fingerprints confirm both normal and final-lap arrangements, and
+their order, with correlations above .98. The Macragge test also captures a full
+58.626-second final-lap repeat and checks its timing. The menu test enters the
+real Audio screen and matches the menu music. These use isolated preferences
+and the silent OpenAL wave backend, leaving normal player settings intact.
+
+```bash
+python tools/mod/audit_faction_music.py --only macragge_outpost --seconds 84
+python tools/mod/audit_faction_music.py --only ork_scrapyard eldar_spirit_garden \
+  necron_tombway chaos_warpforge --jobs 2
+python tools/mod/audit_faction_music.py --only tau_orbital_port \
+  guard_supply_depot sisters_convent menu --jobs 2
+python tools/mod/check_faction_music.py --live
+```
+
+The opt-in `--music-audit` developer flag permits music during profiling and
+requests the normal final-lap transition after twelve seconds. Ordinary profiling
+stays silent. Checks cover MIDI/event integrity, unique sources, stereo decoding,
+duration, headroom, loop seams, map/menu assignments, actual mixer playback and
+the final-lap transition. Raw captures and logs stay outside Git under
+`../.local/music-audit-*/` and `../logs/`.
+
 ## 40K arsenal and road pickups
 
 ![Original 40K-inspired HUD icons](previews/warhammer-arsenal.png)

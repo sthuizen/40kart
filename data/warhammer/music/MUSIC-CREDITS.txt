@@ -1,0 +1,9 @@
+Original faction racing compositions and MIDI arrangements for sthuizen's Warhammer Kart mod.
+All melodies, harmony, rhythms and arrangements authored by the project's procedural score generator.
+Original scores and rendered recordings: Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Instrument samples: GeneralUser GS 2.0.3 by S. Christian Collins. https://www.schristiancollins.com/generaluser.php
+Synthesizer: TinySoundFont by Bernhard Schelling, based on SFZero by Steve Folta (MIT).
+See mods/source/music for editable MIDI, note-event JSON, dependency hashes and sample/synth licenses.
+Listening references in references.json inform the musical palette. Commercial recordings and their melodies are not included.
+Warhammer is a Games Workshop property; unofficial fan project.

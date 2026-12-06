@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
-<track name="Da Scrap Speedway" version="7" groups="standard warhammer" designer="sthuizen; based on mines by Jean-Manuel Clémençon &amp; Ivar Ten Cate" music="West.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="Y" shadows="N">
+<track name="Da Scrap Speedway" version="7" groups="standard warhammer" designer="sthuizen; based on mines by Jean-Manuel Clémençon &amp; Ivar Ten Cate" music="wh_ork_scrapyard.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="Y" shadows="N">
 </track>

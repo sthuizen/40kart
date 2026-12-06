@@ -498,6 +498,10 @@ void FileManager::addAssetsSearchPath()
         pushTextureSearchPath(mod_models, "warhammer/models");
     }
 
+    const std::string mod_score = getAsset("warhammer/music/soundtrack-manifest.json");
+    if (!mod_score.empty())
+        pushMusicSearchPath(StringUtils::getPath(mod_score) + "/");
+
     // Add more paths from the STK_MUSIC_PATH environment variable
     if(getenv("SUPERTUXKART_MUSIC_PATH")!=NULL)
     {
@@ -811,6 +815,12 @@ std::string FileManager::getAsset(FileManager::AssetType type,
     if (type == MODEL && !name.empty())
     {
         const std::string replacement = getAsset("warhammer/models/" + name);
+        if (!replacement.empty()) return replacement;
+    }
+    if (type == MUSIC && !name.empty())
+    {
+        // Configuration music is resolved before the music search paths exist.
+        const std::string replacement = getAsset("warhammer/music/" + name);
         if (!replacement.empty()) return replacement;
     }
     if (type == GUI_ICON && GUIEngine::getSkin()->hasIconTheme())

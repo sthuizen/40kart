@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
-<track name="Last Ration Depot" version="7" groups="standard warhammer" designer="sthuizen; based on hacienda by Jean-Manuel Clémençon" music="hacienda.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="Y" shadows="Y">
+<track name="Last Ration Depot" version="7" groups="standard warhammer" designer="sthuizen; based on hacienda by Jean-Manuel Clémençon" music="wh_guard_supply_depot.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="Y" shadows="Y">
 </track>

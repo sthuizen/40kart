@@ -1,0 +1,26 @@
+{
+  "purpose": "Curated listening references for the faction racing soundtrack; these commercial recordings are not included in the mod.",
+  "researched": "2026-12-06",
+  "sources": {
+    "dawn2": {"album": "Warhammer 40,000: Dawn of War II", "composer": "Doyle W. Donehoo", "url": "https://warhammermusic.bandcamp.com/album/warhammer-40000-dawn-of-war-ii-original-soundtrack"},
+    "mechanicus": {"album": "Warhammer 40,000: Mechanicus", "composer": "Guillaume David", "url": "https://warhammermusic.bandcamp.com/album/warhammer-40000-mechanicus-original-soundtrack"},
+    "darktide": {"album": "Warhammer 40,000: Darktide", "composer": "Jesper Kyd", "url": "https://warhammermusic.bandcamp.com/album/warhammer-40000-darktide-original-soundtrack"},
+    "speed_freeks": {"album": "Warhammer 40,000: Speed Freeks", "composer": "Frank Klepacki, The Tiberian Sons and Cave Bat", "url": "https://warhammermusic.bandcamp.com/album/warhammer-40000-speed-freeks-original-soundtrack"},
+    "tau": {"album": "Warhammer 40,000: Dawn of War - Dark Crusade", "composer": "Inon Zur", "url": "https://www.youtube.com/watch?v=toutKN-ZOfs", "credit_source": "https://www.mobygames.com/game/24486/warhammer-40000-dawn-of-war-dark-crusade/credits/windows/"}
+  },
+  "factions": {
+    "ultramarines": {"track": "macragge_outpost", "references": [{"source": "dawn2", "title": "Angels Of Death Space (Marine Theme)"}, {"source": "dawn2", "title": "Primarch's Honour"}], "palette": "Noble low brass, organ, choir and a brisk military snare; keep the tiny-vehicle humour in the rhythm."},
+    "orks": {"track": "ork_scrapyard", "references": [{"source": "dawn2", "title": "March Of The Waaagh! (Ork Theme)"}, {"source": "speed_freeks", "title": "Gear Up You'z Gits!"}], "palette": "Junkyard percussion, distorted guitar, toms, syncopated bass and rowdy breaks."},
+    "eldar": {"track": "eldar_spirit_garden", "references": [{"source": "dawn2", "title": "Ancient Rites (Eldar Theme)"}, {"source": "dawn2", "title": "For The Craftworld"}], "palette": "Harp arpeggios, woodwind, shimmering bells and airy strings over a nimble pulse."},
+    "necrons": {"track": "necron_tombway", "references": [{"source": "mechanicus", "title": "Dance of the Cryptek"}, {"source": "mechanicus", "title": "Overlord"}], "palette": "Clockwork bass ostinato, metallic percussion, glassy sequences and ominous sustained tones."},
+    "chaos": {"track": "chaos_warpforge", "references": [{"source": "darktide", "title": "Embrace of the Chaos Cult"}, {"source": "dawn2", "title": "Attack Of The Heretics"}], "palette": "Uneasy intervals, dark choir, low strings, distorted synth bass and lurching accents."},
+    "tau": {"track": "tau_orbital_port", "references": [{"source": "tau", "title": "Tau Theme"}], "palette": "Clean electronic pulse, precise percussion, bright synth brass and spacious pad harmonies."},
+    "guard": {"track": "guard_supply_depot", "references": [{"source": "darktide", "title": "Imperial Advance"}, {"source": "darktide", "title": "Disposal Unit (Imperium Mix)"}], "palette": "Marching snare, sturdy brass, driving bass and a slightly jaunty parade-ground hook."},
+    "sisters": {"track": "sisters_convent", "references": [{"source": "mechanicus", "title": "Children of the Omnissiah"}, {"source": "darktide", "title": "Immortal Imperium"}], "palette": "Cathedral organ, choral harmony, tolling bells, strings and an energetic processional beat; references selected for instrumentation."}
+  },
+  "midi_search": {
+    "complete_reusable_set_found": false,
+    "lead": "A fan piano arrangement of Blood Ravens Approach advertised MIDI, PDF and WAV files; its linked shop was marked sold out during research.",
+    "url": "https://ko-fi.com/s/90cf75c416"
+  }
+}

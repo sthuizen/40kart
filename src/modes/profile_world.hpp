@@ -41,6 +41,9 @@ private:
     static bool m_voice_audit_enabled;
     static float m_screenshot_interval;
     static bool m_arsenal_audit_enabled;
+    static bool m_music_audit_enabled;
+    unsigned int m_music_audit_step = 0;
+    void updateMusicAudit();
     float m_next_screenshot = 1.0f;
     unsigned int m_arsenal_audit_step = 0;
     void updateArsenalAudit();
@@ -99,6 +102,8 @@ public:
     static bool isVoiceAuditEnabled() { return m_voice_audit_enabled; }
     static void setScreenshotInterval(float seconds) { m_screenshot_interval = seconds; }
     static void enableArsenalAudit() { m_arsenal_audit_enabled = true; }
+    static void enableMusicAudit() { m_music_audit_enabled = true; }
+    static bool isMusicAuditEnabled() { return m_music_audit_enabled; }
     // ------------------------------------------------------------------------
     /** Returns true if profile mode was selected. */
     static   bool isProfileMode() {return m_profile_mode!=PROFILE_NONE; }

@@ -1,0 +1,27 @@
+{
+  "tsf.h": {
+    "url": "https://raw.githubusercontent.com/schellingb/TinySoundFont/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h",
+    "sha256": "70d55963c98f60ebb81518eaa1f25d46888d5180eb5f5289fd6b74ffc177d197",
+    "bytes": 92719
+  },
+  "tml.h": {
+    "url": "https://raw.githubusercontent.com/schellingb/TinySoundFont/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h",
+    "sha256": "93257db259e0efb2ea2037d7157841bec8cb4a2d7986286e43c8090705326546",
+    "bytes": 20463
+  },
+  "TinySoundFont-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/schellingb/TinySoundFont/a3621a19c6504885cd9583e6e26c35bc954fc8ec/LICENSE",
+    "sha256": "ef10cb839de73fb6d5d32ea7151979e87809a6df70dc7e7ee8457ae1c9e7aa7e",
+    "bytes": 1155
+  },
+  "GeneralUser-GS.sf2": {
+    "url": "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2",
+    "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+    "bytes": 32319396
+  },
+  "GeneralUser-GS-LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/documentation/LICENSE.txt",
+    "sha256": "7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be",
+    "bytes": 2317
+  }
+}

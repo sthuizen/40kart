@@ -1,3 +1,3 @@
 <?xml version='1.0' encoding='utf-8'?>
-<track name="Saint Celestine's School Run" version="7" groups="standard warhammer" designer="sthuizen; based on ravenbridge_mansion by Jean-Manuel Clémençon" music="ravenbridge_mansion.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="N" shadows="Y">
+<track name="Saint Celestine's School Run" version="7" groups="standard warhammer" designer="sthuizen; based on ravenbridge_mansion by Jean-Manuel Clémençon" music="wh_sisters_convent.music" screenshot="faction-cover.jpg" smooth-normals="true" default-number-of-laps="3" reverse="Y" clouds="N" is-during-day="N" shadows="Y">
 </track>

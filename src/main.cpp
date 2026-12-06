@@ -1100,6 +1100,8 @@ int handleCmdLinePreliminary()
         UserConfigParams::m_enable_sound = false;
     if (CommandLine::has("--kart-voice-audit"))
         ProfileWorld::enableVoiceAudit();
+    if (CommandLine::has("--music-audit"))
+        ProfileWorld::enableMusicAudit();
 #ifndef SERVER_ONLY
     if (CommandLine::has("--audio-settings-audit"))
         OptionsScreenAudio::enableAudit();
@@ -1914,7 +1916,12 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
 
     CommandLine::reportInvalidParameters();
 
-    if ((ProfileWorld::isProfileMode() && !ProfileWorld::isVoiceAuditEnabled()) ||
+    if (ProfileWorld::isMusicAuditEnabled())
+    {
+        UserConfigParams::m_sfx = false;
+        UserConfigParams::m_music = true;
+    }
+    else if ((ProfileWorld::isProfileMode() && !ProfileWorld::isVoiceAuditEnabled()) ||
         GUIEngine::isNoGraphics())
     {
         UserConfigParams::m_sfx = false;  // Disable sound effects

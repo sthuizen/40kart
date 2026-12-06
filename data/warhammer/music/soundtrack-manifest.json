@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "license": "CC BY 4.0",
+  "scores": {
+    "macragge_outpost": {
+      "normal": {
+        "title": "Pauldron Parade",
+        "bpm": 112,
+        "duration": 68.57142857142857,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_macragge_outpost.mid",
+        "audio": "wh_macragge_outpost.ogg",
+        "midi_sha256": "46a446db73cb06e08653618d6120a04f158b44ae7b2c0b562a813348d7ffffd2",
+        "audio_sha256": "80965c3acfe7f5bc5d333e922a95984e70e337de0abe02e0fc4ec1d6746b6b71",
+        "notes": 1329
+      },
+      "fast": {
+        "title": "Pauldron Parade - Final Lap",
+        "bpm": 131,
+        "duration": 58.62596371882086,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_macragge_outpost_fast.mid",
+        "audio": "wh_macragge_outpost_fast.ogg",
+        "midi_sha256": "de4c1a83e6c885d66ac208b220d66e78680ef20681e20010a53f4ff63f40f221",
+        "audio_sha256": "feb1b82340862dabe15e4bc8980caafaf91d296493abeb8b3dd7ae7791c94776",
+        "notes": 1387
+      }
+    },
+    "ork_scrapyard": {
+      "normal": {
+        "title": "Da Brake Pedal Is Optional",
+        "bpm": 138,
+        "duration": 69.56521541950113,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_ork_scrapyard.mid",
+        "audio": "wh_ork_scrapyard.ogg",
+        "midi_sha256": "7eb899e7044cac35cbc8771cfa734e88446970153e04639565a8de3ff351c376",
+        "audio_sha256": "fce64717d266f6ed644417446b146c413dcbf347cf10c97aa6c4914f727f3f2a",
+        "notes": 1825
+      },
+      "fast": {
+        "title": "Da Brake Pedal Is Optional - Final Lap",
+        "bpm": 161,
+        "duration": 59.627324263038545,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_ork_scrapyard_fast.mid",
+        "audio": "wh_ork_scrapyard_fast.ogg",
+        "midi_sha256": "1bcb70e726c73049acf18ff496b22b8daa3fe2c4847674258212605cc948304e",
+        "audio_sha256": "cad79960afaca48a2e4f87540820f75cb1ec55fbc53ac79f1c6986c747716121",
+        "notes": 2191
+      }
+    },
+    "eldar_spirit_garden": {
+      "normal": {
+        "title": "Runes in the Racing Line",
+        "bpm": 100,
+        "duration": 72.0,
+        "meter": [
+          6,
+          8
+        ],
+        "midi": "mods/source/music/wh_eldar_spirit_garden.mid",
+        "audio": "wh_eldar_spirit_garden.ogg",
+        "midi_sha256": "3bda5e7d5db22b9a489ab4553e7e8ea4ef2c7f4dd288b81cb4da34859fa1f7f5",
+        "audio_sha256": "543b915de5392145b461182810d94c556236e7fbf686ba6ca1c3069557471262",
+        "notes": 1072
+      },
+      "fast": {
+        "title": "Runes in the Racing Line - Final Lap",
+        "bpm": 117,
+        "duration": 61.53845804988662,
+        "meter": [
+          6,
+          8
+        ],
+        "midi": "mods/source/music/wh_eldar_spirit_garden_fast.mid",
+        "audio": "wh_eldar_spirit_garden_fast.ogg",
+        "midi_sha256": "a448e491cade2b5501291a51925a787affdd34f2586e95ad06c4e7389d873a95",
+        "audio_sha256": "24ac75207e522555b338af287c599c21a14d68bf1ddd698696a35db881d0af01",
+        "notes": 1384
+      }
+    },
+    "necron_tombway": {
+      "normal": {
+        "title": "Sixty Million Second Pit Stop",
+        "bpm": 110,
+        "duration": 69.81818594104308,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_necron_tombway.mid",
+        "audio": "wh_necron_tombway.ogg",
+        "midi_sha256": "8b9fb9ac5b2319756508a776ca5b17e0075aa5fa8620d94a2ed11fb2177017b1",
+        "audio_sha256": "5755d21b67fe65f6538337eaab286770e240a8a7fe0518444d49f91cc9f5a21b",
+        "notes": 1201
+      },
+      "fast": {
+        "title": "Sixty Million Second Pit Stop - Final Lap",
+        "bpm": 129,
+        "duration": 59.53487528344671,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_necron_tombway_fast.mid",
+        "audio": "wh_necron_tombway_fast.ogg",
+        "midi_sha256": "c0e539572294e8f2bf36d88d76ae3714423ced095290c8f09e7b17dfc70ee660",
+        "audio_sha256": "3166a1f47ed205583ff53a08c49d46f9aad694a6ca638977b3b3e5d9e86e6745",
+        "notes": 1483
+      }
+    },
+    "chaos_warpforge": {
+      "normal": {
+        "title": "Warp Speed Wobble",
+        "bpm": 116,
+        "duration": 72.41378684807256,
+        "meter": [
+          7,
+          8
+        ],
+        "midi": "mods/source/music/wh_chaos_warpforge.mid",
+        "audio": "wh_chaos_warpforge.ogg",
+        "midi_sha256": "326605d299d6eabb1428a3d435ddc3f96e1acff4ab866b5482f33b973e521b1c",
+        "audio_sha256": "56f155ad991397e98f5ac1c6aa720dd43ea03cb274c5b2121c2017918d1c67ac",
+        "notes": 1445
+      },
+      "fast": {
+        "title": "Warp Speed Wobble - Final Lap",
+        "bpm": 136,
+        "duration": 61.76471655328798,
+        "meter": [
+          7,
+          8
+        ],
+        "midi": "mods/source/music/wh_chaos_warpforge_fast.mid",
+        "audio": "wh_chaos_warpforge_fast.ogg",
+        "midi_sha256": "d3c67c543bec1980e92f527f045942093c8dcc9cc121f86d34c9f9f90f9c6631",
+        "audio_sha256": "af575d708cf81f877c3e0c40f8446799cc2d8bdf287c1f6d858a8ae2f29838f2",
+        "notes": 1523
+      }
+    },
+    "tau_orbital_port": {
+      "normal": {
+        "title": "Greater Grid Position",
+        "bpm": 126,
+        "duration": 76.19047619047619,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_tau_orbital_port.mid",
+        "audio": "wh_tau_orbital_port.ogg",
+        "midi_sha256": "dd3b3d7b68a527cf97474fc4b00903f9d49ae7ab9e2bc91a94515b426f82a0e5",
+        "audio_sha256": "5f1c76b98a8024b2a105ec69c0311cd8b890fb0b1d9e7d0cd178de1fd4d0c016",
+        "notes": 1357
+      },
+      "fast": {
+        "title": "Greater Grid Position - Final Lap",
+        "bpm": 147,
+        "duration": 65.3061224489796,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_tau_orbital_port_fast.mid",
+        "audio": "wh_tau_orbital_port_fast.ogg",
+        "midi_sha256": "2fad7303ed2a38cde218f4fd1b237552b105afd064607fef00155ee633eee915",
+        "audio_sha256": "9ad2855627f51f511a90a1f7d0eab2e77eebe0dff9dbdf8f89859713217edb90",
+        "notes": 1883
+      }
+    },
+    "guard_supply_depot": {
+      "normal": {
+        "title": "Tea Break at Full Throttle",
+        "bpm": 120,
+        "duration": 80.0,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_guard_supply_depot.mid",
+        "audio": "wh_guard_supply_depot.ogg",
+        "midi_sha256": "4bed5f9afa103d146fd4115b7351ff95302e42d4cce7ca152d71e9c52312ade3",
+        "audio_sha256": "03ddbdf7f935132456b7e903780f90a277e29d6b215aa4e952e5fcc87a07caa1",
+        "notes": 1465
+      },
+      "fast": {
+        "title": "Tea Break at Full Throttle - Final Lap",
+        "bpm": 140,
+        "duration": 68.57142857142857,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_guard_supply_depot_fast.mid",
+        "audio": "wh_guard_supply_depot_fast.ogg",
+        "midi_sha256": "858230572f8738508f2226f2dd4e0d33fdcc4d8038027fa86cc254559e100363",
+        "audio_sha256": "fb0421d884a0f7b370ca407b475356c30bcc5c3b046dca3e1a0f8f6077ac9674",
+        "notes": 1703
+      }
+    },
+    "sisters_convent": {
+      "normal": {
+        "title": "Hymn for the School Run",
+        "bpm": 108,
+        "duration": 66.66666666666667,
+        "meter": [
+          3,
+          4
+        ],
+        "midi": "mods/source/music/wh_sisters_convent.mid",
+        "audio": "wh_sisters_convent.ogg",
+        "midi_sha256": "7f7cc71def362809afc69c4675534574d77f1da92ca759f8a1140a845f2b31f9",
+        "audio_sha256": "53dbe246f29e3d2798cfb840e278a55a66598ea77f58976a0c7c594c24e5d8da",
+        "notes": 1331
+      },
+      "fast": {
+        "title": "Hymn for the School Run - Final Lap",
+        "bpm": 126,
+        "duration": 57.142857142857146,
+        "meter": [
+          3,
+          4
+        ],
+        "midi": "mods/source/music/wh_sisters_convent_fast.mid",
+        "audio": "wh_sisters_convent_fast.ogg",
+        "midi_sha256": "11543cda48ab121a07af78bde604ee6f21aebc2e40917d0e382266c0f127b9fa",
+        "audio_sha256": "209604e720854a1d633f3c983a121d19867d921e5e1733573d1bc4d46174dbd5",
+        "notes": 1394
+      }
+    },
+    "menu": {
+      "normal": {
+        "title": "Tiny Wheels, Big Galaxy",
+        "bpm": 108,
+        "duration": 53.333333333333336,
+        "meter": [
+          4,
+          4
+        ],
+        "midi": "mods/source/music/wh_menu.mid",
+        "audio": "wh_menu.ogg",
+        "midi_sha256": "39006f95781331c9cd8237c1ac297578dc6f8a092c273bb652c18f18b6173dc4",
+        "audio_sha256": "b4c75180d891e0aad5cb0da735d97a62afa5d949284514cd07bd776f6a6d7c34",
+        "notes": 981
+      }
+    }
+  },
+  "soundfont": {
+    "name": "GeneralUser GS 2.0.3",
+    "author": "S. Christian Collins",
+    "url": "https://www.schristiancollins.com/generaluser.php"
+  }
+}

@@ -683,6 +683,8 @@ class Builder:
         track.set("designer",f"sthuizen; based on {self.t['base']} by {original_designer}")
         track.set("groups","standard warhammer")
         track.set("default-number-of-laps","3")
+        if (CODE/"data/warhammer/music"/("wh_"+self.id+".music")).exists():
+            track.set("music","wh_"+self.id+".music")
         track.set("screenshot","faction-cover.jpg")
         write_xml(track,self.out/"track.xml")
         cover=CODE/"mods/previews"/(self.id+"-cover.jpg")

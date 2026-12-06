@@ -502,6 +502,8 @@ track_root.set("name", "Macragge Motor Pool")
 track_root.set("groups", "standard warhammer")
 track_root.set("designer", "sthuizen; based on Lighthouse by Jean-Manuel Clemencon")
 track_root.set("default-number-of-laps", "3")
+if (CODE / "data/warhammer/music/wh_macragge_outpost.music").exists():
+    track_root.set("music", "wh_macragge_outpost.music")
 track_root.set("is-during-day", "Y")
 track_root.set("screenshot", "screenshot.jpg")
 track.write(OUT / "track.xml", encoding="utf-8", xml_declaration=True)
