@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Existing candidate or published Linux package version
+        description: Published Linux package version
         required: true
         default: 0.1.1
       architecture:
@@ -33,7 +33,7 @@ jobs:
           - {image: 'opensuse/tumbleweed:latest', format: rpm, name: opensuse}
     steps:
       - uses: actions/checkout@v6
-      - name: Download existing candidate
+      - name: Download published package
         env:
           GH_TOKEN: ${{ github.token }}
           PACKAGE_VERSION: ${{ inputs.version }}
