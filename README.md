@@ -58,7 +58,8 @@ Read [LICENSE.md](LICENSE.md), [IP_NOTICE.md](IP_NOTICE.md) and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before reusing or redistributing
 content. Per-asset notices and the [provenance inventory](licenses/provenance.json)
 identify sources, changes and unresolved permissions. The existing Windows test
-installer predates this consolidated audit; the release notes identify that fact.
+installer predates this consolidated audit; its release includes a supplemental
+notices ZIP and checksum, and the release notes identify that fact.
 
 Non-commercial hobby intent and attribution do **not** by themselves grant
 permission to use third-party IP or recordings. This project does not claim that
