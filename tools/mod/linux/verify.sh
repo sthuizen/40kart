@@ -21,7 +21,7 @@ elif command -v dnf >/dev/null; then
   dnf -y install /packages/40kart-*.rpm python3 xorg-x11-server-Xvfb mesa-dri-drivers mesa-libGL
 elif command -v zypper >/dev/null; then
   zypper --non-interactive --gpg-auto-import-keys refresh
-  zypper --non-interactive --no-gpg-checks install /packages/40kart-*.rpm python3 xorg-x11-server-Xvfb Mesa-dri libGL1
+  zypper --non-interactive --no-gpg-checks install /packages/40kart-*.rpm python3 xorg-x11-server-Xvfb Mesa-dri 'libGL.so.1()(64bit)'
 else
   echo 'Unknown package manager' >&2
   exit 1
@@ -44,7 +44,16 @@ trap 'kill "$xvfb_pid" 2>/dev/null || true' EXIT
 sleep 2
 export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1
 export XDG_CONFIG_HOME=/tmp/40kart-ui/config XDG_DATA_HOME=/tmp/40kart-ui/data XDG_CACHE_HOME=/tmp/40kart-ui/cache
-40kart --interface-audit=menu --no-sound --gfx-preset=1 --disable-dynamic-lights --screensize=1024x768 --windowed > "$out/menu.log" 2>&1
+if ! 40kart --interface-audit=menu --no-sound --gfx-preset=1 --disable-dynamic-lights --screensize=1024x768 --windowed > "$out/menu.log" 2>&1; then
+  cat "$out/menu.log"
+  # Capture a native backtrace if a new distribution exposes a graphics failure.
+  if command -v apt-get >/dev/null; then apt-get install -y gdb;
+  elif command -v dnf >/dev/null; then dnf -y install gdb;
+  else zypper --non-interactive install gdb; fi
+  gdb -batch -ex run -ex 'thread apply all bt' --args /opt/40kart/supertuxkart --interface-audit=menu --no-sound --gfx-preset=1 --disable-dynamic-lights --screensize=1024x768 --windowed > "$out/backtrace.txt" 2>&1 || true
+  tail -n 120 "$out/backtrace.txt"
+  exit 1
+fi
 grep -q 'page=menu screen=main_menu.stkgui skin=40kart racers=8' "$out/menu.log"
 if grep -q '\[fatal' "$out/menu.log"; then cat "$out/menu.log"; exit 1; fi
 cp /tmp/40kart-ui/data/supertuxkart/screenshots/*.png "$out/"

@@ -83,7 +83,7 @@ def start(name, extra):
     ET.ElementTree(cfg).write(config / 'config.xml', encoding='utf-8', xml_declaration=True)
     env = dict(os.environ, APPDATA=str(profile), XDG_CONFIG_HOME=str(profile),
         XDG_DATA_HOME=str(profile / 'data'), XDG_CACHE_HOME=str(profile / 'cache'),
-        SUPERTUXKART_DATADIR=str(fixture), SUPERTUXKART_ASSETS_DIR=str(fixture / ('assets' if assets else 'data')))
+        SUPERTUXKART_DATADIR=str(fixture), SUPERTUXKART_ASSETS_DIR=str(fixture / ('assets' if assets else 'data')) + '/')
     log = work / (name + '.log')
     output = log.open('w')
     handles.append(output)

@@ -1,5 +1,5 @@
 #!/bin/sh
 # Keep game assets and private libraries separate from the system SuperTuxKart.
 export SUPERTUXKART_DATADIR="${SUPERTUXKART_DATADIR:-/opt/40kart}"
-export SUPERTUXKART_ASSETS_DIR="${SUPERTUXKART_ASSETS_DIR:-/opt/40kart/data}"
+export SUPERTUXKART_ASSETS_DIR="${SUPERTUXKART_ASSETS_DIR:-/opt/40kart/data/}"
 exec /opt/40kart/supertuxkart "$@"
