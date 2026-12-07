@@ -1,49 +1,80 @@
 # 40-K(art)
 
-Eight factions. Tiny wheels. Big galaxy.
+**Eight factions. Tiny wheels. Big galaxy.**
 
-A lighthearted Warhammer-inspired kart racer built on SuperTuxKart: oversized
-faction drivers, absurdly small vehicles, eight themed worlds, faction voices,
-40K-styled pickups and weapons, and an original faction soundtrack.
+A lighthearted, unofficial Warhammer 40,000 fan kart racer by
+[sthuizen](https://github.com/sthuizen), built on
+[SuperTuxKart](https://supertuxkart.net/) and its contributors' work.
+Oversized drivers squeeze onto absurdly small vehicles across eight faction
+worlds, with themed pickups, weapons, menus, voices and an original soundtrack.
+
+**This is a personal hobby project with no intention of monetisation.** It is
+not an official Games Workshop product and is not affiliated with, endorsed,
+sponsored or approved by Games Workshop, Relic Entertainment or the SuperTuxKart
+team. Warhammer 40,000 and the associated setting, factions, characters, names,
+insignia and other underlying intellectual property belong to Games Workshop
+Limited and their respective rights holders.
 
 ![40-K(art) main menu](mods/previews/interface/menu.png)
 
-Start with `./tools/mod/play.sh`, or launch **40-K(art)** from the desktop
-application launcher. Choose **Race**, **Faction Circuit**, or **Split-screen**.
-Only the eight faction racers are available in selection and random AI grids.
+## Play
 
-See [the mod guide](mods/README.md) for the complete roster, tracks, soundtrack,
-editable sources, build commands and validation tools. This is an unofficial fan
-project; Warhammer is a Games Workshop property. SuperTuxKart engine credits and
-original asset licenses are retained.
+- [Windows x64 test installer and checksums](https://github.com/sthuizen/40kart/releases/tag/40kart-network-test-v0.1.0).
+- On the development laptop, open **40-K(art)** from the application launcher,
+  or run `./tools/mod/play.sh` from the checkout.
+- Choose **Race**, **Faction Circuit**, **Split-screen** or **Network**. Eight
+  faction racers are available; the original mascot vehicles are excluded from
+  selection and random AI grids.
 
-## Hardware Requirements
-Any hardware that supports OpenGL >= 3.3 or OpenGL ES >= 3.0 should be able to run SuperTuxKart. For Android, Android 5.0 or greater is required.
+On 7 December 2026 the maintainer confirmed a real LAN race hosted by Windows
+and joined from an Omarchy Linux laptop. Automated server/two-client LAN races
+also passed separately on Linux and Windows. Internet hosting/matchmaking has
+not been established by that LAN test.
 
-This includes dedicated GPUs from Nvidia or AMD released after 2010, integrated GPUs released after 2012 and Android phones released after 2014.
+For a LAN game, use **Network → Local networking → Create Server** on Windows.
+On the laptop, choose **Network → Enter server address** and use the Windows
+computer's LAN IP. Use the same game release and a private LAN/Wi-Fi network.
 
-The game will run on some very weak devices, but a better GPU allows to run smoothly using higher quality graphics and a higher resolution, and a better CPU helps to keep a smooth playing experience in online multiplayer.
+See the [mod guide](mods/README.md) for the roster, tracks, soundtrack, editable
+sources, build commands and checks. [Development setup](MODDING.md) describes the
+workspace; [upstream build instructions](INSTALL.md) describe the engine build.
+The local directory may remain named `stk-code`; it need not match the GitHub
+repository name.
 
-Please check the "What are the hardware requirements?" question in our [FAQ](https://supertuxkart.net/FAQ) for more information.
+## Attribution and licensing
 
-## License
-The software is released under the GNU General Public License (GPL) which can be found in the file [`COPYING`](/COPYING) in the same directory as this file.
+This is a **mixed-license project**, not a blanket GPL license for every file:
 
----
+| Component | License / rights status |
+| --- | --- |
+| SuperTuxKart engine and this fork's game-code changes | GNU GPL version 3 or later; [COPYING](COPYING), existing file headers and third-party exceptions apply |
+| Upstream tracks, scenery, GUI, textures, fonts and sounds | Individual original licenses and authors retained beside the assets; see [third-party notices](THIRD_PARTY_NOTICES.md) |
+| Newly authored project models, textures and interface art | CC BY-SA 4.0 for the project's own contributions, subject to underlying third-party rights |
+| Original project MIDI compositions, rendered scores, procedural engines and skid sounds | CC BY 4.0 for the project's own contributions; sample-bank and renderer notices retained |
+| Dawn of War voice recordings | Proprietary third-party recordings; **redistribution permission is not documented**; excluded from the GPL/CC grants |
+| Warhammer setting, characters and marks | Games Workshop / other applicable rights holders; no ownership or licence grant claimed by this project |
 
-## Building from source
+Read [LICENSE.md](LICENSE.md), [IP_NOTICE.md](IP_NOTICE.md) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before reusing or redistributing
+content. Per-asset notices and the [provenance inventory](licenses/provenance.json)
+identify sources, changes and unresolved permissions. The existing Windows test
+installer predates this consolidated audit; the release notes identify that fact.
 
-Building instructions can be found in [`INSTALL.md`](/INSTALL.md)
+Non-commercial hobby intent and attribution do **not** by themselves grant
+permission to use third-party IP or recordings. This project does not claim that
+its fan-game content has been legally cleared. The maintainer's no-monetisation
+intent does not add a non-commercial restriction to the GPL or other existing
+open licenses. All original copyright and license notices remain in force.
 
-## Contributing code
+## Credits and rights-holder contact
 
-**To contribute code to the official STK repository, please review the ['How to contribute code'](https://supertuxkart.net/How_to_contribute_code) guide.** It contains important guidelines to make the process smoother and maximize the chances that your contribution is accepted.
+Thank you to the SuperTuxKart developers, artists, musicians, translators and
+library authors. [The original credits](data/CREDITS), track/library license
+files and [the detailed notices](THIRD_PARTY_NOTICES.md) identify their work.
+This fork is a modified fan project; changes must not be attributed to upstream.
 
-## 3D coordinates
-A reminder for those who are looking at the code and 3D models:
-
-SuperTuxKart: X right, Y up, Z forwards
-
-Blender: X right, Y forwards, Z up
-
-The export utilities perform the needed transformation, so in Blender you just work with the XY plane as ground, and things will appear fine in STK (using XZ as ground in the code, obviously).
+For a source correction, missing credit or rights concern, please
+[open a project issue](https://github.com/sthuizen/40kart/issues) identifying the
+file, relevant rights and supporting source. No permission is inferred from a
+lack of objection. The maintainer can investigate, correct credits, or remove or
+replace material where appropriate.

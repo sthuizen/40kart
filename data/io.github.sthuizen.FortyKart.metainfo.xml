@@ -15,8 +15,8 @@
     This is an unofficial Warhammer-inspired fan project. Warhammer is a Games
     Workshop property; original engine and asset credits are retained.</p>
   </description>
-  <url type="homepage">https://github.com/sthuizen/stk-code</url>
-  <url type="bugtracker">https://github.com/sthuizen/stk-code/issues</url>
+  <url type="homepage">https://github.com/sthuizen/40kart</url>
+  <url type="bugtracker">https://github.com/sthuizen/40kart/issues</url>
   <categories><category>Game</category><category>ArcadeGame</category></categories>
   <provides><binary>supertuxkart</binary></provides>
 </component>

@@ -1,16 +1,11 @@
 name: 40Kart Windows installer
 on:
-  push:
-    branches: [mod/ultramarine-trike]
-    paths:
-      - '.github/workflows/40kart-windows.yml'
-      - 'tools/mod/windows/**'
   workflow_dispatch:
     inputs:
       release_tag:
         description: GitHub prerelease tag
         required: true
-        default: 40kart-network-test-v0.1.0
+        default: 40kart-network-test-v0.1.1
 permissions:
   contents: write
 jobs:
@@ -90,7 +85,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag || '40kart-network-test-v0.1.0' }}
+          RELEASE_TAG: ${{ inputs.release_tag || '40kart-network-test-v0.1.1' }}
         run: |
           gh release create "$RELEASE_TAG" dist/*.exe dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease --title "40-K(art) - Windows network test" \

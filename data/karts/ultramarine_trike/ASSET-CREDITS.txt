@@ -1,0 +1,5 @@
+Ultramarine on an undersized tricycle: procedural model, rig, texture palette and SVG portrait for sthuizen / 40-K(art).
+Project-authored visual contributions: CC BY-SA 4.0, to the extent the project holds those rights.
+Underlying Warhammer, Space Marine and Ultramarines intellectual property belongs to Games Workshop Limited / applicable rights holders; no licence to those rights is granted here.
+Third-party Dawn of War recordings are documented separately in voice-sources.json. Redistribution permission is not documented; they are not GPL or CC audio.
+See LICENSE.md, IP_NOTICE.md and THIRD_PARTY_NOTICES.md in the project root.

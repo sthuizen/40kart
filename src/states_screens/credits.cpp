@@ -416,7 +416,7 @@ void CreditsScreen::eventCallback(GUIEngine::Widget* widget,
     if (name == "stk-website")
     {
         // Open stk website main page
-        Online::LinkHelper::openURL("https://github.com/sthuizen/stk-code");
+        Online::LinkHelper::openURL("https://github.com/sthuizen/40kart");
     }
 }
 

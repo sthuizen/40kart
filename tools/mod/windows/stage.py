@@ -2,8 +2,11 @@
 import argparse
 from pathlib import Path
 import shutil
+import sys
 
 CODE = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(CODE / 'tools/mod'))
+from collect_notices import collect_notices, DOCS
 parser = argparse.ArgumentParser()
 parser.add_argument('--assets', required=True, type=Path)
 parser.add_argument('--bin', required=True, type=Path)
@@ -21,14 +24,15 @@ if args.runtime_dir:
     assert (args.output / 'libc++.dll').is_file(), 'OpenAL requires the LLVM C++ runtime'
 shutil.copytree(args.assets, args.output / 'data', ignore=shutil.ignore_patterns('.svn', '.git'))
 shutil.copytree(CODE / 'data', args.output / 'data', dirs_exist_ok=True)
-shutil.copy2(CODE / 'COPYING', args.output / 'COPYING')
+for notice in DOCS:
+    shutil.copy2(CODE / notice, args.output / notice)
 shutil.copy2(CODE / 'tools/mod/windows/40kart.ico', args.output / '40kart.ico')
 shutil.copy2(CODE / 'tools/mod/windows/RELEASE.md', args.output / 'NETWORK-TEST.md')
 licenses = args.output / 'source-and-licenses'
-licenses.mkdir()
+collect_notices(licenses, args.assets)
 shutil.copy2(CODE / 'mods/README.md', licenses / 'MOD-README.md')
 (licenses / 'SOURCE.txt').write_text(
-    '40-K(art) source: https://github.com/sthuizen/stk-code\n'
+    '40-K(art) source: https://github.com/sthuizen/40kart\n'
     'The release tag identifies the exact corresponding source.\n'
     'Base assets: SVN revision 18627, https://svn.code.sf.net/p/supertuxkart/code/stk-assets\n'
     'Asset and voice credits/licenses are retained alongside their files in data/.\n')

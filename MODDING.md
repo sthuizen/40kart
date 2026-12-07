@@ -1,9 +1,10 @@
-# Warhammer kart development workspace
+# 40-K(art) development workspace
 
-This fork is the starting point for a Warhammer-themed SuperTuxKart mod.
-The first playable character is an oversized Ultramarine riding a tiny combat
-trike. The mod uses Warhammer 40,000 as its starting setting, with a playful tone.
-See [the trike guide](mods/README.md) for the asset, source file and regeneration commands.
+40-K(art) is an unofficial personal hobby fork of SuperTuxKart, with eight
+faction drivers on undersized vehicles and eight adapted faction tracks.
+See [the mod guide](mods/README.md) for source files and regeneration commands,
+and [LICENSE.md](LICENSE.md), [IP_NOTICE.md](IP_NOTICE.md) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before reusing content.
 
 ## Workspace layout
 
@@ -55,10 +56,8 @@ omarchy pkg add gcc clang cmake ninja make pkgconf git subversion ccache gdb \
   blender gimp inkscape audacity ffmpeg git-lfs
 mkdir -p ~/Work/warhammer-kart
 cd ~/Work/warhammer-kart
-git clone https://github.com/sthuizen/stk-code.git
+git clone https://github.com/sthuizen/40kart.git stk-code
 git -C stk-code remote add upstream https://github.com/supertuxkart/stk-code.git
-git -C stk-code fetch origin mod/setup
-git -C stk-code switch --track origin/mod/setup
 git clone https://github.com/supertuxkart/stk-blender.git
 svn checkout https://svn.code.sf.net/p/supertuxkart/code/stk-assets stk-assets
 mkdir -p authoring logs

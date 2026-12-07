@@ -1,0 +1,258 @@
+{
+  "audit_date": "2026-12-07",
+  "dependencies_archive": {
+    "url": "https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-x86_64.zip",
+    "sha256": "f7edd77761130019d113c829492af23a63140d71f9944a7758f8515a4ca05b2b",
+    "upstream_build_commit": "bce4986ff1280bbef142bd8d73cf125a7b7e4ef1",
+    "upstream_build_run": "https://github.com/supertuxkart/dependencies/actions/runs/33663111596",
+    "identification": "Archive digest matches the pinned installer input; source snapshot matched to the successful upstream Windows run and release upload date."
+  },
+  "llvm_mingw": {
+    "release": "20260616",
+    "sha256": "a1f7968b48ba8d949194d6dee6c76f3cd0f61cba91658599af2c2c834a55ab87",
+    "llvm_ref": "llvmorg-22.1.8",
+    "mingw_ref": "c28e9555bb8800c53449f42a465ad9a5676fce88"
+  },
+  "notices": [
+    {
+      "component": "zlib",
+      "repository": "madler/zlib",
+      "ref": "da607da739fa6047df13e66a2af6b8bec7c2a498",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/madler/zlib/blob/da607da739fa6047df13e66a2af6b8bec7c2a498/LICENSE",
+      "path": "licenses/runtime/zlib/LICENSE"
+    },
+    {
+      "component": "curl",
+      "repository": "curl/curl",
+      "ref": "a05f34973e6c4bb629d018f7cb51487be1c904d8",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/curl/curl/blob/a05f34973e6c4bb629d018f7cb51487be1c904d8/COPYING",
+      "path": "licenses/runtime/curl/COPYING"
+    },
+    {
+      "component": "sqlite",
+      "repository": "rhuijben/sqlite-amalgamation",
+      "ref": "7e75c2d935210c49e0c92080026a495e88f2ed9c",
+      "source_path": "sqlite3.h",
+      "source_url": "https://github.com/rhuijben/sqlite-amalgamation/blob/7e75c2d935210c49e0c92080026a495e88f2ed9c/sqlite3.h",
+      "path": "licenses/runtime/sqlite/sqlite3.h"
+    },
+    {
+      "component": "freetype",
+      "repository": "freetype/freetype",
+      "ref": "0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+      "source_path": "docs/FTL.TXT",
+      "source_url": "https://github.com/freetype/freetype/blob/0a0221a1347e2f1e07c395263540026e9a0aa7c7/docs/FTL.TXT",
+      "path": "licenses/runtime/freetype/docs_FTL.TXT"
+    },
+    {
+      "component": "harfbuzz",
+      "repository": "harfbuzz/harfbuzz",
+      "ref": "4584bcdc326564829d3cee3572386c90e4fd1974",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/harfbuzz/harfbuzz/blob/4584bcdc326564829d3cee3572386c90e4fd1974/COPYING",
+      "path": "licenses/runtime/harfbuzz/COPYING"
+    },
+    {
+      "component": "libogg",
+      "repository": "xiph/ogg",
+      "ref": "0288fadac3ac62d453409dfc83e9c4ab617d2472",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/xiph/ogg/blob/0288fadac3ac62d453409dfc83e9c4ab617d2472/COPYING",
+      "path": "licenses/runtime/libogg/COPYING"
+    },
+    {
+      "component": "libvorbis",
+      "repository": "xiph/vorbis",
+      "ref": "0657aee69dec8508a0011f47f3b69d7538e9d262",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/xiph/vorbis/blob/0657aee69dec8508a0011f47f3b69d7538e9d262/COPYING",
+      "path": "licenses/runtime/libvorbis/COPYING"
+    },
+    {
+      "component": "libjpeg",
+      "repository": "libjpeg-turbo/libjpeg-turbo",
+      "ref": "9217719d3a58633923b096af4c1d50d304768a64",
+      "source_path": "LICENSE.md",
+      "source_url": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/9217719d3a58633923b096af4c1d50d304768a64/LICENSE.md",
+      "path": "licenses/runtime/libjpeg/LICENSE.md"
+    },
+    {
+      "component": "libjpeg",
+      "repository": "libjpeg-turbo/libjpeg-turbo",
+      "ref": "9217719d3a58633923b096af4c1d50d304768a64",
+      "source_path": "README.ijg",
+      "source_url": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/9217719d3a58633923b096af4c1d50d304768a64/README.ijg",
+      "path": "licenses/runtime/libjpeg/README.ijg"
+    },
+    {
+      "component": "libvpx",
+      "repository": "webmproject/libvpx",
+      "ref": "d6eb9696aa72473c1a11d34d928d35a3acc0c9a9",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/webmproject/libvpx/blob/d6eb9696aa72473c1a11d34d928d35a3acc0c9a9/LICENSE",
+      "path": "licenses/runtime/libvpx/LICENSE"
+    },
+    {
+      "component": "libvpx",
+      "repository": "webmproject/libvpx",
+      "ref": "d6eb9696aa72473c1a11d34d928d35a3acc0c9a9",
+      "source_path": "PATENTS",
+      "source_url": "https://github.com/webmproject/libvpx/blob/d6eb9696aa72473c1a11d34d928d35a3acc0c9a9/PATENTS",
+      "path": "licenses/runtime/libvpx/PATENTS"
+    },
+    {
+      "component": "libvpx",
+      "repository": "webmproject/libvpx",
+      "ref": "d6eb9696aa72473c1a11d34d928d35a3acc0c9a9",
+      "source_path": "AUTHORS",
+      "source_url": "https://github.com/webmproject/libvpx/blob/d6eb9696aa72473c1a11d34d928d35a3acc0c9a9/AUTHORS",
+      "path": "licenses/runtime/libvpx/AUTHORS"
+    },
+    {
+      "component": "sdl2",
+      "repository": "supertuxkart/SDL",
+      "ref": "274c21f16d7786f46699dcbbad92a61751446495",
+      "source_path": "LICENSE.txt",
+      "source_url": "https://github.com/supertuxkart/SDL/blob/274c21f16d7786f46699dcbbad92a61751446495/LICENSE.txt",
+      "path": "licenses/runtime/sdl2/LICENSE.txt"
+    },
+    {
+      "component": "openal",
+      "repository": "kcat/openal-soft",
+      "ref": "b2c48f7718ef3fcf67921a8b6534c4914e328970",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/kcat/openal-soft/blob/b2c48f7718ef3fcf67921a8b6534c4914e328970/COPYING",
+      "path": "licenses/runtime/openal/COPYING"
+    },
+    {
+      "component": "libopenglrecorder",
+      "repository": "Benau/libopenglrecorder",
+      "ref": "c1b81ce26e62fae1aaa086b5cd337cb12361ea3d",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/Benau/libopenglrecorder/blob/c1b81ce26e62fae1aaa086b5cd337cb12361ea3d/LICENSE",
+      "path": "licenses/runtime/libopenglrecorder/LICENSE"
+    },
+    {
+      "component": "libsamplerate",
+      "repository": "libsndfile/libsamplerate",
+      "ref": "c96f5e3de9c4488f4e6c97f59f5245f22fda22f7",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/libsndfile/libsamplerate/blob/c96f5e3de9c4488f4e6c97f59f5245f22fda22f7/COPYING",
+      "path": "licenses/runtime/libsamplerate/COPYING"
+    },
+    {
+      "component": "astc-encoder",
+      "repository": "ARM-software/astc-encoder",
+      "ref": "27270637eb14e997baaa94a82a8839bae6f8f914",
+      "source_path": "LICENSE.txt",
+      "source_url": "https://github.com/ARM-software/astc-encoder/blob/27270637eb14e997baaa94a82a8839bae6f8f914/LICENSE.txt",
+      "path": "licenses/runtime/astc-encoder/LICENSE.txt"
+    },
+    {
+      "component": "shaderc",
+      "repository": "google/shaderc",
+      "ref": "d5f08ae5c5a9a45165578445cbd0f9adf0223448",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/google/shaderc/blob/d5f08ae5c5a9a45165578445cbd0f9adf0223448/LICENSE",
+      "path": "licenses/runtime/shaderc/LICENSE"
+    },
+    {
+      "component": "shaderc",
+      "repository": "google/shaderc",
+      "ref": "d5f08ae5c5a9a45165578445cbd0f9adf0223448",
+      "source_path": "DEPS",
+      "source_url": "https://github.com/google/shaderc/blob/d5f08ae5c5a9a45165578445cbd0f9adf0223448/DEPS",
+      "path": "licenses/runtime/shaderc/DEPS"
+    },
+    {
+      "component": "llvm-project",
+      "repository": "llvm/llvm-project",
+      "ref": "llvmorg-22.1.8",
+      "source_path": "libcxx/LICENSE.TXT",
+      "source_url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/libcxx/LICENSE.TXT",
+      "path": "licenses/runtime/llvm-project/libcxx_LICENSE.TXT"
+    },
+    {
+      "component": "llvm-project",
+      "repository": "llvm/llvm-project",
+      "ref": "llvmorg-22.1.8",
+      "source_path": "libunwind/LICENSE.TXT",
+      "source_url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/libunwind/LICENSE.TXT",
+      "path": "licenses/runtime/llvm-project/libunwind_LICENSE.TXT"
+    },
+    {
+      "component": "mingw-w64",
+      "repository": "mingw-w64/mingw-w64",
+      "ref": "c28e9555bb8800c53449f42a465ad9a5676fce88",
+      "source_path": "COPYING",
+      "source_url": "https://github.com/mingw-w64/mingw-w64/blob/c28e9555bb8800c53449f42a465ad9a5676fce88/COPYING",
+      "path": "licenses/runtime/mingw-w64/COPYING"
+    },
+    {
+      "component": "glslang",
+      "repository": "KhronosGroup/glslang",
+      "ref": "5ed4003a18a10a9d1bd7e43aaf1664499abffa83",
+      "source_path": "LICENSE.txt",
+      "source_url": "https://github.com/KhronosGroup/glslang/blob/5ed4003a18a10a9d1bd7e43aaf1664499abffa83/LICENSE.txt",
+      "path": "licenses/runtime/glslang/LICENSE.txt"
+    },
+    {
+      "component": "spirv-tools",
+      "repository": "KhronosGroup/SPIRV-Tools",
+      "ref": "c1cb30bb04e2bf911755a40df1242cc6e3d83e26",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/KhronosGroup/SPIRV-Tools/blob/c1cb30bb04e2bf911755a40df1242cc6e3d83e26/LICENSE",
+      "path": "licenses/runtime/spirv-tools/LICENSE"
+    },
+    {
+      "component": "spirv-headers",
+      "repository": "KhronosGroup/SPIRV-Headers",
+      "ref": "ad9184e76a66b1001c29db9b0a3e87f646c64de0",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/KhronosGroup/SPIRV-Headers/blob/ad9184e76a66b1001c29db9b0a3e87f646c64de0/LICENSE",
+      "path": "licenses/runtime/spirv-headers/LICENSE"
+    },
+    {
+      "component": "abseil",
+      "repository": "abseil/abseil-cpp",
+      "ref": "1315c900e1ddbb08a23e06eeb9a06450052ccb5e",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/abseil/abseil-cpp/blob/1315c900e1ddbb08a23e06eeb9a06450052ccb5e/LICENSE",
+      "path": "licenses/runtime/abseil/LICENSE"
+    },
+    {
+      "component": "effcee",
+      "repository": "google/effcee",
+      "ref": "08da24ec245a274fea3a128ba50068f163390565",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/google/effcee/blob/08da24ec245a274fea3a128ba50068f163390565/LICENSE",
+      "path": "licenses/runtime/effcee/LICENSE"
+    },
+    {
+      "component": "re2",
+      "repository": "google/re2",
+      "ref": "4a8cee3dd3c3d81b6fe8b867811e193d5819df07",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/google/re2/blob/4a8cee3dd3c3d81b6fe8b867811e193d5819df07/LICENSE",
+      "path": "licenses/runtime/re2/LICENSE"
+    },
+    {
+      "component": "mbedtls",
+      "repository": "Mbed-TLS/mbedtls",
+      "ref": "daca7a3979c22da155ec9dce49ab1abf3b65d3a9",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/Mbed-TLS/mbedtls/blob/daca7a3979c22da155ec9dce49ab1abf3b65d3a9/LICENSE",
+      "path": "licenses/runtime/mbedtls/LICENSE"
+    },
+    {
+      "component": "libpng",
+      "repository": "pnggroup/libpng",
+      "ref": "f135775ad4e5d4408d2e12ffcc71bb36e6b48551",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/pnggroup/libpng/blob/f135775ad4e5d4408d2e12ffcc71bb36e6b48551/LICENSE",
+      "path": "licenses/runtime/libpng/LICENSE"
+    }
+  ]
+}

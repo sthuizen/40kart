@@ -1,9 +1,27 @@
 = 40-K(art) =
 Tiny Wheels. Big Galaxy.
-- Faction racers, vehicles, maps, interface and original score: sthuizen's kart mod
-- An unofficial Warhammer-inspired fan project
-- Warhammer is a Games Workshop property
-- Built on the SuperTuxKart engine; original contributors and licenses follow
+- Personal hobby fan project by sthuizen; no monetisation intended
+- Based on SuperTuxKart; original contributors and licences follow
+- Independent fan project; no endorsement by Games Workshop, Relic or STK
+
+= Warhammer intellectual property =
+Games Workshop Limited and applicable rights holders
+- Warhammer 40,000, associated factions, characters, names, insignia and setting
+- Underlying IP is not granted by this project's GPL or CC licences
+- No permission or legal clearance is claimed; see IP_NOTICE.md
+
+= Faction voice recordings =
+Warhammer 40,000: Dawn of War, developed by Relic Entertainment
+- Recordings sourced from RTS Museum; rights remain with their owners
+- No redistribution permission documented; not GPL or CC audio
+- Per-clip sources and processing: voice-sources.json
+
+= Project artwork and music =
+sthuizen / 40-K(art)
+- New art contributions: CC BY-SA 4.0, subject to underlying rights
+- Original scores and procedural engine/skid sounds: CC BY 4.0
+- GeneralUser GS: S. Christian Collins; TinySoundFont: Bernhard Schelling / Steve Folta
+- Full scope, fonts and library credits: LICENSE.md / THIRD_PARTY_NOTICES.md
 
 = SuperTuxKart =
 A Kart Racing Game Featuring Tux & Friends

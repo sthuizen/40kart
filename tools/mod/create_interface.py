@@ -247,7 +247,7 @@ def build():
     manifest={"name":"40-K(art)","skin":"40kart","sources":"mods/source/interface","icons":sorted(p.name for p in ICONS.glob("*.png")),
         "skin_images":len(root.findall("element")),"palette":C,"roster":"data/warhammer/roster.xml"}
     (BRAND/"interface-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
-    (SKIN/"ASSET-CREDITS.txt").write_text("40-K(art) Command Deck skin and vector icon artwork: sthuizen's kart mod, CC BY-SA 4.0.\nNative skin layout adapted from STK Classic by Dakal and Marianne Gagnon (CC BY-SA 3.0+).\nHUD alpha silhouettes adapted from STK's existing GUI assets; underlying attribution retained in data/gui/icons/licenses.txt.\nFonts: Liberation Sans, SIL Open Font License; see data/ttf/LICENSE.\nOriginal hero racers, vehicles and requisition/plasma/mine icons: the faction kart mod; CC BY-SA 4.0.\nWarhammer is a Games Workshop property. Unofficial fan project, built on SuperTuxKart.\n")
+    (SKIN/"ASSET-CREDITS.txt").write_text("40-K(art) Command Deck skin and vector icon artwork: sthuizen's kart mod, CC BY-SA 4.0.\nNative skin layout adapted from STK Classic by Dakal and Marianne Gagnon (CC BY-SA 3.0+).\nHUD alpha silhouettes adapted from STK's existing GUI assets; underlying attribution retained in data/gui/icons/licenses.txt.\nFonts: Liberation Sans, SIL Open Font License; see data/skins/40kart/data/ttf/LICENSE.\nOriginal hero racers, vehicles and requisition/plasma/mine icons: the faction kart mod; CC BY-SA 4.0.\nWarhammer is a Games Workshop property. Unofficial fan project, built on SuperTuxKart.\n")
     print("INTERFACE READY",len(manifest["icons"]),"icons;",manifest["skin_images"],"skinned elements")
 
 

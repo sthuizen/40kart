@@ -45,7 +45,7 @@ Section "40-K(art)" Game
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "DisplayName" "40-K(art) Network Test"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "DisplayIcon" "$INSTDIR\40kart.ico"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "URLInfoAbout" "https://github.com/sthuizen/stk-code"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "URLInfoAbout" "https://github.com/sthuizen/40kart"
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "NoModify" 1
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\40Kart" "NoRepair" 1
 SectionEnd

@@ -1,5 +1,8 @@
 # 40-K(art)
 
+An unofficial, non-monetised personal hobby project. See [license scope](../LICENSE.md),
+[IP notice](../IP_NOTICE.md) and [third-party credits](../THIRD_PARTY_NOTICES.md).
+
 A light-hearted faction racer: oversized drivers on absurdly undersized vehicles.
 Eight factions are playable, each with an oversized driver and a tiny vehicle.
 
@@ -23,11 +26,15 @@ their HUD art use the 40K arsenal described below.
 ## Network test builds
 
 The Windows x64 installer and checksum are published in the
-[40-K(art) network test release](https://github.com/sthuizen/stk-code/releases/tag/40kart-network-test-v0.1.0).
+[40-K(art) network test release](https://github.com/sthuizen/40kart/releases/tag/40kart-network-test-v0.1.0).
 It contains the complete game and uses base asset revision 18627, matching the
 Linux workspace build. Use matching releases on all players and the host.
 
-For the first Windows/laptop test, put both computers on the same LAN. On Windows
+The maintainer confirmed Windows hosting with an Omarchy Linux client on
+7 December 2026. This confirms that LAN combination; it is not an internet-play
+test.
+
+For a Windows/laptop test, put both computers on the same LAN. On Windows
 choose **Network → Local networking → Create Server**. On the laptop launch
 **40-K(art)**, then **Network → Local networking → Find Server** and join.
 **Enter server address** also accepts the Windows host's LAN IPv4 address.
@@ -49,7 +56,7 @@ under `../.local/network-test`. No user accounts or saved settings are used.
 The audit clients occupy ordinary player slots so the server waits for the race
 to finish. Regular `--network-ai` behavior remains unchanged.
 
-`.github/workflows/40kart-windows.yml` cross-compiles the Windows executable with
+The manually dispatched `.github/workflows/40kart-windows.yml` cross-compiles the Windows executable with
 LLVM/MinGW, verifies downloaded toolchain/dependency hashes, exports the pinned
 SVN assets, builds a branded NSIS installer, installs it on Windows, and repeats
 the network race before creating a GitHub prerelease. Packaging sources are in

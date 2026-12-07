@@ -528,3 +528,5 @@ palette.pack()
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
 triangles = sum(len(obj.data.polygons) for obj in parts + sum(wheel_parts.values(), []))
 print("ULTRAMARINE READY:", OUT, "source:", SOURCE, "polygons:", triangles)
+
+(OUT / "ASSET-CREDITS.txt").write_text('Ultramarine on an undersized tricycle: procedural model, rig, texture palette and SVG portrait for sthuizen / 40-K(art).\nProject-authored visual contributions: CC BY-SA 4.0, to the extent the project holds those rights.\nUnderlying Warhammer, Space Marine and Ultramarines intellectual property belongs to Games Workshop Limited / applicable rights holders; no licence to those rights is granted here.\nThird-party Dawn of War recordings are documented separately in voice-sources.json. Redistribution permission is not documented; they are not GPL or CC audio.\nSee LICENSE.md, IP_NOTICE.md and THIRD_PARTY_NOTICES.md in the project root.\n')

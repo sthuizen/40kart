@@ -525,7 +525,8 @@ for name in ("lighthouse_track.spm", "graph.xml", "quads.xml"):
 Original Lighthouse: Jean-Manuel "samuncle" Clemencon, Marianne "Auria" Gagnon,
 and contributors; see the preserved upstream licenses.txt and STK asset credits.
 Upstream source: https://svn.code.sf.net/p/supertuxkart/code/stk-assets/tracks/lighthouse
-Original and modified track assets: Creative Commons Attribution-ShareAlike 4.0
+New project scenery contributions: Creative Commons Attribution-ShareAlike 4.0
+Original assets retain their individual licences and exceptions in licenses.txt.
 https://creativecommons.org/licenses/by-sa/4.0/
 Modified scenery, procedural textures and scene dressing: sthuizen's kart mod.
 Warhammer/Ultramarines are Games Workshop properties. Unofficial fan project.

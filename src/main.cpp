@@ -759,7 +759,7 @@ void cmdLineHelp()
 #endif
     "\n"
     "Visit 40-K(art) on GitHub at "
-    "https://github.com/sthuizen/stk-code\n\n",
+    "https://github.com/sthuizen/40kart\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdLineHelp
@@ -803,7 +803,7 @@ void cmdDebugHelp()
     "       --network-item-debugging    Print item handling debug information.\n"
     "\n"
     "Visit 40-K(art) on GitHub at "
-    "https://github.com/sthuizen/stk-code\n\n",
+    "https://github.com/sthuizen/40kart\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdDebugHelp
