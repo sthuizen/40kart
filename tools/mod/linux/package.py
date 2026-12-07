@@ -102,6 +102,10 @@ while pending:
     name = pending.pop()
     if name in selected:
         continue
+    # ldd prints the native ELF loader without the usual 'SONAME => path'.
+    # It is supplied by glibc, not copied into the application runtime.
+    if name.startswith('ld-linux'):
+        continue
     assert name in libraries, 'Unresolved dependency: ' + name
     selected.add(name)
     if not NATIVE.match(name):
