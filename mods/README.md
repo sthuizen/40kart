@@ -45,7 +45,7 @@ two UDP ports from your LAN. Internet servers still require internet permission
 and account login; LAN and direct-address games do not require an account.
 
 Rebuild the laptop version with `tools/mod/build.sh`; the installed desktop
-launcher points to `build/mod/bin/supertuxkart`. Reinstall launchers with
+launcher points to `build/mod/bin/supertuxkart`. Reinstall the main launcher with
 `python tools/mod/install_launchers.py --install` if the workspace moves.
 
 Run `python tools/mod/check_network.py` to start a private server plus two
@@ -86,14 +86,15 @@ Editable interface artwork lives in `mods/source/interface/`, with the actual
 racer lineup scene in `mods/source/interface-lineup.blend`. Rebuild with
 `python tools/mod/create_interface.py` and
 `tools/mod/blender.sh -b --python tools/mod/create_interface_lineup.py`.
-Install shortcuts with `python tools/mod/install_launchers.py --install`.
+Install the main game shortcut with `python tools/mod/install_launchers.py --install`.
+This also removes the eight legacy faction entries from the application menu.
 Validate assets with `python tools/mod/check_interface.py`; add `--live` for
 native screenshots and fourteen menu/navigation and race UI checks using an isolated legacy
 profile. Preview screenshots are in `mods/previews/interface/`.
 
 ## Race marshal, ceremonies and vehicle audio
 
-Faction shortcuts now keep the starting countdown while skipping the menus.
+The faction race commands keep the starting countdown while skipping the menus.
 The original bird referee is replaced by an animated servo-skull carrying the
 red READY / amber SET / green GO countdown sign. During rescues it retracts the sign, extends its recovery chains
 and wobbles under the driver's weight. Countdown colors, start timing and rescue
@@ -175,12 +176,12 @@ Race all eight factions with any one under player control:
 ./tools/mod/race_factions.sh sister_sidecar
 ```
 
-Local shortcuts **Play Ork**, **Play Eldar**, **Play Necron** and **Play Macragge**
-plus **Play Chaos**, **Play Tau**, **Play Guard** and **Play Sisters** are in the
-workspace's `warhammer-kart/` folder. Their app-launcher entries begin
-with **Warhammer Kart**. Each starts a normal three-lap race on that driver's
-home track against the other seven factions. Player voice preferences, including the independent Voice
-volume control, apply normally.
+The application menu contains only **40-K(art)**. Choose a faction inside the
+main game, or use the commands above to start a normal three-lap race on that
+driver's home track against the other seven factions. Existing workspace
+shortcuts can still be used, but the installer no longer creates faction
+shortcuts or adds them to the application menu. Player voice preferences,
+including the independent Voice volume control, apply normally.
 
 Faction recordings are from the public Dawn of War catalogs for the
 [Ork Warboss](https://www.rtsmuseum.com/dow/en/units/orks-troops-warboss),
@@ -331,7 +332,7 @@ Local copies of shared material definitions preserve gravity, adhesion, surface
 effects and slowdown settings when textures are replaced. In particular, the
 convent's banked sections still use the original gravity-enabled surfaces.
 
-Existing faction shortcuts now select their home track automatically. To race
+The faction race commands select their home track automatically. To race
 a different driver on any themed course, choose it in the game's track menu or:
 
 ```bash
