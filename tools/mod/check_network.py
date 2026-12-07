@@ -16,14 +16,16 @@ import xml.etree.ElementTree as ET
 CODE = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--exe', type=Path, default=CODE / 'build/mod/bin/supertuxkart')
+parser.add_argument('--game-dir', type=Path, help='Installed game root when --exe is a launcher wrapper')
 parser.add_argument('--work', type=Path, default=CODE.parent / '.local/network-test')
 parser.add_argument('--timeout', type=int, default=360)
 args = parser.parse_args()
 exe = args.exe.resolve()
 work = args.work.resolve()
 work.mkdir(parents=True, exist_ok=True)
-standalone = (exe.parent / 'data/warhammer/roster.xml').is_file()
-data = exe.parent / 'data' if standalone else CODE / 'data'
+game_dir = args.game_dir.resolve() if args.game_dir else exe.parent
+standalone = (game_dir / 'data/warhammer/roster.xml').is_file()
+data = game_dir / 'data' if standalone else CODE / 'data'
 assets = None if standalone else CODE.parent / 'stk-assets'
 
 

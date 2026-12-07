@@ -1,0 +1,137 @@
+name: 40Kart Linux DEB and RPM packages
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: New Linux prerelease version (published versions are immutable)
+        required: true
+        default: 0.1.1
+permissions:
+  contents: write
+concurrency:
+  group: 40kart-linux-${{ inputs.version }}
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare private draft for untested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: python3 tools/mod/linux/prepare_release.py
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: .ccache-linux
+          key: linux-alma8-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
+          restore-keys: linux-alma8-${{ matrix.arch }}-
+      - name: Start isolated baseline build container
+        env:
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p .ccache-linux
+          docker run -d --name builder -w /work \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -v "$GITHUB_WORKSPACE/.ccache-linux:/root/.cache/ccache" \
+            -e PACKAGE_VERSION="$PACKAGE_VERSION" -e CODE_REVISION="$GITHUB_SHA" \
+            almalinux:8 sleep infinity
+      - name: Install build tools inside container
+        run: docker exec builder bash tools/mod/linux/install_build_deps.sh
+      - name: Build network-capable game
+        run: docker exec builder bash tools/mod/linux/build.sh
+      - name: Fetch matching asset revision
+        run: docker exec builder svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets /tmp/stk-assets
+      - name: Create DEB and RPM
+        run: docker exec builder bash -c 'python3.9 tools/mod/linux/package.py --assets /tmp/stk-assets --binary build/linux-package/bin/supertuxkart --work /tmp/40kart-package --output dist --version "$PACKAGE_VERSION"'
+      - name: Upload candidates to the unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: gh release upload "40kart-linux-v$PACKAGE_VERSION" dist/*.deb dist/*.rpm --clobber
+  verify:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+        distro:
+          - {image: 'debian:12', format: deb, name: debian12}
+          - {image: 'debian:13', format: deb, name: debian13}
+          - {image: 'ubuntu:22.04', format: deb, name: ubuntu2204}
+          - {image: 'ubuntu:24.04', format: deb, name: ubuntu2404}
+          - {image: 'almalinux:8', format: rpm, name: alma8}
+          - {image: 'almalinux:9', format: rpm, name: alma9}
+          - {image: 'fedora:latest', format: rpm, name: fedora}
+          - {image: 'opensuse/tumbleweed:latest', format: rpm, name: opensuse}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the candidate for this distribution and CPU
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+          TEST_ARCH: ${{ matrix.arch }}
+          TEST_FORMAT: ${{ matrix.distro.format }}
+        run: |
+          mkdir packages
+          if [ "$TEST_FORMAT" = deb ]; then
+            pattern="*_${TEST_ARCH}.deb"
+          elif [ "$TEST_ARCH" = arm64 ]; then
+            pattern='*.aarch64.rpm'
+          else
+            pattern='*.x86_64.rpm'
+          fi
+          gh release download "40kart-linux-v$PACKAGE_VERSION" --pattern "$pattern" --dir packages
+      - name: Install and verify in a clean distribution
+        env:
+          TEST_IMAGE: ${{ matrix.distro.image }}
+          TEST_FORMAT: ${{ matrix.distro.format }}
+          TEST_ARCH: ${{ matrix.arch }}
+        run: |
+          mkdir -p verification
+          docker run --rm --shm-size=1g \
+            -v "$GITHUB_WORKSPACE:/work:ro" \
+            -v "$GITHUB_WORKSPACE/packages:/packages:ro" \
+            -v "$GITHUB_WORKSPACE/verification:/verification" \
+            -e EXPECTED_REVISION="$GITHUB_SHA" \
+            "$TEST_IMAGE" bash /work/tools/mod/linux/verify.sh "$TEST_FORMAT" "$TEST_ARCH"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verification-${{ matrix.distro.name }}-${{ matrix.arch }}
+          path: verification
+          retention-days: 7
+  publish:
+    needs: [build, verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Publish only after every distribution test passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: |
+          mkdir dist
+          gh release download "40kart-linux-v$PACKAGE_VERSION" --pattern '*.deb' --pattern '*.rpm' --dir dist
+          cd dist
+          sha256sum *.deb *.rpm > SHA256SUMS.txt
+          cd ..
+          gh release upload "40kart-linux-v$PACKAGE_VERSION" dist/SHA256SUMS.txt --clobber
+          gh release edit "40kart-linux-v$PACKAGE_VERSION" --draft=false --prerelease
