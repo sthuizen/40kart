@@ -1,0 +1,65 @@
+name: Verify existing 40Kart Linux packages
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing candidate or published Linux package version
+        required: true
+        default: 0.1.1
+      architecture:
+        type: choice
+        options: [amd64, arm64]
+        required: true
+      source_revision:
+        description: Full source commit recorded inside the candidate packages
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ inputs.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+          - {image: 'debian:12', format: deb, name: debian12}
+          - {image: 'debian:13', format: deb, name: debian13}
+          - {image: 'ubuntu:22.04', format: deb, name: ubuntu2204}
+          - {image: 'ubuntu:24.04', format: deb, name: ubuntu2404}
+          - {image: 'almalinux:8', format: rpm, name: alma8}
+          - {image: 'almalinux:9', format: rpm, name: alma9}
+          - {image: 'fedora:latest', format: rpm, name: fedora}
+          - {image: 'opensuse/tumbleweed:latest', format: rpm, name: opensuse}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download existing candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+          TEST_ARCH: ${{ inputs.architecture }}
+          TEST_FORMAT: ${{ matrix.distro.format }}
+        run: |
+          mkdir packages
+          if [ "$TEST_FORMAT" = deb ]; then pattern="*_${TEST_ARCH}.deb";
+          elif [ "$TEST_ARCH" = arm64 ]; then pattern='*.aarch64.rpm';
+          else pattern='*.x86_64.rpm'; fi
+          gh release download "40kart-linux-v$PACKAGE_VERSION" --pattern "$pattern" --dir packages
+      - name: Install and verify
+        env:
+          EXPECTED_REVISION: ${{ inputs.source_revision }}
+          TEST_IMAGE: ${{ matrix.distro.image }}
+          TEST_FORMAT: ${{ matrix.distro.format }}
+          TEST_ARCH: ${{ inputs.architecture }}
+        run: |
+          mkdir verification
+          docker run --rm --shm-size=1g -v "$GITHUB_WORKSPACE:/work:ro" \
+            -v "$GITHUB_WORKSPACE/packages:/packages:ro" \
+            -v "$GITHUB_WORKSPACE/verification:/verification" -e EXPECTED_REVISION \
+            "$TEST_IMAGE" bash /work/tools/mod/linux/verify.sh "$TEST_FORMAT" "$TEST_ARCH"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verification-${{ matrix.distro.name }}-${{ inputs.architecture }}
+          path: verification
+          retention-days: 7

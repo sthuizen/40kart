@@ -63,6 +63,11 @@ Screenshots, OS release information and logs are retained as verification
 artifacts. These container checks do not certify every hardware GPU/audio device
 or internet-hosting configuration.
 
+The separate `40kart-linux-verify.yml` workflow can retest existing draft or
+published packages without rebuilding them. Supply the package version, CPU
+architecture and full source revision recorded in `build-info.json`. This
+diagnostic workflow never publishes or replaces packages.
+
 The intended matrix is Debian 12/13, Ubuntu 22.04/24.04, AlmaLinux 8/9, Fedora and
 openSUSE Tumbleweed on both supported architectures. The workflow's successful
 jobs and release notes, rather than file-extension compatibility alone, are the
