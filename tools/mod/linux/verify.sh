@@ -27,9 +27,11 @@ else
   exit 1
 fi
 python3 - <<'PYINFO'
-import json, os
+import hashlib, json, os
 from pathlib import Path
 assert json.loads(Path('/opt/40kart/build-info.json').read_text())['source_commit'] == os.environ['EXPECTED_REVISION']
+for item in json.loads(Path('/opt/40kart/source-and-licenses/linux-runtime.json').read_text())['libraries']:
+    assert hashlib.sha256((Path('/opt/40kart/lib')/item['soname']).read_bytes()).hexdigest() == item['sha256'], item['soname']
 PYINFO
 cat /etc/os-release > "$out/os-release.txt"
 ldd /opt/40kart/supertuxkart | tee "$out/ldd.txt"

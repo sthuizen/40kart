@@ -27,7 +27,10 @@ The workflow uses native x86_64 and ARM64 runners, with AlmaLinux 8 build
 containers as the glibc 2.28 baseline. No build dependencies are installed on the
 maintainer's Omarchy desktop. CMake builds the game with networking and OpenGL;
 Vulkan, video recording and Wii Remote support are disabled in these portable
-builds. Each format is created directly with CPack.
+builds. Each format is created directly with CPack using gzip payloads for broad package-manager compatibility.
+The game binary is stripped before RUNPATH preparation; RPM build-time rewriting
+is disabled to preserve those ELF files and their recorded hashes. Runtime data
+and notices are installed without executable bits.
 
 `install_build_deps.sh`, `build.sh` and `package.py` can also be run in a matching
 **disposable AlmaLinux 8 container** on a Docker-enabled build host. They are not

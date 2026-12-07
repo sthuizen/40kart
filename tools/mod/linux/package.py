@@ -151,6 +151,11 @@ assert not missing, 'Add explicit Debian dependencies for native SONAMEs: '+str(
     modification='Private libraries copied from signed distro packages and given a private $ORIGIN RUNPATH; game binary stripped and given $ORIGIN/lib RUNPATH.',
     source='https://repo.almalinux.org/almalinux/8/; exact source RPM names are recorded per library.'),indent=2)+'\n')
 (game/'build-info.json').write_text(json.dumps(dict(project='40-K(art)', version=args.version, source_commit=os.environ.get('CODE_REVISION'), asset_revision=18627, architecture=arch), indent=2)+'\n')
+# Runtime resources and preserved source notices are data, not shell programs.
+for resource_root in (game/'data', game/'source-and-licenses'):
+    for resource in resource_root.rglob('*'):
+        if resource.is_file():
+            resource.chmod(0o644)
 # Application files install without replacing a separately installed SuperTuxKart.
 bin_dir=root/'usr/bin';bin_dir.mkdir(parents=True)
 shutil.copy2(CODE/'tools/mod/linux/40kart',bin_dir/'40kart')
@@ -187,15 +192,15 @@ set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "{deb_arch}")
 set(CPACK_DEBIAN_PACKAGE_SECTION "non-free/games")
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "{deb_deps}")
 set(CPACK_DEBIAN_FILE_NAME "40kart_{args.version}_{deb_arch}.deb")
-set(CPACK_DEBIAN_COMPRESSION_TYPE "xz")
+set(CPACK_DEBIAN_COMPRESSION_TYPE "gzip")
 set(CPACK_RPM_PACKAGE_ARCHITECTURE "{arch}")
 set(CPACK_RPM_PACKAGE_RELEASE "1")
 set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later AND CC-BY-4.0 AND CC-BY-SA-4.0 AND LicenseRef-ThirdParty-See-Notices")
 set(CPACK_RPM_PACKAGE_REQUIRES "{rpm_deps}")
 set(CPACK_RPM_PACKAGE_AUTOREQPROV "no")
-set(CPACK_RPM_SPEC_MORE_DEFINE "%global _build_id_links none")
+set(CPACK_RPM_SPEC_MORE_DEFINE "%global _build_id_links none\n%define __spec_install_post /bin/true")
 set(CPACK_RPM_FILE_NAME "40kart-{args.version}-1.{arch}.rpm")
-set(CPACK_RPM_COMPRESSION_TYPE "xz")
+set(CPACK_RPM_COMPRESSION_TYPE "gzip")
 set(CPACK_RESOURCE_FILE_LICENSE "{CODE / 'COPYING'}")
 set(CPACK_THREADS 4)
 include(CPack)
