@@ -33,13 +33,41 @@ not been established by that LAN test.
 
 For a LAN game, use **Network → Local networking → Create Server** on Windows.
 On the laptop, choose **Network → Enter server address** and use the Windows
-computer's LAN IP. Use the same game release and a private LAN/Wi-Fi network.
+computer's LAN IP. Use compatible game builds with matching faction roster/track data and a
+private LAN/Wi-Fi network.
 
 See the [mod guide](mods/README.md) for the roster, tracks, soundtrack, editable
 sources, build commands and checks. [Development setup](MODDING.md) describes the
 workspace; [upstream build instructions](INSTALL.md) describe the engine build.
 The local directory may remain named `stk-code`; it need not match the GitHub
 repository name.
+
+## Linux installation packages
+
+[Download the Linux DEB/RPM release and checksums](https://github.com/sthuizen/40kart/releases/tag/40kart-linux-v0.1.1).
+
+| System family | Regular 64-bit PC | ARM64 |
+| --- | --- | --- |
+| Debian, Ubuntu and compatible derivatives | `40kart_0.1.1_amd64.deb` | `40kart_0.1.1_arm64.deb` |
+| RPM-based systems | `40kart-0.1.1-1.x86_64.rpm` | `40kart-0.1.1-1.aarch64.rpm` |
+
+Use your package manager to resolve the native dependencies:
+
+```bash
+sudo apt install ./40kart_0.1.1_amd64.deb          # Debian / Ubuntu family
+sudo dnf install ./40kart-0.1.1-1.x86_64.rpm      # Fedora / RHEL family
+sudo zypper install ./40kart-0.1.1-1.x86_64.rpm   # openSUSE
+```
+
+Use the ARM64 filename instead on ARM64 machines. The packages install the full
+game and one **40-K(art)** menu entry, with a `40kart` command. They use a glibc
+2.28 baseline and require working OpenGL 3.3+ graphics. They are test packages,
+not a guarantee for every historical/future distribution or hardware setup.
+The release notes list the actual verified systems and installation details.
+Version 0.1.1 passed [16 clean-distribution install, LAN-race and menu-render checks](https://github.com/sthuizen/40kart/actions/runs/47931862199):
+Debian 12/13, Ubuntu 22.04/24.04, AlmaLinux 8/9, Fedora and openSUSE Tumbleweed,
+on both architectures. Compatible derivatives are not individually certified.
+See [Linux packaging instructions](tools/mod/linux/README.md) to rebuild them.
 
 ## Attribution and licensing
 
