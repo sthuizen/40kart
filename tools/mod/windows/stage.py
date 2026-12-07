@@ -8,10 +8,17 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--assets', required=True, type=Path)
 parser.add_argument('--bin', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
+parser.add_argument('--runtime-dir', type=Path, help='LLVM/MinGW target runtime DLL directory')
 args = parser.parse_args()
 if args.output.exists():
     raise SystemExit('Use a fresh staging directory')
 shutil.copytree(args.bin, args.output, ignore=shutil.ignore_patterns('*.pdb', '*.debug', '*.a'))
+if args.runtime_dir:
+    runtimes = list(args.runtime_dir.glob('*.dll'))
+    assert runtimes, 'No target runtime DLLs found'
+    for runtime in runtimes:
+        shutil.copy2(runtime, args.output / runtime.name)
+    assert (args.output / 'libc++.dll').is_file(), 'OpenAL requires the LLVM C++ runtime'
 shutil.copytree(args.assets, args.output / 'data', ignore=shutil.ignore_patterns('.svn', '.git'))
 shutil.copytree(CODE / 'data', args.output / 'data', dirs_exist_ok=True)
 shutil.copy2(CODE / 'COPYING', args.output / 'COPYING')

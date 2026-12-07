@@ -19,6 +19,43 @@ the **Faction Worlds** track group. Pickups, weapons and
 their HUD art use the 40K arsenal described below.
 
 
+
+## Network test builds
+
+The Windows x64 installer and checksum are published in the
+[40-K(art) network test release](https://github.com/sthuizen/stk-code/releases/tag/40kart-network-test-v0.1.0).
+It contains the complete game and uses base asset revision 18627, matching the
+Linux workspace build. Use matching releases on all players and the host.
+
+For the first Windows/laptop test, put both computers on the same LAN. On Windows
+choose **Network → Local networking → Create Server**. On the laptop launch
+**40-K(art)**, then **Network → Local networking → Find Server** and join.
+**Enter server address** also accepts the Windows host's LAN IPv4 address.
+The Windows installer includes an optional inbound UDP rule restricted to private
+network profiles. Game traffic normally uses UDP 2759; discovery uses UDP 2757.
+If hosting from a Linux system whose firewall blocks inbound traffic, allow those
+two UDP ports from your LAN. Internet servers still require internet permission
+and account login; LAN and direct-address games do not require an account.
+
+Rebuild the laptop version with `tools/mod/build.sh`; the installed desktop
+launcher points to `build/mod/bin/supertuxkart`. Reinstall launchers with
+`python tools/mod/install_launchers.py --install` if the workspace moves.
+
+Run `python tools/mod/check_network.py` to start a private server plus two
+independent automated clients, agree the eight-faction roster, race one lap of
+Macragge, and verify both clients receive results. Profiles and logs are isolated
+under `../.local/network-test`. No user accounts or saved settings are used.
+`--exe` can test an installed Windows package; `--work` selects a fresh log folder.
+The audit clients occupy ordinary player slots so the server waits for the race
+to finish. Regular `--network-ai` behavior remains unchanged.
+
+`.github/workflows/40kart-windows.yml` cross-compiles the Windows executable with
+LLVM/MinGW, verifies downloaded toolchain/dependency hashes, exports the pinned
+SVN assets, builds a branded NSIS installer, installs it on Windows, and repeats
+the network race before creating a GitHub prerelease. Packaging sources are in
+`tools/mod/windows/`. The GPL and asset/voice credits are included in the install.
+
+
 ## Command Deck interface
 
 The game is now **40-K(art)**, with an original gunmetal, brass and cyan skin,
@@ -30,6 +67,7 @@ Launch **40-K(art)** from the desktop application launcher, or run
 `./tools/mod/play.sh` to open the menu. **Race** opens faction selection and race
 setup. **Faction Circuit** opens the eight-world, three-lap championship after
 you pick a driver. **Split-screen** keeps local multiplayer available.
+**Network** opens LAN discovery, direct-address joining and internet accounts.
 
 Existing profiles receive the new skin and faction defaults once. Audio levels,
 voice settings, controls and progress are preserved. The SuperTuxKart executable
