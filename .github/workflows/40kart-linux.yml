@@ -36,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/cache@v5
+        id: compiler-cache
         with:
           path: .ccache-linux
           key: linux-alma8-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
@@ -53,7 +54,13 @@ jobs:
       - name: Install build tools inside container
         run: docker exec builder bash tools/mod/linux/install_build_deps.sh
       - name: Build network-capable game
+        id: compile
         run: docker exec builder bash tools/mod/linux/build.sh
+      - uses: actions/cache/save@v5
+        if: steps.compile.outcome == 'success' && steps.compiler-cache.outputs.cache-hit != 'true'
+        with:
+          path: .ccache-linux
+          key: linux-alma8-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
       - name: Fetch matching asset revision
         run: docker exec builder svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets /tmp/stk-assets
       - name: Create DEB and RPM

@@ -44,7 +44,7 @@ collect_notices(game/'source-and-licenses', args.assets)
 
 # Never ship a foreign libc, compiler runtime, GPU driver, or platform plugin stack.
 # Native platform libraries prevent private old libraries breaking newer Mesa/audio.
-NATIVE = re.compile(r'^(?:ld-linux|lib(?:c|m|dl|pthread|rt|resolv|util|anl|nss_[^.]+' 
+NATIVE = re.compile(r'^(?:ld-linux|lib(?:c|m|dl|pthread|rt|resolv|util|anl|nss_[^.]+'
     r'|thread_db|gcc_s|stdc\+\+|GL[^.]*|OpenGL|EGL|GLES[^.]*|glapi|vulkan|drm[^.]*|gbm'
     r'|X[^.]*|xcb[^.]*|wayland[^.]*|xkbcommon[^.]*|asound[^.]*|pulse[^.]*'
     r'|udev|dbus-1|glib-2\.0|gobject-2\.0|gio-2\.0|gmodule-2\.0|gthread-2\.0'
@@ -90,9 +90,31 @@ assert 'not found' not in ldd, ldd
 libraries = {}
 for name, path in re.findall(r'^\s*(\S+) => (/[\S]+) ', ldd, re.M):
     libraries[name] = Path(path).resolve()
+def needed(path):
+    dynamic = subprocess.check_output(['readelf', '-d', str(path)], text=True)
+    return re.findall(r'Shared library: \[(.+?)\]', dynamic)
+
+# Follow only dependencies of the application and its private libraries. Do not
+# bundle dependencies belonging solely to native system libraries/plugins.
+selected = set()
+pending = needed(args.binary)
+while pending:
+    name = pending.pop()
+    if name in selected:
+        continue
+    assert name in libraries, 'Unresolved dependency: ' + name
+    selected.add(name)
+    if not NATIVE.match(name):
+        pending.extend(needed(libraries[name]))
+libraries = {name:libraries[name] for name in selected}
 private = game/'lib'
 private.mkdir()
-native = set()
+# SDL/OpenAL can dlopen these platform backends without listing them in NEEDED.
+native = set(('libGL.so.1', 'libEGL.so.1', 'libX11.so.6', 'libXext.so.6',
+    'libXrandr.so.2', 'libXcursor.so.1', 'libXi.so.6', 'libXinerama.so.1',
+    'libXss.so.1', 'libXfixes.so.3', 'libXrender.so.1', 'libXxf86vm.so.1',
+    'libwayland-client.so.0', 'libwayland-cursor.so.0', 'libwayland-egl.so.1',
+    'libxkbcommon.so.0', 'libasound.so.2', 'libpulse.so.0', 'libudev.so.1', 'libdbus-1.so.3'))
 records = []
 for name, path in sorted(libraries.items()):
     if NATIVE.match(name):
@@ -142,8 +164,12 @@ for notice in DOCS:shutil.copy2(CODE/notice,doc/notice)
 deb_deps=', '.join(sorted({DEB[n] for n in native}|{'libgl1'}))
 rpm_deps=', '.join(sorted({n+'()(64bit)' for n in native}|{'glibc >= 2.28','libGL.so.1()(64bit)','/bin/sh'}))
 args.output.mkdir(parents=True,exist_ok=True)
-config=args.work.resolve()/'CPackConfig.cmake'
-config.write_text(f'''set(CPACK_PACKAGE_NAME "40kart")
+config_dir=args.work.resolve()/'configuration'
+config_dir.mkdir()
+config=config_dir/'CMakeLists.txt'
+config.write_text(f'''cmake_minimum_required(VERSION 3.12)
+project(FortyKartPackages NONE)
+set(CPACK_PACKAGE_NAME "40kart")
 set(CPACK_PACKAGE_VERSION "{args.version}")
 set(CPACK_PACKAGE_VENDOR "sthuizen / 40-K(art)")
 set(CPACK_PACKAGE_CONTACT "https://github.com/sthuizen/40kart/issues")
@@ -166,7 +192,12 @@ set(CPACK_RPM_PACKAGE_AUTOREQPROV "no")
 set(CPACK_RPM_SPEC_MORE_DEFINE "%global _build_id_links none")
 set(CPACK_RPM_FILE_NAME "40kart-{args.version}-1.{arch}.rpm")
 set(CPACK_RPM_COMPRESSION_TYPE "xz")
+set(CPACK_RESOURCE_FILE_LICENSE "{CODE / 'COPYING'}")
+set(CPACK_THREADS 4)
+include(CPack)
 ''')
-subprocess.run(['cpack','--config',str(config),'-G','DEB;RPM'],check=True)
+config_build=args.work.resolve()/'cpack-build'
+subprocess.run(['cmake','-S',str(config_dir),'-B',str(config_build)],check=True)
+subprocess.run(['cpack','--config',str(config_build/'CPackConfig.cmake'),'-G','DEB;RPM'],check=True)
 shutil.rmtree(args.output/'_CPackPackages', ignore_errors=True)
 print('Built DEB and RPM:',arch,'native platform libraries:',','.join(sorted(native)))
