@@ -403,13 +403,8 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     }
     else if (selection == "online")
     {
-        if(UserConfigParams::m_internet_status!=RequestManager::IPERM_ALLOWED)
-        {
-            new MessageDialog(_("You can not play online without internet access. "
-                                "If you want to play online, go in the options menu, "
-                                "and check \"Connect to the Internet\"."));
-            return;
-        }
+        // LAN and direct-address games also work with internet access disabled.
+        // The online screen checks permission before using internet services.
         OnlineScreen::getInstance()->push();
     }
     else if (selection == "addons")

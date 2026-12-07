@@ -69,6 +69,7 @@
 #include "tracks/track.hpp"
 #include "tracks/track_manager.hpp"
 #include "utils/log.hpp"
+#include "utils/command_line.hpp"
 #include "utils/string_utils.hpp"
 #include "utils/translation.hpp"
 
@@ -412,7 +413,10 @@ void ClientLobby::update(int ticks)
     {
         NetworkConfig::get()->clearServerCapabilities();
         std::string ua = StringUtils::getUserAgentString();
-        if (NetworkConfig::get()->isNetworkAIInstance())
+        // Audit clients drive automatically but occupy ordinary player slots.
+        // This prevents the server ending an all-AI test race immediately.
+        if (NetworkConfig::get()->isNetworkAIInstance() &&
+            !CommandLine::has("--network-client-audit"))
             ua = "AI";
         NetworkString* ns = getNetworkString(m_type);
         ns->addUInt8(LE_CONNECTION_REQUESTED)

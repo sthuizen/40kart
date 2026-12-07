@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <stkgui>
     <div x="0" y="1%" width="100%" height="98%" layout="vertical-row" >
-        <header text_align="center" height="8%" width="80%" align="center" text="Online"/>
+        <header text_align="center" height="8%" width="80%" align="center" text="Vox Network"/>
 
         <spacer height="2%" width="10"/>
 

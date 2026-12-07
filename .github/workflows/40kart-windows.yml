@@ -1,0 +1,89 @@
+name: 40Kart Windows installer
+on:
+  push:
+    branches: [mod/ultramarine-trike]
+    paths:
+      - '.github/workflows/40kart-windows.yml'
+      - 'tools/mod/windows/**'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub prerelease tag
+        required: true
+        default: 40kart-network-test-v0.1.0
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install packaging tools
+        run: sudo apt-get update -qq && sudo apt-get install -y ninja-build nsis subversion python3-pil
+      - name: Download Windows build dependencies
+        run: |
+          curl --fail --location --retry 3 -o dependencies.zip https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-x86_64.zip
+          echo "f7edd77761130019d113c829492af23a63140d71f9944a7758f8515a4ca05b2b  dependencies.zip" | sha256sum -c -
+          unzip -q dependencies.zip
+          curl --fail --location --retry 3 -o llvm.tar.xz https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64.tar.xz
+          echo "a1f7968b48ba8d949194d6dee6c76f3cd0f61cba91658599af2c2c834a55ab87  llvm.tar.xz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/llvm-mingw"
+          tar -xf llvm.tar.xz --strip-components=1 -C "$RUNNER_TEMP/llvm-mingw"
+      - name: Configure network-capable Windows client
+        run: |
+          cmake -S . -B build/windows -G Ninja \
+            -DLLVM_ARCH=x86_64 -DLLVM_PREFIX="$RUNNER_TEMP/llvm-mingw" \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/Toolchain-llvm-mingw.cmake \
+            -DCHECK_ASSETS=OFF -DSERVER_ONLY=OFF -DBUILD_RECORDER=OFF \
+            -DUSE_DIRECTX=ON -DCMAKE_EXE_LINKER_FLAGS=-static
+      - name: Compile
+        run: cmake --build build/windows --parallel 4
+      - name: Fetch matching base assets
+        run: svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets "$RUNNER_TEMP/stk-assets"
+      - name: Assemble complete game
+        env:
+          STAGE: ${{ runner.temp }}/40Kart
+        run: python3 tools/mod/windows/stage.py --assets "$RUNNER_TEMP/stk-assets" --bin build/windows/bin --output "$STAGE"
+      - name: Build installer and checksum
+        run: |
+          mkdir -p dist
+          makensis -DSTAGE="$RUNNER_TEMP/40Kart" -DOUTPUT="$GITHUB_WORKSPACE/dist/40Kart-network-test-windows-x64.exe" tools/mod/windows/40kart.nsi
+          cd dist
+          sha256sum *.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: 40Kart-windows-installer
+          path: dist/*
+          compression-level: 0
+  test-and-release:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: 40Kart-windows-installer
+          path: dist
+      - name: Verify and install
+        shell: pwsh
+        run: |
+          $expected = ((Get-Content dist/SHA256SUMS.txt) -split ' ')[0]
+          if ((Get-FileHash dist/40Kart-network-test-windows-x64.exe).Hash.ToLower() -ne $expected) { throw 'Checksum mismatch' }
+          $install = Start-Process -FilePath dist/40Kart-network-test-windows-x64.exe -ArgumentList '/S', '/D=C:\40KartTest' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          if (!(Test-Path C:\40KartTest\data\warhammer\roster.xml)) { throw 'Missing roster' }
+          if (!(Test-Path C:\40KartTest\data\tracks\macragge_outpost\track.xml)) { throw 'Missing faction track' }
+          if (!(Get-NetFirewallRule -DisplayName '40Kart LAN' -ErrorAction SilentlyContinue)) { throw 'Missing private LAN firewall rule' }
+      - name: Test Windows networking with real clients
+        run: python tools/mod/check_network.py --exe C:\40KartTest\supertuxkart.exe --work C:\40KartNetworkTest --timeout 360
+      - name: Publish GitHub prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || '40kart-network-test-v0.1.0' }}
+        run: |
+          gh release create "$RELEASE_TAG" dist/*.exe dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --prerelease --title "40-K(art) - Windows network test" \
+            --notes-file tools/mod/windows/RELEASE.md

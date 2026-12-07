@@ -14,7 +14,7 @@ WORK = CODE.parent
 SKIN = CODE / "data/skins/40kart"
 PAGES = {"menu":"main_menu.stkgui", "roster":"karts.stkgui", "setup":"race_setup.stkgui",
          "circuit":"gp_info.stkgui", "tracks":"tracks_and_gp.stkgui", "multiplayer":"karts.stkgui",
-         "audio":"options/options_audio.stkgui", "interface":"options/options_ui.stkgui",
+         "network":"online/online.stkgui", "audio":"options/options_audio.stkgui", "interface":"options/options_ui.stkgui",
          "help":"help/help1.stkgui", "weapons":"help/help3.stkgui", "credits":"credits.stkgui",
          "hud":"race", "pause":"race", "results":"race_result.stkgui"}
 

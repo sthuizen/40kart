@@ -1,0 +1,32 @@
+"""Assemble a standalone Windows build with the exact base/mod asset set."""
+import argparse
+from pathlib import Path
+import shutil
+
+CODE = Path(__file__).resolve().parents[3]
+parser = argparse.ArgumentParser()
+parser.add_argument('--assets', required=True, type=Path)
+parser.add_argument('--bin', required=True, type=Path)
+parser.add_argument('--output', required=True, type=Path)
+args = parser.parse_args()
+if args.output.exists():
+    raise SystemExit('Use a fresh staging directory')
+shutil.copytree(args.bin, args.output, ignore=shutil.ignore_patterns('*.pdb', '*.debug', '*.a'))
+shutil.copytree(args.assets, args.output / 'data', ignore=shutil.ignore_patterns('.svn', '.git'))
+shutil.copytree(CODE / 'data', args.output / 'data', dirs_exist_ok=True)
+shutil.copy2(CODE / 'COPYING', args.output / 'COPYING')
+shutil.copy2(CODE / 'tools/mod/windows/40kart.ico', args.output / '40kart.ico')
+shutil.copy2(CODE / 'tools/mod/windows/RELEASE.md', args.output / 'NETWORK-TEST.md')
+licenses = args.output / 'source-and-licenses'
+licenses.mkdir()
+shutil.copy2(CODE / 'mods/README.md', licenses / 'MOD-README.md')
+(licenses / 'SOURCE.txt').write_text(
+    '40-K(art) source: https://github.com/sthuizen/stk-code\n'
+    'The release tag identifies the exact corresponding source.\n'
+    'Base assets: SVN revision 18627, https://svn.code.sf.net/p/supertuxkart/code/stk-assets\n'
+    'Asset and voice credits/licenses are retained alongside their files in data/.\n')
+for dll in args.output.glob('*.dll'):
+    assert dll.stat().st_size > 0
+assert (args.output / 'supertuxkart.exe').is_file()
+assert (args.output / 'data/supertuxkart.git').is_file()
+print('Standalone game assembled:', args.output)
