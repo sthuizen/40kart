@@ -39,8 +39,8 @@ jobs:
         id: compiler-cache
         with:
           path: .ccache-linux
-          key: linux-alma8-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
-          restore-keys: linux-alma8-${{ matrix.arch }}-
+          key: linux-alma8-v2-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
+          restore-keys: linux-alma8-v2-${{ matrix.arch }}-
       - name: Start isolated baseline build container
         env:
           PACKAGE_VERSION: ${{ inputs.version }}
@@ -60,7 +60,7 @@ jobs:
         if: steps.compile.outcome == 'success' && steps.compiler-cache.outputs.cache-hit != 'true'
         with:
           path: .ccache-linux
-          key: linux-alma8-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
+          key: linux-alma8-v2-${{ matrix.arch }}-${{ hashFiles('src/**', 'lib/**', 'cmake/**', 'CMakeLists.txt') }}
       - name: Fetch matching asset revision
         run: docker exec builder svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets /tmp/stk-assets
       - name: Create DEB and RPM
