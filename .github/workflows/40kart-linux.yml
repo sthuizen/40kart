@@ -52,6 +52,7 @@ jobs:
             -e PACKAGE_VERSION="$PACKAGE_VERSION" -e CODE_REVISION="$GITHUB_SHA" \
             almalinux:8 sleep infinity
       - name: Install build tools inside container
+        timeout-minutes: 10
         run: docker exec builder bash tools/mod/linux/install_build_deps.sh
       - name: Build network-capable game
         id: compile
