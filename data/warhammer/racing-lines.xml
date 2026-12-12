@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inclusive graph node ranges in file order. Speeds are in m/s.
+     The controller aims for the road centre, releases drift and coasts
+     or brakes above the target. Unlisted sections retain normal tactics. -->
+<racing-lines>
+  <ork_scrapyard nodes="149">
+    <forward>
+      <bend first="2" last="8" speed="21"/>
+      <bend first="20" last="27" speed="18"/>
+      <bend first="32" last="44" speed="21"/>
+      <bend first="48" last="57" speed="19"/>
+      <bend first="83" last="96" speed="17"/>
+      <bend first="137" last="146" speed="21"/>
+    </forward>
+    <reverse>
+      <bend first="2" last="9" speed="20"/>
+      <bend first="20" last="28" speed="19"/>
+      <bend first="32" last="46" speed="16"/>
+      <bend first="48" last="61" speed="18"/>
+      <bend first="82" last="92" speed="17"/>
+      <bend first="119" last="126" speed="20"/>
+      <bend first="136" last="147" speed="19"/>
+    </reverse>
+  </ork_scrapyard>
+</racing-lines>

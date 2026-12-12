@@ -62,3 +62,42 @@ parameters. The script checks the grid, finishing positions, timing bounds and
 per-driver changes against [roster.xml](../data/warhammer/roster.xml).
 The network check runs a classic server, a preview client and a classic
 client through one local Macragge race.
+
+## Da Scrap Speedway
+
+On marked bends the AI now aims for the centre of the road, releases drift
+and eases off the throttle before braking. The two directions have their
+own [racing lines](../data/warhammer/racing-lines.xml). The changes apply
+to AI drivers in both handling modes. Players still choose their own line.
+The road, collision surfaces, pickups, checkpoints and lap rules are unchanged.
+
+A second recovery check watches for a kart bouncing against scenery. It
+requests a normal rescue if an active AI racer spends six seconds within
+four metres of the same position. It measures movement in the world so a
+missed checkpoint alone cannot trigger a rescue. This applies across tracks.
+
+### Repeating the tests
+
+From the checkout root, run
+
+```bash
+python tools/mod/check_faction_tracks.py --only ork_scrapyard
+python tools/mod/benchmark_factions.py --track ork_scrapyard --direction both \
+    --repeats 2 --output ../speedway-results.csv --traces ../speedway-events.csv
+python tools/mod/check_network.py --track ork_scrapyard
+```
+
+The benchmark runs 64 one-lap races with eight karts each. The results
+file contains one row per finish. The trace file contains one row per
+counted rescue with the simulation tick, speed, distance along the route
+and world coordinates. Use X and Z to map incidents. Distance alone can
+point to a different stretch of road when the kart has fallen from a bridge.
+Omit `--track` and `--repeats` to run all eight tracks once per grid rotation
+and direction. Randomised race events can cause different results on reruns.
+
+To tune another section, identify the graph nodes in the course's
+`quads.xml` and `graph.xml`. Set the expected node count and specify
+inclusive, non-overlapping ranges in ascending node order under each
+direction. Speeds are in metres per second. The loader ignores invalid
+ranges and skips a course if its node count changes. Untuned sections
+continue to use the normal AI racing line.

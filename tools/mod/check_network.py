@@ -1,7 +1,7 @@
 """Run a LAN server and two real ENet clients through a complete faction race.
 
 Uses fresh local profiles and a filtered view of the installed assets to make
-Macragge the only race choice. No accounts, public services or user saves used.
+the requested circuit the only race choice. No accounts, public services or user saves used.
 Works with both the Linux workspace and the installed Windows package.
 """
 import argparse
@@ -19,6 +19,7 @@ parser.add_argument('--exe', type=Path, default=CODE / 'build/mod/bin/supertuxka
 parser.add_argument('--game-dir', type=Path, help='Installed game root when --exe is a launcher wrapper')
 parser.add_argument('--work', type=Path, default=CODE.parent / '.local/network-test')
 parser.add_argument('--timeout', type=int, default=360)
+parser.add_argument('--track', default='macragge_outpost')
 args = parser.parse_args()
 exe = args.exe.resolve()
 work = args.work.resolve()
@@ -40,7 +41,10 @@ def link(source, target):
 
 
 # Override only the track discovery list, keeping all actual meshes/textures intact.
-fixture = work / 'fixture'
+circuit = ET.parse(data / 'grandprix/5_warhammer_circuit.grandprix').getroot()
+if args.track not in {t.get('id') for t in circuit}:
+    parser.error('choose a track from the Faction Circuit')
+fixture = work / ('fixture-' + args.track)
 for source, name in ((data, 'data'), (assets, 'assets')):
     if source is None:
         continue
@@ -51,8 +55,8 @@ for source, name in ((data, 'data'), (assets, 'assets')):
             link(entry, dest / entry.name)
 trackdir = fixture / 'data/tracks'
 trackdir.mkdir(exist_ok=True)
-assert (data / 'tracks/macragge_outpost/track.xml').is_file()
-link(data / 'tracks/macragge_outpost', trackdir / 'macragge_outpost')
+assert (data / 'tracks' / args.track / 'track.xml').is_file()
+link(data / 'tracks' / args.track, trackdir / args.track)
 roster = ET.parse(data / 'warhammer/roster.xml').getroot()
 allowed = {node.get('id') for node in roster}
 assert {n.get('name') for n in ET.parse(data / 'official_karts.xml').getroot()} == allowed
@@ -114,9 +118,9 @@ try:
             assert 'The game is considered finished.' in logs[0]
             assert all('Player configuration ready.' in t for t in logs)
             assert sum('has finished loading world' in line for line in logs[0].splitlines()) >= 2
-            assert all('macragge_outpost' in t for t in logs)
+            assert all(args.track in t for t in logs)
             assert not any('[fatal' in t.lower() or 'incompatible karts / tracks' in t for t in logs)
-            print('PASS: LAN server + two independent clients completed a synchronized Macragge race; eight-faction roster agreed.', flush=True)
+            print(f'PASS: LAN server and two clients finished {args.track} with the eight-faction roster.', flush=True)
             break
         time.sleep(1)
     else:

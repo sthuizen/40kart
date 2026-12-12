@@ -40,6 +40,9 @@ private:
     /** The length of the first loop. */
     float m_lap_length;
 
+    // Positive entries identify bends with a local AI driving line.
+    std::vector<float> m_bend_speeds;
+
     /** Stores the filename - just used for error messages. */
     std::string m_quad_filename;
 
@@ -79,6 +82,11 @@ public:
                const std::string &graph_file_name, const bool reverse);
     // ------------------------------------------------------------------------
     virtual ~DriveGraph() {}
+    void loadRacingLines(const std::string& track_id);
+    float getBendSpeed(unsigned int node) const
+    {
+        return node < m_bend_speeds.size() ? m_bend_speeds[node] : 0.0f;
+    }
     // ------------------------------------------------------------------------
     void getSuccessors(int node_number, std::vector<unsigned int>& succ,
                        bool for_ai=false) const;

@@ -810,6 +810,8 @@ void Track::loadDriveGraph(unsigned int mode_id, const bool reverse)
     // setGraph is done in DriveGraph constructor
     assert(DriveGraph::get());
     DriveGraph::get()->setupPaths();
+    if (mode_id == 0)
+        DriveGraph::get()->loadRacingLines(m_ident);
 #ifdef DEBUG
     for(unsigned int i=0; i<DriveGraph::get()->getNumNodes(); i++)
     {

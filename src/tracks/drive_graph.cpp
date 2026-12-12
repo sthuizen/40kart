@@ -19,6 +19,9 @@
 #include "tracks/drive_graph.hpp"
 
 #include "config/user_config.hpp"
+#include <memory>
+#include <algorithm>
+#include <cmath>
 #include "io/file_manager.hpp"
 #include "io/xml_node.hpp"
 #include "main_loop.hpp"
@@ -46,6 +49,44 @@ DriveGraph::DriveGraph(const std::string &quad_file_name,
     Graph::setGraph(this);
     load(quad_file_name, graph_file_name);
 }   // DriveGraph
+
+// ----------------------------------------------------------------------------
+void DriveGraph::loadRacingLines(const std::string& track_id)
+{
+    const std::string file = file_manager->getAsset("warhammer/racing-lines.xml");
+    if (file.empty()) return;
+    std::unique_ptr<XMLNode> root(file_manager->createXMLTree(file));
+    const XMLNode* track = root ? root->getNode(track_id) : nullptr;
+    if (!track) return;
+    const XMLNode* direction = track->getNode(m_reverse ? "reverse" : "forward");
+    if (!direction) return;
+
+    unsigned count = 0;
+    if (!track->get("nodes", &count) || count != getNumNodes())
+    {
+        Log::warn("DriveGraph", "Ignoring outdated racing lines for %s", track_id.c_str());
+        return;
+    }
+    m_bend_speeds.assign(count, 0.0f);
+    unsigned marked = 0;
+    for (unsigned i = 0; i < direction->getNumNodes(); ++i)
+    {
+        const XMLNode* bend = direction->getNode(i);
+        unsigned first, last;
+        float speed;
+        if (bend->getName() != "bend" || !bend->get("first", &first) ||
+            !bend->get("last", &last) || !bend->get("speed", &speed) ||
+            first > last || last >= count || !std::isfinite(speed) || speed < 5.0f)
+        {
+            Log::warn("DriveGraph", "Ignoring invalid bend %u for %s", i, track_id.c_str());
+            continue;
+        }
+        std::fill(m_bend_speeds.begin() + first, m_bend_speeds.begin() + last + 1, speed);
+        ++marked;
+    }
+    Log::verbose("RacingLines", "%s %s bends=%u", track_id.c_str(),
+                 direction->getName().c_str(), marked);
+}
 
 // ----------------------------------------------------------------------------
 void DriveGraph::addSuccessor(unsigned int from, unsigned int to)

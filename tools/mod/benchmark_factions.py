@@ -18,14 +18,19 @@ TRACKS = [t.attrib['id'] for t in ET.parse(
     ROOT / 'data/grandprix/5_warhammer_circuit.grandprix').getroot()]
 
 
+LINES = ET.parse(ROOT / 'data/warhammer/racing-lines.xml').getroot()
+
+
 def race(task):
-    track, rotation, mode, difficulty, laps = task
+    track, direction, rotation, seed, mode, difficulty, laps = task
     grid = IDS[rotation:] + IDS[:rotation]
     command = [str(ROOT / 'tools/mod/play.sh'), '--no-graphics', '--no-sound',
                '--race-now', '--log=0', '--log=nocolor', '--numkarts=8',
-               '--seed=' + str(17 + rotation), '--difficulty=' + str(difficulty),
+               '--seed=' + str(seed), '--difficulty=' + str(difficulty),
                '--profile-laps=' + str(laps), '--track=' + track,
                '--kart=' + grid[-1], '--ai=' + ','.join(grid[:-1])]
+    if direction == 'reverse':
+        command.append('--reverse')
     with tempfile.TemporaryDirectory() as home:
         env = dict(os.environ, STK_CONFIG_HOME=home, STK_DATA_HOME=home + '/data',
                    SDL_VIDEODRIVER='offscreen', FORTYKART_HANDLING=mode)
@@ -34,8 +39,16 @@ def race(task):
     log = re.sub(r'\x1b\[[0-9;]*m', '', proc.stdout)
     if proc.returncode or '[fatal' in log or '[error' in log:
         raise RuntimeError((task, log[-3000:], [l for l in log.splitlines() if '[error' in l]))
+    bends = LINES.findall(f'{track}/{direction}/bend')
+    if bends and f'RacingLines: {track} {direction} bends={len(bends)}' not in log:
+        raise ValueError((task, 'Missing or incomplete racing line'))
     stats = {}
+    traces = []
     for line in log.splitlines():
+        if 'RescueTrace: ' in line:
+            name, *values = line.partition('RescueTrace: ')[2].split()
+            traces.append(dict(track=track, direction=direction, seed=seed, mode=mode,
+                               kart=name, **dict(item.split('=') for item in values)))
         if 'Handling: ' in line:
             name, *values = line.partition('Handling: ')[2].split()
             stats[name] = {k: float(v) for k, v in (item.split('=') for item in values)}
@@ -48,14 +61,16 @@ def race(task):
         if (grid[int(start)-1] != name or not 0 < float(time) < 3600 or
                 any(not 0 <= float(fields[i]) <= float(time) for i in [8, 11])):
             raise ValueError((task, line))
-        rows.append(dict(track=track, seed=17+rotation, mode=mode,
+        rows.append(dict(track=track, direction=direction, seed=seed, mode=mode,
                          difficulty=difficulty, laps=laps, kart=name,
                          start=int(start), finish=int(finish), seconds=float(time),
                          rescues=int(fields[9]), **stats[name]))
     if sorted(r['kart'] for r in rows) != sorted(IDS) or sorted(
             r['finish'] for r in rows) != list(range(1, 9)):
         raise ValueError((task, rows, log[-2000:]))
-    return rows
+    if sum(r['rescues'] for r in rows) != len(traces):
+        raise ValueError((task, 'Incomplete rescue log'))
+    return rows, traces
 
 
 def main():
@@ -66,12 +81,24 @@ def main():
     parser.add_argument('--laps', type=int, choices=range(1, 10), default=1)
     parser.add_argument('--track', choices=TRACKS)
     parser.add_argument('--output', type=Path, default=Path('balance.csv'))
+    parser.add_argument('--direction', choices=['forward', 'reverse', 'both'], default='forward')
+    parser.add_argument('--repeats', type=int, default=1)
+    parser.add_argument('--traces', type=Path, help='Optional CSV of rescue locations')
     args = parser.parse_args()
+    if args.jobs < 1 or args.repeats < 1:
+        parser.error('jobs and repeats must be positive')
+    if args.traces and args.traces.resolve() == args.output.resolve():
+        parser.error('use separate paths for results and traces')
+    directions = ['forward', 'reverse'] if args.direction == 'both' else [args.direction]
     tracks = [args.track] if args.track else TRACKS
-    tasks = [(track, i, mode, args.difficulty, args.laps) for track in tracks
+    tasks = [(track, direction, i, 17 + rep*8 + i, mode, args.difficulty, args.laps)
+             for track in tracks for direction in directions for rep in range(args.repeats)
              for i in range(args.rotations) for mode in ('classic', 'faction')]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        rows = [row for group in pool.map(race, tasks) for row in group]
+        rows, traces = [], []
+        for group, events in pool.map(race, tasks):
+            rows.extend(group)
+            traces.extend(events)
     for kart in ROSTER:
         samples = [r for r in rows if r['kart'] == kart.get('id')]
         # Compare the actual per-kart physics, including the two drift levels.
@@ -97,6 +124,12 @@ def main():
         def average(mode):
             return statistics.mean(r['finish'] for r in samples if r['mode'] == mode)
         print(f"{kart.get('id'):22}  {average('classic'):.2f} -> {average('faction'):.2f}")
+    if args.traces:
+        with args.traces.open('w', newline='') as out:
+            fields = 'track direction seed mode kart distance speed x y z tick'.split()
+            writer = csv.DictWriter(out, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(traces)
     with args.output.open('w', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=rows[0])
         writer.writeheader()

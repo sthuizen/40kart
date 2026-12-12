@@ -158,6 +158,11 @@ private:
     float m_time_since_last_shot;
 
     float m_time_since_stuck;
+    Vec3  m_progress_origin;
+    float m_progress_elapsed;
+
+    /** Optional target speed in m/s for a marked bend, zero elsewhere. */
+    float m_bend_speed;
 
     /** Direction of crash: -1 = left, 1 = right, 0 = no crash. */
     int m_start_kart_crash_direction;

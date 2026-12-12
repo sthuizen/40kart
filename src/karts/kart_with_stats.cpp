@@ -101,6 +101,11 @@ void KartWithStats::setKartAnimation(AbstractKartAnimation *ka)
     else if(ka && ka->getName()=="RescueAnimation")
     {
         m_rescue_count ++;
+        if (const auto* world = dynamic_cast<LinearWorld*>(World::getWorld()))
+            Log::verbose("RescueTrace", "%s distance=%.2f speed=%.2f "
+                "x=%.2f y=%.2f z=%.2f tick=%d", getIdent().c_str(),
+                world->getDistanceDownTrackForKart(getWorldKartId(), false),
+                getSpeed(), getXYZ().x(), getXYZ().y(), getXYZ().z(), world->getTicksSinceStart());
     }
 }   // setKartAnimation
 

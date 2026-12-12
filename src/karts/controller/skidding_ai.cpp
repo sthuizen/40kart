@@ -165,6 +165,9 @@ void SkiddingAI::reset()
     m_start_kart_crash_direction = 0;
     m_start_delay                = -1;
     m_time_since_stuck           = 0.0f;
+    m_progress_elapsed           = 0.0f;
+    m_progress_origin            = Vec3(0, 0, 0);
+    m_bend_speed                 = 0.0f;
     m_kart_ahead                 = NULL;
     m_distance_ahead             = 0.0f;
     m_distance_leader            = 999.9f;
@@ -242,7 +245,11 @@ void SkiddingAI::update(int ticks)
 
     // Don't do anything if there is currently a kart animations shown.
     if(m_kart->getKartAnimation())
+    {
+        m_progress_elapsed = 0.0f;
+        m_time_since_stuck = 0.0f;
         return;
+    }
 
     if (m_superpower == RaceManager::SUPERPOWER_NOLOK_BOSS)
     {
@@ -345,8 +352,20 @@ void SkiddingAI::update(int ticks)
     determineTrackDirection();
 
     /*Response handling functions*/
+    m_bend_speed = DriveGraph::get()->getBendSpeed(m_track_node);
     handleAccelerationAndBraking(ticks);
     handleSteering(dt);
+    // Coast for the last 1 m/s to avoid alternating throttle and brake.
+    if (m_bend_speed > 0.0f)
+    {
+        m_controls->setNitro(false);
+        if (m_kart->getSpeed() > m_bend_speed)
+        {
+            m_controls->setAccel(0.0f);
+            if (m_kart->getSpeed() > m_bend_speed + 1.0f)
+                m_controls->setBrake(true);
+        }
+    }
     handleRescue(dt);
 
     // Make sure that not all AI karts use the zipper at the same
@@ -369,6 +388,27 @@ void SkiddingAI::update(int ticks)
  */
 void SkiddingAI::handleSteering(float dt)
 {
+    // On exposed bends, follow the chosen successor instead of aiming
+    // across the inside of the corner or swerving towards a pickup.
+    if (m_bend_speed > 0.0f)
+    {
+        const DriveGraph* graph = DriveGraph::get();
+        m_start_kart_crash_direction = 0;
+        m_item_to_collect = nullptr;
+        int next = m_next_node_index[m_track_node];
+        if (next >= 0)
+        {
+            // Avoid steering at a point immediately under the front wheels.
+            if ((graph->getNode(next)->getCenter() - m_kart->getXYZ()).length() < 8.0f
+                && m_next_node_index[next] >= 0)
+                next = m_next_node_index[next];
+            Vec3 aim = graph->getNode(next)->getCenter();
+            handleItems(dt, &aim, next, computeSkill(ITEM_SKILL));
+            setSteering(steerToPoint(aim), dt);
+            return;
+        }
+    }
+
     // Special behaviour if we have a bomb attached: try to hit the kart ahead
     // of us.
     if(m_ai_properties->m_handle_bomb &&
@@ -2166,25 +2206,39 @@ void SkiddingAI::handleRaceStart()
 
 void SkiddingAI::handleRescue(const float dt)
 {
-    // check if kart is stuck
-    if(m_kart->getSpeed()<2.0f && !m_kart->getKartAnimation() &&
-        !m_world->isStartPhase() && m_start_delay == 0)
+    if (m_start_delay > 0 || m_world->isStartPhase() ||
+        m_kart->getKartAnimation() || m_kart->hasFinishedRace() ||
+        m_kart->isEliminated())
     {
-        m_time_since_stuck += dt;
-        if(m_time_since_stuck > 2.0f)
-        {
-            // For network AI controller
-            if (m_enabled_network_ai)
-                m_controls->setRescue(true);
-            else
-                RescueAnimation::create(m_kart);
-            m_time_since_stuck=0.0f;
-        }   // m_time_since_stuck > 2.0f
-    }
-    else
-    {
+        m_progress_elapsed = 0.0f;
         m_time_since_stuck = 0.0f;
+        return;
     }
+
+    // Bouncing against scenery can briefly lift the speed above 2 m/s.
+    // Measure physical displacement, since lap progress can freeze after a
+    // missed checkline even while a kart is driving around the circuit.
+    const Vec3& position = m_kart->getXYZ();
+    if (m_progress_elapsed == 0.0f || position.distance2(m_progress_origin) >= 16.0f)
+    {
+        m_progress_origin = position;
+        m_progress_elapsed = 0.0f;
+    }
+    m_progress_elapsed += dt;
+    m_time_since_stuck = m_kart->getSpeed() < 2.0f ? m_time_since_stuck + dt : 0.0f;
+    if (m_time_since_stuck <= 2.0f && m_progress_elapsed < 6.0f)
+        return;
+
+    if (m_progress_elapsed >= 6.0f)
+        Log::verbose("AIProgress", "%s node=%d displacement=%.2f speed=%.2f",
+                     m_kart->getIdent().c_str(), m_track_node,
+                     position.distance(m_progress_origin), m_kart->getSpeed());
+    if (m_enabled_network_ai)
+        m_controls->setRescue(true);
+    else
+        RescueAnimation::create(m_kart);
+    m_progress_elapsed = 0.0f;
+    m_time_since_stuck = 0.0f;
 }   // handleRescue
 
 //-----------------------------------------------------------------------------
@@ -2898,6 +2952,9 @@ void SkiddingAI::handleCurve()
  */
 bool SkiddingAI::canSkid(float steer_fraction)
 {
+    if (m_bend_speed > 0.0f)
+        return false;
+
     if(fabsf(steer_fraction)>1.5f)
     {
         // If the kart has to do a sharp turn, but is already skidding, find
