@@ -1,4 +1,36 @@
-# Changelog
+# 40-K(art) changelog
+
+## 12 December 2026 · Source preview
+
+### Racing
+
+- Pick **Training Cup** to try Macragge Motor Pool, Spiritstone Gardens and
+  Tombworld Wake-up Call in three laps total. The eight-track Faction Circuit
+  keeps its full race distances.
+- Enable [faction handling](mods/FACTION_PREVIEW.md) for eight driver traits.
+  Classic handling remains the default and applies to network races.
+- AI drivers take a safer line through exposed bends on Da Scrap Speedway in
+  both directions. A separate recovery check helps drivers trapped against
+  scenery on any track. [Results and limitations](docs/benchmarks/README.md).
+
+### Interface and compatibility
+
+- Updated the game name in prompts, help, online screens, diagnostic messages,
+  translation catalogs and platform labels. The base track now displays as
+  **40-K(art) Enterprise**. Its internal ID stays the same.
+- Preserved original contributor credits, licences, network identifiers and
+  save paths. The preview launcher keeps its own local profile.
+- Added a quit-dialog check to the interface tests. The Linux build passed
+  the interface asset checks, English and French quit-dialog checks, a
+  four-race Speedway smoke test and a two-client LAN race on Macragge.
+  All 65 translation catalogs compiled. Other platforms were not built for
+  this update.
+
+The existing download packages are unchanged. See the
+[project and upstream credits](THIRD_PARTY_NOTICES.md#december-2026-preview).
+
+## Upstream history
+
 This file documents notable changes to SuperTuxKart across versions since its inception.
 
 It should be kept in mind that some versions have a less complete changelog than others, and that this changelog does not list the details of the many small bugfixes and improvements which together make a significant part of the progress between releases.

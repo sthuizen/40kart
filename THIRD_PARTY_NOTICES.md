@@ -23,6 +23,29 @@ license is not a blanket licence for exported art. Blender, Inkscape, FFmpeg,
 Python and other locally installed tools retain their own terms; their
 executables are not included merely because this project uses them to author assets.
 
+## December 2026 preview
+
+The 40-K(art) project is maintained by [sthuizen](https://github.com/sthuizen).
+The faction tuning, Training Cup, Speedway driving guidance, benchmark tooling
+and game-name edits were developed with assistance from OpenAI Codex.
+These changes belong to this fork. The original contributors listed in
+[data/CREDITS](data/CREDITS) created the underlying game and its systems.
+
+- **Driving and map data.** The [Speedway comparison](docs/benchmarks/README.md)
+  uses road geometry from Old Mine by Ivar ten Cate, Marianne Gagnon and
+  Jean-Manuel Clémençon. The plotted rescue positions come from simulated
+  races in this fork. The table below credits all three Training Cup courses.
+- **Translations.** The [catalogs](data/po) retain the upstream translators'
+  work, language-team records and translator credits. The project changed
+  game names and related labels. Those edits have not received a full
+  linguistic review by each translation team.
+- **Track names.** The base track displayed as 40-K(art) Enterprise retains
+  the original STK Enterprise assets and credits. Greater Good Spaceport is
+  a separate adaptation of that track.
+
+The preview adds no new voice recordings. The [source inventory](licenses/provenance.json)
+and the permission limitations below still apply.
+
 ## Track adaptations
 
 | 40-K(art) track | STK base track | Principal upstream credit from retained notices |

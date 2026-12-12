@@ -1,6 +1,6 @@
 # Faction handling preview
 
-Open **40-K(art) Faction Preview** from the Linux application menu. Pick
+After [local setup](#local-setup), open **40-K(art) Faction Preview** from the Linux application menu. Pick
 **Training Cup**, highlight a driver to see their trait, then confirm the
 selection. Start with seven opponents to practise drafting, or set AI karts
 to zero for solo practice. The cup uses one lap each of Macragge Motor Pool,
@@ -75,6 +75,8 @@ A second recovery check watches for a kart bouncing against scenery. It
 requests a normal rescue if an active AI racer spends six seconds within
 four metres of the same position. It measures movement in the world so a
 missed checkpoint alone cannot trigger a rescue. This applies across tracks.
+
+[See the rescue map, paired results and limitations](../docs/benchmarks/README.md).
 
 ### Repeating the tests
 

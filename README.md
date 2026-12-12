@@ -17,22 +17,30 @@ Limited and their respective rights holders.
 
 ![40-K(art) main menu](mods/previews/interface/menu.png)
 
-## Faction handling preview
+## What's new in the source build
 
-On Linux, launch **40-K(art) Faction Preview** or run
-`./tools/mod/play.sh --faction`. Pick **Training Cup** for three one-lap races.
-For the standard handling classes use `./tools/mod/play.sh --classic`.
-The two launch modes keep separate local settings and records. Network races
-always use classic handling. The preview is local to this development branch.
-The published installers below predate these changes.
+Try **Training Cup** for three one-lap races. Draft behind a rival as the
+Ultramarine, then swap to the Eldar and see how early you can charge a drift.
+The selection screen shows each driver's trait.
 
-[Driving guide and balance checks](mods/FACTION_PREVIEW.md)
+On Linux, [build the preview](mods/FACTION_PREVIEW.md#local-setup) and run
+`./tools/mod/play.sh --faction`. Switch back with `./tools/mod/play.sh --classic`.
+The launcher keeps separate settings and records. Network races use classic
+handling in both modes.
+
+On Da Scrap Speedway, AI drivers now slow down before exposed bends. In 32
+forward races per build, the number of rescues fell from 343 to 66.
+[See the track map and test results](docs/benchmarks/README.md).
+
+**The Windows and Linux downloads below predate this preview.** See the
+[changelog](CHANGELOG.md) for the full update and
+[credits](THIRD_PARTY_NOTICES.md) for the source of the tracks and translations.
 
 ## Play
 
 - [Windows x64 test installer and checksums](https://github.com/sthuizen/40kart/releases/tag/40kart-network-test-v0.1.0).
-- On the development laptop, open **40-K(art)** from the application launcher,
-  or run `./tools/mod/play.sh` from the checkout.
+- On Linux, open **40-K(art)** from the application launcher after installing
+  a package, or run `./tools/mod/play.sh` from a built checkout.
 - Choose **Race**, **Faction Circuit**, **Split-screen** or **Network**. Eight
   faction racers are available; the original mascot vehicles are excluded from
   selection and random AI grids.
