@@ -147,21 +147,21 @@ jobs:
         if: ${{ env.release_tag != '' && matrix.os == 'macos-latest' && matrix.build_type == 'Release' && matrix.server_only == 'OFF' }}
         working-directory: build
         run: |
-          /usr/local/opt/dylibbundler/bin/dylibbundler -od -b -x ./bin/SuperTuxKart.app/Contents/MacOS/supertuxkart -d ./bin/SuperTuxKart.app/Contents/libs/ -p @executable_path/../libs/
+          /usr/local/opt/dylibbundler/bin/dylibbundler -od -b -x ./bin/supertuxkart.app/Contents/MacOS/supertuxkart -d ./bin/supertuxkart.app/Contents/libs/ -p @executable_path/../libs/
           wget https://github.com/supertuxkart/stk-assets-mobile/releases/download/git/stk-assets-full.zip
           unzip stk-assets-full.zip -d ../data
           rm stk-assets-full.zip
           cd bin
           # Fix the name on case insensitive filesystem
           mv supertuxkart.app stk.app
-          mv stk.app SuperTuxKart.app
-          zip -r ../SuperTuxKart-${{ env.release_tag }}-mac.zip .
+          mv stk.app "40-K(art).app"
+          zip -r ../40kart-${{ env.release_tag }}-mac.zip .
       - name: Create Release (macos)
         if: ${{ env.release_tag != '' && matrix.os == 'macos-latest' && matrix.build_type == 'Release' && matrix.server_only == 'OFF' }}
         uses: ncipollo/release-action@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: "build/SuperTuxKart-${{ env.release_tag }}-mac.zip"
+          artifacts: "build/40kart-${{ env.release_tag }}-mac.zip"
           tag: ${{ env.release_name }}
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true

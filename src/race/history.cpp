@@ -221,7 +221,7 @@ void History::Load()
         Log::fatal("History", "No Version information found in history "
                               "file (bogus history file).");
     if (strcmp(s1,STK_VERSION))
-        Log::warn("History", "History is version '%s', STK version is '%s'.",
+        Log::warn("History", "History is version '%s', 40-K(art) version is '%s'.",
                   s1, STK_VERSION);
 
     if (fgets(s, 1023, fd) == NULL)

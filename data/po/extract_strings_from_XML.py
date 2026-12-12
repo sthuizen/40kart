@@ -29,6 +29,8 @@ def traverse(file, node, isChallenge, isGP, isKart, isTrack, isAchievements, lev
         
         if isChallenge or isGP or isKart or isTrack or isAchievements:
            if isTrack and e.hasAttribute("internal") and e.getAttribute("internal") == "Y": continue
+           if isTrack and e.getAttribute("name") == "STK Enterprise":
+               e.setAttribute("name", "40-K(art) Enterprise")
            if e.hasAttribute("name") and len(e.getAttribute("name")) > 0:
                #print "Label=", e.getAttribute("name"), " Comment=", comment
                line = ""

@@ -36,7 +36,7 @@
   !define VERSION_BUILD ""
 
   ;Name and file
-  !define APPNAME "SuperTuxKart"
+  !define APPNAME "40-K(art)"
   !define APPNAMEANDVERSION "${APPNAME} ${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_REVISION}${VERSION_BUILD}"
   !define VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_REVISION}${VERSION_BUILD}"
   !define DESCRIPTION "3D open-source arcade racer with a variety characters, tracks, and modes to play"
@@ -46,9 +46,9 @@
 
   # These will be displayed by the "Click here for support information" link in "Add/Remove Programs"
   # It is possible to use "mailto:" links in here to open the email client
-  !define HELPURL "https://supertuxkart.net/" # "Support Information" link
-  !define UPDATEURL "https://supertuxkart.net/" # "Product Updates" link
-  !define ABOUTURL "https://supertuxkart.net/" # "Publisher" link
+  !define HELPURL "https://github.com/sthuizen/40kart/issues" # "Support Information" link
+  !define UPDATEURL "https://github.com/sthuizen/40kart/releases" # "Product Updates" link
+  !define ABOUTURL "https://github.com/sthuizen/40kart" # "Publisher" link
 
   RequestExecutionLevel admin
 
@@ -226,9 +226,9 @@ Section "Install" SecMain
     CreateShortCut "$SMPROGRAMS\$STARTMENU_FOLDER\Uninstall ${APPNAMEANDVERSION}.lnk" "$INSTDIR\Uninstall.exe" "" "$INSTDIR\uninstall.ico"
     CreateShortCut "$SMPROGRAMS\$STARTMENU_FOLDER\${APPNAMEANDVERSION}.lnk" "$INSTDIR\supertuxkart.exe" "" "$INSTDIR\icon.ico"
     !ifdef EDITOR_PATH
-      CreateShortCut "$SMPROGRAMS\$STARTMENU_FOLDER\supertuxkart-editor (beta).lnk" "$INSTDIR\supertuxkart-editor.exe" "" "$INSTDIR\supertuxkart-editor.ico"
+      CreateShortCut "$SMPROGRAMS\$STARTMENU_FOLDER\40-K(art) Editor (beta).lnk" "$INSTDIR\supertuxkart-editor.exe" "" "$INSTDIR\supertuxkart-editor.ico"
     !endif
-    ShellLink::SetShortCutShowMode $SMPROGRAMS\$STARTMENU_FOLDER\SuperTuxKart.lnk 0
+    ShellLink::SetShortCutShowMode $SMPROGRAMS\$STARTMENU_FOLDER\${APPNAMEANDVERSION}.lnk 0
 
   !insertmacro MUI_STARTMENU_WRITE_END
 
@@ -310,7 +310,7 @@ Section "Uninstall" redist
 
   Delete "$SMPROGRAMS\$MUI_TEMP\Uninstall ${APPNAMEANDVERSION}.lnk"
   Delete "$SMPROGRAMS\$MUI_TEMP\${APPNAMEANDVERSION}.lnk"
-  Delete "$SMPROGRAMS\$MUI_TEMP\supertuxkart-editor (beta).lnk"
+  Delete "$SMPROGRAMS\$MUI_TEMP\40-K(art) Editor (beta).lnk"
 
   ;Delete empty start menu parent diretories
   StrCpy $MUI_TEMP "$SMPROGRAMS\$MUI_TEMP"

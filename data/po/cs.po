@@ -12,7 +12,7 @@
 # Tomáš Pártl <tomaspartl@centrum.cz>, 2019
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -33,8 +33,8 @@ msgid "Game data extraction error"
 msgstr "Chyba při extrakci herních dat"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "Zkontrolujte zbývající místo na zařízení nebo přeinstalujte SuperTuxKart."
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "Zkontrolujte zbývající místo na zařízení nebo přeinstalujte 40-K(art)."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1052,8 +1052,8 @@ msgid "Race Setup"
 msgstr "Nastavení závodu"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "Doplňky pro SuperTuxKart"
+msgid "40-K(art) Addons"
+msgstr "Doplňky pro 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1361,8 +1361,8 @@ msgstr "Uložit Velkou cenu"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "Nápověda k SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "Nápověda k 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1521,8 +1521,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "* Stávající přiřazení kláves lze zobrazit/změnit v nabídce Možnosti"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "SuperTuxKart nabízí několik herních režimů:"
+msgid "40-K(art) features several game modes:"
+msgstr "40-K(art) nabízí několik herních režimů:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1742,8 +1742,8 @@ msgstr "Pokud budete několik vteřin těsně následovat další motokáru, dos
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "SuperTuxKart lze hrát on-line v režimu pro více hráčů…:"
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "40-K(art) lze hrát on-line v režimu pro více hráčů…:"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2103,8 +2103,8 @@ msgstr "Hledání uživatele"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "Předvolby pro SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "Předvolby pro 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2936,8 +2936,8 @@ msgid "The Stadium"
 msgstr "Stadion"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "Podnik STK"
+msgid "40-K(art) Enterprise"
+msgstr "Podnik 40-K(art)"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2965,8 +2965,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "Cíl „%s“ dosažen."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "Nepodařilo se připojit k serveru doplňků SuperTuxKart."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "Nepodařilo se připojit k serveru doplňků 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3633,8 +3633,8 @@ msgid "Please re-configure your key bindings."
 msgstr "Prosím přenastavte své nastavení kláves."
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "Formát souboru s nastaveními ovládacích zařízení není slučitelný s touto verzí SuperTuxKart."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "Formát souboru s nastaveními ovládacích zařízení není slučitelný s touto verzí 40-K(art)."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3822,7 +3822,7 @@ msgstr "%s opustil(a) hru."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
 msgstr ""
 
@@ -3839,8 +3839,8 @@ msgid ""
 msgstr ""
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "Vaše rozlišení obrazovky je příliš nízké pro spuštění STK."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "Vaše rozlišení obrazovky je příliš nízké pro spuštění 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3851,9 +3851,9 @@ msgstr "Ovladač grafické karty, který je nyní používán na tomto systému,
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "Váš grafický ovladač se zdá být velmi starý. Zkontrolujte, zda je k dispozici aktualizace. SuperTuxKart doporučuje ovladač podporující %s nebo lepší. Hra pravděpodobně ještě poběží, ale v redukovaném grafickém režimu."
+msgstr "Váš grafický ovladač se zdá být velmi starý. Zkontrolujte, zda je k dispozici aktualizace. 40-K(art) doporučuje ovladač podporující %s nebo lepší. Hra pravděpodobně ještě poběží, ale v redukovaném grafickém režimu."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4568,9 +4568,9 @@ msgstr "Chvíli strpení, aktualizují se doplňky"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "Omlouváme se, během připojování k webu doplňků se vyskytla chyba. Ověřte, že jste připojení k Internetu a že SuperTuxKart není blokován bránou firewall"
+msgstr "Omlouváme se, během připojování k webu doplňků se vyskytla chyba. Ověřte, že jste připojení k Internetu a že 40-K(art) není blokován bránou firewall"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5207,17 +5207,17 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "SuperTuxKart stáhne veškeré herní prvky (včetně vysoce kvalitních textur a hudby) pro váš lepší herní zážitek. Pokud nemáte připojení Wi-Fi, použijí se k tomu vaše mobilní data."
+msgstr "40-K(art) stáhne veškeré herní prvky (včetně vysoce kvalitních textur a hudby) pro váš lepší herní zážitek. Pokud nemáte připojení Wi-Fi, použijí se k tomu vaše mobilní data."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "SuperTuxKart stáhne veškeré herní prvky (včetně vysoce kvalitních textur a hudby) pro váš lepší herní zážitek."
+msgstr "40-K(art) stáhne veškeré herní prvky (včetně vysoce kvalitních textur a hudby) pro váš lepší herní zážitek."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5478,11 +5478,11 @@ msgstr "Uživatelské jméno a/nebo e-mailová adresa jsou neplatné."
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "Přečtěte si prosím smluvní podmínky pro SuperTuxKart na adrese '%s'. S těmito podmínkami musíte souhlasit, abyste si mohli zaregistrovat účet pro STK. Máte-li jakékoli dotazy nebo připomínky k těmto podmínkám, nějaký z členů vývojového týmu vám rád pomůže."
+msgstr "Přečtěte si prosím smluvní podmínky pro 40-K(art) na adrese '%s'. S těmito podmínkami musíte souhlasit, abyste si mohli zaregistrovat účet pro 40-K(art). Máte-li jakékoli dotazy nebo připomínky k těmto podmínkám, nějaký z členů vývojového týmu vám rád pomůže."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5882,8 +5882,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "Chvíli strpení, načítají se doplňky"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "Opravdu chcete opustit STK?"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "Opravdu chcete opustit 40-K(art)?"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6075,8 +6075,8 @@ msgid "Failed to change E-mail: %s"
 msgstr "Nepodařilo se změnit e-mail: %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
-msgstr "Novinky z STK Blogu"
+msgid "40-K(art) Online News"
+msgstr "Novinky z 40-K(art) Blogu"
 
 #: src/states_screens/online/online_screen.cpp:110
 msgid "Date"
@@ -7155,11 +7155,11 @@ msgstr "tux;hra;závod;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "Motokáry. Nitro. Akce! SuperTuxKart je 3D arkádová závodní hra s otevřeným zdrojovým kódem, která nabízí různé postavy, tratě a režimy. Naším cílem je vytvořit hru, která je spíš zábavnější než realistická a poskytne příjemný zážitek všem věkovým skupinám."
+msgstr "Motokáry. Nitro. Akce! 40-K(art) je 3D arkádová závodní hra s otevřeným zdrojovým kódem, která nabízí různé postavy, tratě a režimy. Naším cílem je vytvořit hru, která je spíš zábavnější než realistická a poskytne příjemný zážitek všem věkovým skupinám."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7185,10 +7185,10 @@ msgstr "Tato hra neobsahuje žádné reklamy."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "Toto je nestabilní verze SuperTuxKart, která obsahuje nejnovější vylepšení. Je vydávána hlavně pro testování, aby byla stabilní verze SuperTuxKart co nejlepší."
+msgstr "Toto je nestabilní verze 40-K(art), která obsahuje nejnovější vylepšení. Je vydávána hlavně pro testování, aby byla stabilní verze 40-K(art) co nejlepší."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7201,5 +7201,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "Pokud potřebujete větší stabilitu, zvažte použití stabilní verze: %s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "Tým SuperTuxKart"
+msgid "40-K(art) Team"
+msgstr "Tým 40-K(art)"

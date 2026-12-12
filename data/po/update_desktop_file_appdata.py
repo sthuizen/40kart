@@ -21,10 +21,10 @@ def traslate_po(po, translation):
 STK_DESCRIPTION = 'A 3D open-source kart racing game'
 STK_DESKTOP_FILE_P1 = """[Desktop Entry]
 """
-# Split it to avoid SuperTuxKart being translated
-STK_DESKTOP_FILE_P2 = """Name=SuperTuxKart
-Icon=supertuxkart
-StartupWMClass=supertuxkart
+# Split it to keep the game name untranslated
+STK_DESKTOP_FILE_P2 = """Name=40-K(art)
+Icon=40kart
+StartupWMClass=40kart
 """
 STK_DESKTOP_FILE_P3 = """#I18N: Generic name in desktop file entry, summary in AppData and short description in Google Play
 GenericName=""" + STK_DESCRIPTION + """
@@ -34,7 +34,7 @@ StartupNotify=false
 Type=Application
 Categories=Game;ArcadeGame;
 #I18N: Keywords in desktop entry, translators please keep it separated with semicolons
-Keywords=tux;game;race;
+Keywords=40-K(art);Warhammer;Kart;Race;Factions;
 PrefersNonDefaultGPU=true
 """
 
@@ -42,7 +42,7 @@ desktop_file = open('supertuxkart.desktop', 'w')
 desktop_file.write(STK_DESKTOP_FILE_P1 + STK_DESKTOP_FILE_P3)
 desktop_file.close()
 
-STK_APPDATA_P1 = 'Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer \
+STK_APPDATA_P1 = 'Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer \
 with a variety of characters, tracks, and modes to play. \
 Our aim is to create a game that is more fun than realistic, \
 and provide an enjoyable experience for all ages.'
@@ -60,11 +60,11 @@ and prove your racing skills!'
 # Used in google play only for now
 STK_APPDATA_P4 = 'This game has no ads.'
 # Used in google play beta only for now
-STK_APPDATA_P5 = 'This is an unstable version of SuperTuxKart that contains latest improvements. \
-It is released mainly for testing, to make stable STK as good as possible.'
+STK_APPDATA_P5 = 'This is an unstable version of 40-K(art) that contains latest improvements. \
+It is released mainly for testing, to make stable 40-K(art) as good as possible.'
 STK_APPDATA_P6 = 'This version can be installed in parallel with the stable version on the device.'
 STK_APPDATA_P7 = 'If you need more stability, consider using the stable version: %s'
-STK_STABLE_URL = 'https://play.google.com/store/apps/details?id=org.supertuxkart.stk'
+STK_STABLE_URL = 'https://github.com/sthuizen/40kart/releases'
 
 STK_APPDATA_FILE_1 = """<?xml version=\"1.0\" encoding=\"UTF-8\"?>
 <component type=\"desktop-application\">
@@ -73,8 +73,8 @@ STK_APPDATA_FILE_1 = """<?xml version=\"1.0\" encoding=\"UTF-8\"?>
   <project_license>GPL-3.0+</project_license>
   <launchable type="desktop-id">supertuxkart.desktop</launchable>
 """
-# Split it to avoid SuperTuxKart being translated
-STK_APPDATA_FILE_2 = """  <name>SuperTuxKart</name>
+# Split it to keep the game name untranslated
+STK_APPDATA_FILE_2 = """  <name>40-K(art)</name>
 """
 STK_APPDATA_FILE_3 = """  <summary>""" + STK_DESCRIPTION + """</summary>
   <description>
@@ -106,30 +106,9 @@ STK_APPDATA_FILE_5 = """  </description>
     <color type="primary" scheme_preference="light">#7c6e6e</color>
     <color type="primary" scheme_preference="dark">#392828</color>
   </branding>
-  <screenshots>
-    <screenshot type=\"default\">
-      <image>https://supertuxkart.net/assets/wiki/STK1.3_1.jpg</image>
-      <caption>Normal Race</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://supertuxkart.net/assets/wiki/STK1.3_5.jpg</image>
-      <caption>Battle</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://supertuxkart.net/assets/wiki/STK1.3_6.jpg</image>
-      <caption>Soccer</caption>
-    </screenshot>
-  </screenshots>
-  <developer_name>SuperTuxKart Team</developer_name>
-  <update_contact>supertuxkart-devel@lists.sourceforge.net</update_contact>
-  <url type=\"homepage\">https://supertuxkart.net</url>
-  <url type=\"bugtracker\">https://github.com/supertuxkart/stk-code/issues</url>
-  <url type=\"donation\">https://supertuxkart.net/Donate</url>
-  <url type=\"help\">https://supertuxkart.net/Community</url>
-  <url type=\"translate\">https://supertuxkart.net/Translating_STK</url>
-  <url type="faq">https://supertuxkart.net/FAQ</url>
-  <url type="vcs-browser">https://github.com/supertuxkart/stk-code</url>
-  <url type="contribute">https://supertuxkart.net/Community</url>
+  <developer_name>sthuizen</developer_name>
+  <url type="homepage">https://github.com/sthuizen/40kart</url>
+  <url type="bugtracker">https://github.com/sthuizen/40kart/issues</url>
   <content_rating type=\"oars-1.1\">
     <content_attribute id=\"violence-cartoon\">mild</content_attribute>
     <content_attribute id=\"social-chat\">intense</content_attribute>
@@ -158,7 +137,7 @@ appdata_file.close()
 
 os.system('xgettext -j -d supertuxkart --add-comments=\"I18N:\" \
                     -p ./data/po -o supertuxkart.pot \
-                    --package-name=supertuxkart supertuxkart.desktop net.supertuxkart.SuperTuxKart.metainfo.xml')
+                    --package-name="40-K(art)" supertuxkart.desktop net.supertuxkart.SuperTuxKart.metainfo.xml')
 
 desktop_file = open('supertuxkart.desktop', 'w')
 desktop_file.write(STK_DESKTOP_FILE_P1 + STK_DESKTOP_FILE_P2 + STK_DESKTOP_FILE_P3)

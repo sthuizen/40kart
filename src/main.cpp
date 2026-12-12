@@ -649,13 +649,13 @@ void cmdLineHelp()
     "                            one if not found.\n"
     "       --network-console  Enable network console.\n"
     "       --wan-server=name  Start a Wan server (not a playing client).\n"
-    "       --public-server    Allow direct connection to the server (without stk server)\n"
+    "       --public-server    Allow direct connection to the server (without the online service)\n"
     "       --lan-server=name  Start a LAN server (not a playing client).\n"
     "       --server-password= Sets a password for a server (both client and server).\n"
     "       --connect-now=ip   Connect to a server with IP or domain known now\n"
     "                          (in format x.x.x.x:xxx(optional port)), the port should be its\n"
     "                          public port, you can use [::] to replace x.x.x.x for IPv6 address.\n"
-    "       --server-id=n      Server id in stk addons for --connect-now.\n"
+    "       --server-id=n      Server id in the online service for --connect-now.\n"
     "       --network-ai=n     Numbers of AI for connecting to linear race server, used\n"
     "                          together with --connect-now.\n"
     "       --network-client-audit Test a complete LAN race with --network-ai.\n"
@@ -676,8 +676,8 @@ void cmdLineHelp()
     "       --network-gp=n     Specify number of tracks used in network grand prix.\n"
     "       --graphical-server Enable graphical view in server.\n"
     "       --no-validation    Allow non validated and unencrypted connection in wan.\n"
-    "       --ranked           Server will submit ranking to stk addons server.\n"
-    "       --no-ranked        Server will not submit ranking to stk addons server.\n"
+    "       --ranked           Server will submit ranking to the online service.\n"
+    "       --no-ranked        Server will not submit ranking to the online service.\n"
     "                          You require permission for that.\n"
     "       --owner-less       Race will autostart and no one can kick players in server.\n"
     "       --no-owner-less    Race will not autostart and server owner can kick players in server.\n"
@@ -691,13 +691,13 @@ void cmdLineHelp()
     "       --log=N            Set the verbosity to a value between\n"
     "                          0 (Debug) and 5 (Only Fatal messages)\n"
     "       --logbuffer=N      Buffers up to N lines log lines before writing.\n"
-    "       --root=DIR         Path to add to the list of STK root directories.\n"
+    "       --root=DIR         Path to add to the list of 40-K(art) root directories.\n"
     "                          You can specify more than one by separating them\n"
     "                          with colons (:).\n"
     "       --cutscene=NAME    Launch the specified track as a cutscene.\n"
     "                          This is for internal debugging use only.\n"
     "       --gfx-preset=n     Set the graphics settings to the selected preset.\n"
-    "                          Valid values for this STK version are between 1 and 7.\n"
+    "                          Valid values for this 40-K(art) version are between 1 and 7.\n"
     "                          Other graphic command-line parameters will override the preset.\n"
     "       --enable-glow      Enable glow effect.\n"
     "       --disable-glow     Disable glow effect.\n"
@@ -742,7 +742,7 @@ void cmdLineHelp()
     "       --render-driver=n   Render driver to use (gl or directx9).\n"
     "       --disable-addon-karts Disable loading of addon karts.\n"
     "       --disable-addon-tracks Disable loading of addon tracks.\n"
-    "       --dump-official-karts Dump official karts for current stk-assets.\n"
+    "       --dump-official-karts Dump official karts for the current 40-K(art) assets.\n"
     "       --apitrace          This will disable buffer storage and\n"
     "                           writing gpu query strings to opengl, which\n"
     "                           can be seen later in apitrace.\n"
@@ -892,7 +892,7 @@ int handleCmdLinePreliminary()
     if(CommandLine::has("--stk-config", &s))
     {
         stk_config->load(file_manager->getAsset(s));
-        Log::info("main", "STK config will be read from %s.",s.c_str());
+        Log::info("main", "40-K(art) config will be read from %s.",s.c_str());
     }
     if(CommandLine::has("--render-driver", &s))
         UserConfigParams::m_render_driver = s;
@@ -1115,7 +1115,7 @@ int handleCmdLinePreliminary()
     {
         srand(n);
         RandomGenerator::seed(n);
-        Log::info("main", "STK using random seed (%d)", n);
+        Log::info("main", "40-K(art) using random seed (%d)", n);
     }
 
     if (CommandLine::has("--disable-addon-karts"))
@@ -1232,7 +1232,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
     {
         if (!PlayerManager::getCurrentPlayer())
         {
-            Log::error("Main", "Run supertuxkart with --init-user");
+            Log::error("Main", "Run 40-K(art) with --init-user");
             cleanSuperTuxKart();
             return false;
         }
@@ -1247,7 +1247,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
             {
                 Log::error("Main",
                     "Timed out trying login, check login info or connection "
-                    "to stk addons.");
+                    "to the online service.");
                 cleanSuperTuxKart();
                 return false;
             }
@@ -1489,7 +1489,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
                 {
                     Log::error("Main",
                         "Timed out trying to login saved session, check "
-                        "connection to stk addons or rerun --init-user.");
+                        "connection to the online service or rerun --init-user.");
                     cleanSuperTuxKart();
                     return false;
                 }
@@ -2516,7 +2516,7 @@ int main(int argc, char *argv[])
                 {
                     MessageDialog *dialog =
                         new MessageDialog(_("Your screen resolution is too "
-                                            "low to run STK."),
+                                            "low to run 40-K(art)."),
                                             /*from queue*/ true);
                     GUIEngine::DialogQueue::get()->pushDialog(dialog);
                 }
@@ -2734,7 +2734,7 @@ int main(int argc, char *argv[])
     {
         Log::flushBuffers();
         Log::error("main", "Exception caught : %s.",e.what());
-        Log::error("main", "Aborting SuperTuxKart.");
+        Log::error("main", "Aborting 40-K(art).");
         Log::flushBuffers();
     }
 

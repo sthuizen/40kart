@@ -495,7 +495,7 @@ bool DeviceManager::load()
         //I18N: shown when config file is too old
         GUIEngine::showMessage(_("Please re-configure your key bindings."));
         GUIEngine::showMessage(_("Your input config file is not compatible "
-                                 "with this version of STK."));
+                                 "with this version of 40-K(art)."));
         delete input;
         return false;
     }

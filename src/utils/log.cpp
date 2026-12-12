@@ -262,7 +262,7 @@ void Log::writeLine(const char *line, int level)
             case LL_FATAL:   alp = ANDROID_LOG_FATAL;   break;
             default:         alp = ANDROID_LOG_FATAL;
             }
-            __android_log_print(alp, "SuperTuxKart", "%s", line);
+            __android_log_print(alp, "40-K(art)", "%s", line);
 #elif defined(IOS_STK)
             CIrrDeviceiOS::debugPrint(line);
 #else
@@ -284,7 +284,7 @@ void Log::writeLine(const char *line, int level)
 #ifdef WIN32
     if (level >= LL_FATAL)
     {
-        MessageBoxA(NULL, line, "SuperTuxKart - Fatal error", MB_OK);
+        MessageBoxA(NULL, line, "40-K(art) - Fatal error", MB_OK);
     }
 #endif
 }   // _fluhBuffers

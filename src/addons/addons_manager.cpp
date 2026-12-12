@@ -110,7 +110,7 @@ void AddonsManager::init(const XMLNode *xml,
         setErrorState();
         NewsManager::get()->addNewsMessage(
             NewsManager::NTYPE_MAINMENU,
-            _("Failed to connect to the SuperTuxKart add-ons server."));
+            _("Failed to connect to the 40-K(art) add-ons server."));
         return;
     }
 

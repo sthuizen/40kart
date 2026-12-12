@@ -195,7 +195,7 @@ void Screen::parseScreenFileDiv(irr::io::IXMLReader* xml, PtrVector<Widget>& app
                 }
                 else
                 {
-                    Log::warn("Screen::parseScreenFileDiv", "unknown tag found in STK GUI file '%s'", xml->getNodeName());
+                    Log::warn("Screen::parseScreenFileDiv", "unknown tag found in 40-K(art) GUI file '%s'", xml->getNodeName());
                     continue;
                 }
 

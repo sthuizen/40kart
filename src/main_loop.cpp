@@ -618,6 +618,7 @@ void MainLoop::run()
                                 m_interface_audit == "network" ? "online" : "new", 0);
                             menu->eventCallback(ribbon, "menu_toprow", 0);
                         }
+                        else if (m_interface_audit == "quit") menu->onEscapePressed();
                         else if (m_interface_audit == "audio") OptionsScreenAudio::getInstance()->push();
                         else if (m_interface_audit == "interface") OptionsScreenUI::getInstance()->push();
                         else if (m_interface_audit == "help") HelpScreen1::getInstance()->push();

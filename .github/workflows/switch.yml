@@ -105,7 +105,7 @@ jobs:
         if: ${{ env.release_tag != '' }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: "stk-code/cmake_build/bin/SuperTuxKart-${{ env.release_tag }}-switch.zip"
+          artifacts: "stk-code/cmake_build/bin/40kart-${{ env.release_tag }}-switch.zip"
           tag: ${{ env.release_name }}
           omitBodyDuringUpdate: true
           omitNameDuringUpdate: true

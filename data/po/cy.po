@@ -7,7 +7,7 @@
 # Rhoslyn Prys, 2023
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -28,8 +28,8 @@ msgid "Game data extraction error"
 msgstr "Gwall echdynnu data gêm"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "Gwiria ofod y dyfais sy'n weddill neu ailosod SuperTuxKart."
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "Gwiria ofod y dyfais sy'n weddill neu ailosod 40-K(art)."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1047,8 +1047,8 @@ msgid "Race Setup"
 msgstr "Gosodiad Ras"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "Ychwanegion SuperTuxKart"
+msgid "40-K(art) Addons"
+msgstr "Ychwanegion 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1356,8 +1356,8 @@ msgstr "Cadw Grand Prix"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "Cymorth SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "Cymorth 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1516,8 +1516,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "* Mae modd gweld/newid y dynodiad bysell cyfredol yn y ddewislen Dewisiadau"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "Mae SuperTuxKart yn cynnwys sawl modd gemau:"
+msgid "40-K(art) features several game modes:"
+msgstr "Mae 40-K(art) yn cynnwys sawl modd gemau:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1737,8 +1737,8 @@ msgstr "Os dilynwch gert arall yn agos am ychydig eiliadau, fe gewch chi fonws c
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "Mae'n bosibl chwarae SuperTuxKart yn y modd aml-chwaraewr ar-lein...:"
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "Mae'n bosibl chwarae 40-K(art) yn y modd aml-chwaraewr ar-lein...:"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2098,8 +2098,8 @@ msgstr "Chwilio defnyddiwr"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "Dewisiadau SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "Dewisiadau 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2931,8 +2931,8 @@ msgid "The Stadium"
 msgstr "Y Stadiwm"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "Menter STK"
+msgid "40-K(art) Enterprise"
+msgstr "Menter 40-K(art)"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2960,8 +2960,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "Cwblhawyd cyflawniad \"%s\"."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "Wedi methu â chysylltu â gweinydd ychwanegion SuperTuxKart."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "Wedi methu â chysylltu â gweinydd ychwanegion 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3628,8 +3628,8 @@ msgid "Please re-configure your key bindings."
 msgstr "Ail-ffurfwedda dy ddynodiad bysell."
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "Nid yw dy ffeil ffurfweddu mewnbwn yn gydnaws â'r fersiwn hon o STK."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "Nid yw dy ffeil ffurfweddu mewnbwn yn gydnaws â'r fersiwn hon o 40-K(art)."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3817,9 +3817,9 @@ msgstr "Mae %s wedi gadael y gêm."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
-msgstr "Gall SuperTuxKart gysylltu â gweinydd i lwytho i lawr ychwanegion a'ch hysbysu am ddiweddariadau."
+msgstr "Gall 40-K(art) gysylltu â gweinydd i lwytho i lawr ychwanegion a'ch hysbysu am ddiweddariadau."
 
 #: src/main.cpp:2144
 #, c-format
@@ -3834,8 +3834,8 @@ msgid ""
 msgstr "Hoffet ti alluogi'r nodwedd hon? (I newid y gosodiad hwn yn ddiweddarach, > Dewisiadau, dewisa'r tab 'Cyffredinol', a golygu \"Cysylltu â'r Rhyngrwyd\")."
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "Mae cydraniad dy sgrin yn rhy isel i redeg STK."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "Mae cydraniad dy sgrin yn rhy isel i redeg 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3846,9 +3846,9 @@ msgstr "Mae fersiwn dy yrrwr yn rhy hen. Gosoda'r gyrwyr fideo diweddaraf."
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "Mae'n ymddangos bod dy yrrwr graffeg yn hen iawn. Gwiria a oes diweddariad ar gael. Mae SuperTuxKart yn argymell gyrrwr sy'n cefnogi %s neu well. Mae'n debyg y bydd y gêm yn dal i redeg, ond mewn modd graffeg lai."
+msgstr "Mae'n ymddangos bod dy yrrwr graffeg yn hen iawn. Gwiria a oes diweddariad ar gael. Mae 40-K(art) yn argymell gyrrwr sy'n cefnogi %s neu well. Mae'n debyg y bydd y gêm yn dal i redeg, ond mewn modd graffeg lai."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4563,9 +4563,9 @@ msgstr "Arhosa tra bod yr ychwanegion yn cael eu diweddaru"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "Ymddiheuriadau, bu gwall wrth gysylltu â'r wefan ychwanegion. Gwna'n siŵr dy fod wedi dy gysylltu â'r Rhyngrwyd ac nad oes mur cadarn yn rhwystro SuperTuxKart"
+msgstr "Ymddiheuriadau, bu gwall wrth gysylltu â'r wefan ychwanegion. Gwna'n siŵr dy fod wedi dy gysylltu â'r Rhyngrwyd ac nad oes mur cadarn yn rhwystro 40-K(art)"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5202,17 +5202,17 @@ msgstr "Uchel iawn"
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "Bydd SuperTuxKart yn llwytho asedau llawn i lawr (gan gynnwys gweadau a cherddoriaeth o ansawdd uchel) ar gyfer gwell profiad hapchwarae, bydd hyn yn defnyddio dy ddata symudol os nad oes gennyt gysylltiad wifi."
+msgstr "Bydd 40-K(art) yn llwytho asedau llawn i lawr (gan gynnwys gweadau a cherddoriaeth o ansawdd uchel) ar gyfer gwell profiad hapchwarae, bydd hyn yn defnyddio dy ddata symudol os nad oes gennyt gysylltiad wifi."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "Bydd SuperTuxKart yn llwytho asedau llawn i lawr (gan gynnwys gweadau a cherddoriaeth o ansawdd uchel) ar gyfer gwell profiad hapchwarae."
+msgstr "Bydd 40-K(art) yn llwytho asedau llawn i lawr (gan gynnwys gweadau a cherddoriaeth o ansawdd uchel) ar gyfer gwell profiad hapchwarae."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5473,11 +5473,11 @@ msgstr "Enw defnyddiwr a/neu gyfeiriad e-bost annilys."
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "Darllena'r telerau ac amodau ar gyfer SuperTuxKart yn '%s'. Rhaid i ti gytuno i'r telerau hyn er mwyn cofrestru cyfrif ar gyfer STK. Os oes gennyt unrhyw gwestiynau neu sylwadau am y telerau hyn, byddai un o aelodau'r tîm datblygu yn falch o dy gynorthwyo."
+msgstr "Darllena'r telerau ac amodau ar gyfer 40-K(art) yn '%s'. Rhaid i ti gytuno i'r telerau hyn er mwyn cofrestru cyfrif ar gyfer 40-K(art). Os oes gennyt unrhyw gwestiynau neu sylwadau am y telerau hyn, byddai un o aelodau'r tîm datblygu yn falch o dy gynorthwyo."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5877,8 +5877,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "Arhosa tra bod yr ychwanegion yn llwytho"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "Wyt ti'n siŵr dy fod am adael STK?"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "Wyt ti'n siŵr dy fod am adael 40-K(art)?"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6070,8 +6070,8 @@ msgid "Failed to change E-mail: %s"
 msgstr "Wedi methu â newid e-bost: %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
-msgstr "Newyddion o Flog STK"
+msgid "40-K(art) Online News"
+msgstr "Newyddion o Flog 40-K(art)"
 
 #: src/states_screens/online/online_screen.cpp:110
 msgid "Date"
@@ -7150,11 +7150,11 @@ msgstr "tux;gêm;rasio;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "Cartiau. Nitro. Antur! Mae SuperTuxKart yn gêm rasio arcêd cod agored 3D gydag amrywiaeth o gymeriadau, traciau a moddau i'w chwarae. Ein nod yw creu gêm sy'n fwy o hwyl na realistig, ac yn cynnig profiad pleserus i bob oed."
+msgstr "Cartiau. Nitro. Antur! Mae 40-K(art) yn gêm rasio arcêd cod agored 3D gydag amrywiaeth o gymeriadau, traciau a moddau i'w chwarae. Ein nod yw creu gêm sy'n fwy o hwyl na realistig, ac yn cynnig profiad pleserus i bob oed."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7180,10 +7180,10 @@ msgstr "Does gan y gêm hon ddim hysbysebion."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "Mae hwn yn fersiwn ansefydlog o SuperTuxKart sy'n cynnwys y gwelliannau diweddaraf. Mae'n cael ei ryddhau'n bennaf ar gyfer profi, i wneud y STK sefydlog gorau posibl."
+msgstr "Mae hwn yn fersiwn ansefydlog o 40-K(art) sy'n cynnwys y gwelliannau diweddaraf. Mae'n cael ei ryddhau'n bennaf ar gyfer profi, i wneud y 40-K(art) sefydlog gorau posibl."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7196,5 +7196,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "Os oes angen mwy o sefydlogrwydd arnat, ystyria ddefnyddio'r fersiwn sefydlog: %s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "Tîm SuperTuxKart"
+msgid "40-K(art) Team"
+msgstr "Tîm 40-K(art)"

@@ -41,8 +41,8 @@ RegistrationDialog::RegistrationDialog() :
     LabelWidget* terms_widget = getWidget<LabelWidget>("terms");
 
     core::stringw terms = _("Please read the terms and conditions "
-        "for SuperTuxKart at '%s'. You must agree "
-        "to these terms in order to register an account for STK. "
+        "for 40-K(art) at '%s'. You must agree "
+        "to these terms in order to register an account for 40-K(art). "
         "If you have any questions or comments regarding these "
         "terms, one of the members of the development team would gladly "
         "assist you.",

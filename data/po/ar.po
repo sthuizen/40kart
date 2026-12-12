@@ -19,7 +19,7 @@
 # Hasan Nahleh <hasanznahleh@mailfence.com>, 2019,2022
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -40,8 +40,8 @@ msgid "Game data extraction error"
 msgstr "خطأ في استخراج بيانات اللعبة"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "تحقق من المساحة المتبقية على الجهاز أو أعد تثبيت سوبرتكس‌كارت."
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "تحقق من المساحة المتبقية على الجهاز أو أعد تثبيت 40-K(art)."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1059,8 +1059,8 @@ msgid "Race Setup"
 msgstr "أعدّ سباقًا"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "إضافات سوبرتكس‌كارت"
+msgid "40-K(art) Addons"
+msgstr "إضافات 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1368,8 +1368,8 @@ msgstr "احفظ سباق الجائزة الكبرى"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "مساعدة سوبرتكس‌كارت"
+msgid "40-K(art) Help"
+msgstr "مساعدة 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1528,8 +1528,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "* روابط المفاتيح الحالية يمكن رؤيتها/تغييرها في قائمة الخيارات"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "تدعم سوبرتكس‌كارت عدة أوضاع للعبة:"
+msgid "40-K(art) features several game modes:"
+msgstr "تدعم 40-K(art) عدة أوضاع للعبة:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1749,8 +1749,8 @@ msgstr "إذا تَبِعت عربة أخرى عن قرب لبضع ثوانٍ، 
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "يمكن تشغيل سوبرتكس‌كارت في وضع متعدّد اللاعبين عبر الإنترنت...:"
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "يمكن تشغيل 40-K(art) في وضع متعدّد اللاعبين عبر الإنترنت...:"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2110,8 +2110,8 @@ msgstr "بحث المستخدم"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "خيارات سوبرتكس‌كارت"
+msgid "40-K(art) Options"
+msgstr "خيارات 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2943,8 +2943,8 @@ msgid "The Stadium"
 msgstr "الملعب"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "مؤسّسة STK"
+msgid "40-K(art) Enterprise"
+msgstr "مؤسّسة 40-K(art)"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2972,8 +2972,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "أكملت الإنجاز \"%s\"."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "فشل الاتصال بخادوم إضافات سوبرتكس‌كارت."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "فشل الاتصال بخادوم إضافات 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3640,8 +3640,8 @@ msgid "Please re-configure your key bindings."
 msgstr "فضلًا أعد ضبط ربطات المفاتيح."
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "ملفّ ضبطك غير متوافق مع إصدارة STK هذه."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "ملفّ ضبطك غير متوافق مع إصدارة 40-K(art) هذه."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3831,7 +3831,7 @@ msgstr "%s خرج من اللعبة."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
 msgstr ""
 
@@ -3848,8 +3848,8 @@ msgid ""
 msgstr ""
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "دقة الشاشة منخفضة جدا لتشغيل سوبرتكس‌كارت."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "دقة الشاشة منخفضة جدا لتشغيل 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3860,9 +3860,9 @@ msgstr "إصدارة مشغّلك قديمة جدًّا. فضلًا ثبّت أ�
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "يبدو أن برنامج تشغيل الرسوميات الخاص بك قديم جدًا. يرجى التحقق مما إذا كان هناك تحديث متاح. توصي سوبرتكس‌كارت بتعريف يدعم %s أو أفضل. من المحتمل أن تظل اللعبة قيد التشغيل، ولكن في وضع رسوميات منخفضة."
+msgstr "يبدو أن برنامج تشغيل الرسوميات الخاص بك قديم جدًا. يرجى التحقق مما إذا كان هناك تحديث متاح. توصي 40-K(art) بتعريف يدعم %s أو أفضل. من المحتمل أن تظل اللعبة قيد التشغيل، ولكن في وضع رسوميات منخفضة."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4587,9 +4587,9 @@ msgstr "فضلًا انتظر بينما تُحدّث الإضافات"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "آسفون، حدث خطأ أثناء الاتّصال بموقع وِبّ الإضافات. تأكّد من اتّصالك بالشّابكة وأن سوبرتكس‌كارت لا يمنعها جدار نار"
+msgstr "آسفون، حدث خطأ أثناء الاتّصال بموقع وِبّ الإضافات. تأكّد من اتّصالك بالشّابكة وأن 40-K(art) لا يمنعها جدار نار"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5228,17 +5228,17 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "ستقوم سوبرتكس‌كارت بتنزيل الأصول الكاملة (بما في ذلك القوام والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل، وهذا سيستخدم بيانات هاتفك المحمول إذا لم يكن لديك اتصال لاسلكي."
+msgstr "ستقوم 40-K(art) بتنزيل الأصول الكاملة (بما في ذلك القوام والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل، وهذا سيستخدم بيانات هاتفك المحمول إذا لم يكن لديك اتصال لاسلكي."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "ستنزل سوبرتكس‌كارت الملفات كاملة (بما في ذلك الشخصيات والمسارات والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل."
+msgstr "ستنزل 40-K(art) الملفات كاملة (بما في ذلك الشخصيات والمسارات والموسيقى عالية الجودة) للحصول على تجربة لعب أفضل."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5499,11 +5499,11 @@ msgstr "اسم المستخدم و/أو عنوان البريد الإلكترو
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "يرجى قراءة شروط وأحكام سوبرتكس‌كارت على '%s'. يجب أن توافق على هذه الشروط من أجل تسجيل حساب في سوبرتكس‌كارت. إذا كانت لديك أي أسئلة أو تعليقات بخصوص هذه الشروط، فسيكون من دواعي سرور أحد أعضاء فريق التطوير مساعدتك."
+msgstr "يرجى قراءة شروط وأحكام 40-K(art) على '%s'. يجب أن توافق على هذه الشروط من أجل تسجيل حساب في 40-K(art). إذا كانت لديك أي أسئلة أو تعليقات بخصوص هذه الشروط، فسيكون من دواعي سرور أحد أعضاء فريق التطوير مساعدتك."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5903,8 +5903,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "فضلًا انتظر بينما تُحمّل الإضافات"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "أمتأكد أنك تريد الخروج من سوبرتكس‌كارت؟"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "أمتأكد أنك تريد الخروج من 40-K(art)؟"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6100,8 +6100,8 @@ msgid "Failed to change E-mail: %s"
 msgstr "حصل خطأ في محاولة تغيير البريد الإلكتروني: %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
-msgstr "الأخبار من مدونة STK"
+msgid "40-K(art) Online News"
+msgstr "الأخبار من مدونة 40-K(art)"
 
 #: src/states_screens/online/online_screen.cpp:110
 msgid "Date"
@@ -7180,11 +7180,11 @@ msgstr "بطريق؛لعبة؛سباق؛"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "شغل العربة. جهز النيترو. انطلق! لعبة سوبرتكس‌كارت هي لعبة سباق ثلاثية الأبعاد ومفتوحة المصدر، وفيها مجموعة متنوعة من الشخصيات والمسارات وأنماط اللعب. هدفنا ابتكار لعبة ممتعة أكثر من كونها واقعية، وتوفر تجربة ممتعة لجميع الأعمار."
+msgstr "شغل العربة. جهز النيترو. انطلق! لعبة 40-K(art) هي لعبة سباق ثلاثية الأبعاد ومفتوحة المصدر، وفيها مجموعة متنوعة من الشخصيات والمسارات وأنماط اللعب. هدفنا ابتكار لعبة ممتعة أكثر من كونها واقعية، وتوفر تجربة ممتعة لجميع الأعمار."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7210,10 +7210,10 @@ msgstr "لا يوجد إعلانات في هذه اللعبة."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "هذه نسخة غير مستقرة من لعبة سوبرتكس‌كارت، و تحتوي على أحدث الإضافات. تصدر بشكل أساسي للاختبار، لجعل اللعبة المستقرة جيدة قدر الإمكان."
+msgstr "هذه نسخة غير مستقرة من لعبة 40-K(art)، و تحتوي على أحدث الإضافات. تصدر بشكل أساسي للاختبار، لجعل اللعبة المستقرة جيدة قدر الإمكان."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7226,5 +7226,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "إذا كنت بحاجة إلى مزيد من الاستقرار، فكر في استخدام الإصدار الثابت: %s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "فريق سوبرتكس‌كارت"
+msgid "40-K(art) Team"
+msgstr "فريق 40-K(art)"

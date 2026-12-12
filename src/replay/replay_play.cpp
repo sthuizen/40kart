@@ -138,7 +138,7 @@ bool ReplayPlay::addReplayFile(const std::string& fn, bool custom_replay, int ca
     }
     else if (version > getCurrentReplayVersion())
     {
-        Log::warn("Replay", "Replay is version '%d', STK replay version is '%d', skipped '%s'",
+        Log::warn("Replay", "Replay is version '%d', 40-K(art) replay version is '%d', skipped '%s'",
                   version, getCurrentReplayVersion(), fn.c_str());
         return false;
     }
@@ -150,7 +150,7 @@ bool ReplayPlay::addReplayFile(const std::string& fn, bool custom_replay, int ca
         fgets(s, 1023, fd);
         if(sscanf(s, "stk_version: %1023s", s1) != 1)
         {
-            Log::warn("Replay", "No STK release version found in replay file, '%s'.", fn.c_str());
+            Log::warn("Replay", "No 40-K(art) release version found in replay file, '%s'.", fn.c_str());
             return false;
         }
         rd.m_stk_version = s1;
@@ -284,7 +284,7 @@ bool ReplayPlay::addReplayFile(const std::string& fn, bool custom_replay, int ca
     Track* t = track_manager->getTrack(rd.m_track_name);
     if (t == NULL)
     {
-        Log::warn("Replay", "Track '%s' used in replay '%s' not found in STK!",
+        Log::warn("Replay", "Track '%s' used in replay '%s' not found in 40-K(art)!",
         rd.m_track_name.c_str(), fn.c_str());
         return false;
     }

@@ -537,7 +537,7 @@ void AddonsScreen::onUpdate(float dt)
             new MessageDialog( _("Sorry, an error occurred while contacting "
                                  "the add-ons website. Make sure you are "
                                  "connected to the Internet and that "
-                                 "SuperTuxKart is not blocked by a firewall"));
+                                 "40-K(art) is not blocked by a firewall"));
             loadList();
         }
         else if (addons_manager->onlineReady())

@@ -36,7 +36,7 @@ if(APPLE)
         "NOT IOS;NOT SERVER_ONLY" OFF)
 endif()
 
-CMAKE_DEPENDENT_OPTION(USE_CRYPTO_OPENSSL "Use OpenSSL instead of MbedTLS for cryptography in STK." ON
+CMAKE_DEPENDENT_OPTION(USE_CRYPTO_OPENSSL "Use OpenSSL instead of MbedTLS for cryptography in 40-K(art)." ON
     "NOT USE_SWITCH;NOT WIN32" OFF)
 CMAKE_DEPENDENT_OPTION(BUILD_RECORDER "Build opengl recorder" ON
     "NOT SERVER_ONLY;NOT APPLE;NOT USE_SWITCH" OFF)
@@ -343,7 +343,7 @@ if (NOT SERVER_ONLY)
     find_path(SDL2_INCLUDEDIR NAMES SDL.h PATH_SUFFIXES SDL2 include/SDL2 include PATHS)
     if (NOT SDL2_LIBRARY OR NOT SDL2_INCLUDEDIR)
         message(FATAL_ERROR "SDL2 not found. "
-            "SDL2 is required to handle gamepad in SuperTuxKart.")
+            "SDL2 is required to handle gamepad in 40-K(art).")
     else()
         include_directories("${SDL2_INCLUDEDIR}")
         MESSAGE(STATUS "Use system SDL2: ${SDL2_LIBRARY}")
@@ -476,7 +476,7 @@ if (NOT SERVER_ONLY)
         include_directories(${FREETYPE_INCLUDE_DIRS})
     else()
         message(FATAL_ERROR "Freetype not found. "
-            "Freetype is required to display characters in SuperTuxKart.")
+            "Freetype is required to display characters in 40-K(art).")
     endif()
 
     # Harfbuzz
@@ -484,7 +484,7 @@ if (NOT SERVER_ONLY)
     find_path(HARFBUZZ_INCLUDEDIR NAMES harfbuzz/hb.h hb.h PATHS)
     if (NOT HARFBUZZ_LIBRARY OR NOT HARFBUZZ_INCLUDEDIR)
         message(FATAL_ERROR "Harfbuzz not found. "
-            "Harfbuzz is required to display characters in SuperTuxKart.")
+            "Harfbuzz is required to display characters in 40-K(art).")
     else()
         include_directories("${HARFBUZZ_INCLUDEDIR}")
         MESSAGE(STATUS "Use system harfbuzz: ${HARFBUZZ_LIBRARY}")
@@ -703,10 +703,10 @@ if (NOT USE_APPLE_NETWORK_LIBRARIES)
     endif()
 
     if (USE_CRYPTO_OPENSSL)
-        message(STATUS "OpenSSL will be used for cryptography in STK.")
+        message(STATUS "OpenSSL will be used for cryptography in 40-K(art).")
         add_definitions(-DENABLE_CRYPTO_OPENSSL)
     else()
-        message(STATUS "MbedTLS will be used for cryptography in STK.")
+        message(STATUS "MbedTLS will be used for cryptography in 40-K(art).")
         add_definitions(-DENABLE_CRYPTO_MBEDTLS)
     endif()
 endif()

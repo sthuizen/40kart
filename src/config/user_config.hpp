@@ -596,7 +596,7 @@ namespace UserConfigParams
     PARAM_PREFIX IntUserConfigParam         m_screen_keyboard
             PARAM_DEFAULT( IntUserConfigParam(0, "screen_keyboard_status",
             &m_multitouch_group,
-            "STK screen keyboard status: 0 = disabled, 1 = enabled") );
+            "40-K(art) screen keyboard status: 0 = disabled, 1 = enabled") );
 
     // ---- GP start order
     PARAM_PREFIX GroupUserConfigParam        m_gp_start_order

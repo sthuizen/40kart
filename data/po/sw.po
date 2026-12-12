@@ -7,7 +7,7 @@
 # Benson Muite, 2019
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -28,7 +28,7 @@ msgid "Game data extraction error"
 msgstr ""
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
+msgid "Check remaining device space or reinstall 40-K(art)."
 msgstr ""
 
 #. I18N: In Android UI, po_quit
@@ -1047,8 +1047,8 @@ msgid "Race Setup"
 msgstr "Usanidi wa Ushindano"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "Nyongeza za BoraTuxGari"
+msgid "40-K(art) Addons"
+msgstr "Nyongeza za 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1356,8 +1356,8 @@ msgstr "Hifadhi Michuano"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "Saidizi ya SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "Saidizi ya 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1516,8 +1516,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "*Mipangilio ya vibonye vinaweza kuonwa/kugeuzwa kwa orodha ya Chaguo. "
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "SuperTuxKart ina kadhaa hali tumizi vya michezo."
+msgid "40-K(art) features several game modes:"
+msgstr "40-K(art) ina kadhaa hali tumizi vya michezo."
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1737,8 +1737,8 @@ msgstr "Ukifuata gari ingine kwa muda mrefu, utapata zawadi ya upesi ukiipita. G
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "SuperTuxKart inaweza kuchezwa ni watu wengi wako mtandaoni ...."
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "40-K(art) inaweza kuchezwa ni watu wengi wako mtandaoni ...."
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2098,8 +2098,8 @@ msgstr "Tafuta mtumiaji"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "Chaguo cha SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "Chaguo cha 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2931,8 +2931,8 @@ msgid "The Stadium"
 msgstr "Kiwanja"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "Kiwanda cha STK"
+msgid "40-K(art) Enterprise"
+msgstr "Kiwanda cha 40-K(art)"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2960,8 +2960,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "Fanifu imemalizwa \"%s\"."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "Haiwezekana kunganisha na seva ya nyongezo ya SuperTuxKart."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "Haiwezekana kunganisha na seva ya nyongezo ya 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3628,8 +3628,8 @@ msgid "Please re-configure your key bindings."
 msgstr "Tafadhali sanidi ufungaji wa vibonye upya."
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "Hifadhi ya usanidi ya ingizo si tangamanifu na toleo ya SuperTuxKart hii."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "Hifadhi ya usanidi ya ingizo si tangamanifu na toleo ya 40-K(art) hii."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3815,7 +3815,7 @@ msgstr "%s ametoka mchezo."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
 msgstr ""
 
@@ -3832,8 +3832,8 @@ msgid ""
 msgstr ""
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "Mwonekano ya uonyesho ni ndogo sana kutumia STK."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "Mwonekano ya uonyesho ni ndogo sana kutumia 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3844,9 +3844,9 @@ msgstr "Kiendashji yako ni kuukuu. Tafadhali sakinisha viendeshaji asiria."
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "Kiendeshaji ya michoro ni kongwe. Angalia kama kuna kisasisho. SuperTuxKart ina kiendeshaji ina 1%s au mpya zaidi."
+msgstr "Kiendeshaji ya michoro ni kongwe. Angalia kama kuna kisasisho. 40-K(art) ina kiendeshaji ina 1%s au mpya zaidi."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4551,9 +4551,9 @@ msgstr "Tafadhali subiri nyongeza zikisasishwa"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "Pole, kulikua na kosa kuwasiliana tovuti ya nyongezo. Hakikisha umeungana mdahalishi na SuperTuxKart haikuzuiwa ni ngome."
+msgstr "Pole, kulikua na kosa kuwasiliana tovuti ya nyongezo. Hakikisha umeungana mdahalishi na 40-K(art) haikuzuiwa ni ngome."
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5188,7 +5188,7 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
 msgstr ""
@@ -5196,7 +5196,7 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
 msgstr ""
 
@@ -5459,11 +5459,11 @@ msgstr "Jina la mtumiaji ama barua pepe ni mbaya."
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "Tafadhali soma masharti ya utumiaji  ya SuperTuxKart kwa '%s'. Ni sharti ukubali masharti hii kuandikisha mtumiaji kwa STK. Ukiwa na swali kwa masharti hii au maoni, watu wanatengeneza STK wataweza kusaidia.  "
+msgstr "Tafadhali soma masharti ya utumiaji  ya 40-K(art) kwa '%s'. Ni sharti ukubali masharti hii kuandikisha mtumiaji kwa 40-K(art). Ukiwa na swali kwa masharti hii au maoni, watu wanatengeneza 40-K(art) wataweza kusaidia.  "
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5863,7 +5863,7 @@ msgid "Please wait while the add-ons are loading"
 msgstr "Tafadhali subiri nyongeza zinapakiwa"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
+msgid "Are you sure you want to quit 40-K(art)?"
 msgstr ""
 
 #: src/states_screens/online/create_server_screen.cpp:107
@@ -6052,7 +6052,7 @@ msgid "Failed to change E-mail: %s"
 msgstr ""
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
+msgid "40-K(art) Online News"
 msgstr ""
 
 #: src/states_screens/online/online_screen.cpp:110
@@ -7132,7 +7132,7 @@ msgstr ""
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
@@ -7162,8 +7162,8 @@ msgstr ""
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
 msgstr ""
 
@@ -7178,5 +7178,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr ""
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
+msgid "40-K(art) Team"
 msgstr ""

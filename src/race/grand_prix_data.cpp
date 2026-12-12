@@ -258,7 +258,7 @@ void GrandPrixData::reload()
     {
         Log::error("GrandPrixData",
                    "Error while trying to read xml Grand Prix from file '%s'. "
-                   "Is the file readable for supertuxkart?",
+                   "Is the file readable for 40-K(art)?",
                    m_filename.c_str());
         throw std::runtime_error("File couldn't be read");
     }

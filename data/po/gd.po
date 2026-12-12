@@ -9,7 +9,7 @@
 # GunChleoc, 2012-2015
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -30,8 +30,8 @@ msgid "Game data extraction error"
 msgstr "Mearachd le às-tharraing dàta a’ gheama"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "Dèan cinnteach gum foghainn an rùm air an uidheam no ath-stàlaich SuperTuxKart."
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "Dèan cinnteach gum foghainn an rùm air an uidheam no ath-stàlaich 40-K(art)."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1049,8 +1049,8 @@ msgid "Race Setup"
 msgstr "Suidhich rèis"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "Tuilleadain SuperTuxKart"
+msgid "40-K(art) Addons"
+msgstr "Tuilleadain 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1358,8 +1358,8 @@ msgstr "Sàbhail an Grand Prix"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "Cuideachadh SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "Cuideachadh 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1518,8 +1518,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "* Faic/Atharraich nasgadh nan iuchraichean sa chlàr-taice “Roghainnean”"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "Tha iomadh modh-geama aig SuperTuxKart:"
+msgid "40-K(art) features several game modes:"
+msgstr "Tha iomadh modh-geama aig 40-K(art):"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1739,8 +1739,8 @@ msgstr "Ma leanas tu air cart eile gu dlùth beagan dhiogan, gheibh thu buannach
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "’S urrainn dhut SuperTuxKart a chluiche ann am modh ioma-chluicheadair air loidhne…:"
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "’S urrainn dhut 40-K(art) a chluiche ann am modh ioma-chluicheadair air loidhne…:"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2100,8 +2100,8 @@ msgstr "Lorg cleachdaichean"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "Roghainnean SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "Roghainnean 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2933,8 +2933,8 @@ msgid "The Stadium"
 msgstr "An lann-cluiche"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "Iomairt STK"
+msgid "40-K(art) Enterprise"
+msgstr "Iomairt 40-K(art)"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2962,8 +2962,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "Choilean thu “%s”."
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "Cha deach leinn ceangal ri frithealaiche tuilleadan SuperTuxKart."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "Cha deach leinn ceangal ri frithealaiche tuilleadan 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3630,8 +3630,8 @@ msgid "Please re-configure your key bindings."
 msgstr "An ath-rèitich thu nasgadh nan iuchraichean agad?"
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "Chan eil am faidhle rèiteachaidh ion-chuir agad co-chòrdail ris an tionndadh seo de STK."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "Chan eil am faidhle rèiteachaidh ion-chuir agad co-chòrdail ris an tionndadh seo de 40-K(art)."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3819,7 +3819,7 @@ msgstr "Dh’fhàg %s an geama."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
 msgstr ""
 
@@ -3836,8 +3836,8 @@ msgid ""
 msgstr ""
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "Tha dùmhlachd-bhreacaidh na sgìn agad ro ìosal gus STK a ruith."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "Tha dùmhlachd-bhreacaidh na sgìn agad ro ìosal gus 40-K(art) a ruith."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3848,9 +3848,9 @@ msgstr "Tha tionndadh an draibheir agad ro shean. Feuch an stàlaich thu na drai
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "Tha coltas gu bheil draibhear na grafaigeachd agad glè shean. An doir thu sùil feuch a bheil ùrachadh ri fhaighinn? Tha SuperTuxKart a’ moladh draibhear a chuireas taic ri %s no tionndadh nas ùire dheth. Tha sinn an dùil gun obraich an geama ann am modh grafaigeachd ìslichte fhathast co-dhiù."
+msgstr "Tha coltas gu bheil draibhear na grafaigeachd agad glè shean. An doir thu sùil feuch a bheil ùrachadh ri fhaighinn? Tha 40-K(art) a’ moladh draibhear a chuireas taic ri %s no tionndadh nas ùire dheth. Tha sinn an dùil gun obraich an geama ann am modh grafaigeachd ìslichte fhathast co-dhiù."
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4565,9 +4565,9 @@ msgstr "Fuirich ort fhad ’s a thèid tuilleadain ùrachadh"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "Duilich, ach thachair mearachd le ceangal ri làrach-lìn nan tuilleadan. Dèan cinnteach gu bheil ceangal dhan eadar-lìn agad is nach tèid SuperTuxKart a bhacadh le cachaileith-theine"
+msgstr "Duilich, ach thachair mearachd le ceangal ri làrach-lìn nan tuilleadan. Dèan cinnteach gu bheil ceangal dhan eadar-lìn agad is nach tèid 40-K(art) a bhacadh le cachaileith-theine"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5204,17 +5204,17 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "Luchdaichidh SuperTuxKart a-nuas na maoin uile (a’ gabhail a-staigh innich le càileachd àrd ’s ceòl) airson geamaireachd as snasaile. Cleachdaidh seo an dàta mobile agad mur eil ceangal WiFi agad."
+msgstr "Luchdaichidh 40-K(art) a-nuas na maoin uile (a’ gabhail a-staigh innich le càileachd àrd ’s ceòl) airson geamaireachd as snasaile. Cleachdaidh seo an dàta mobile agad mur eil ceangal WiFi agad."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "Luchdaichidh SuperTuxKart a-nuas na maoin uile (a’ gabhail a-staigh innich le càileachd àrd ’s ceòl) airson geamaireachd as snasaile."
+msgstr "Luchdaichidh 40-K(art) a-nuas na maoin uile (a’ gabhail a-staigh innich le càileachd àrd ’s ceòl) airson geamaireachd as snasaile."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5475,11 +5475,11 @@ msgstr "Tha an t-ainm-cleachdaiche no seòladh puist-d mì-dhligheach."
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "Feuch an leugh thu na teirmichean is cumhaichean airson SuperTuxKart air “%s”. Feumaidh tu aontachadh ris na teirmichean sin mus clàraich thu cunntas airson STK. Ma tha ceist no beachd sam bith agad mu na teirmichean sin, bidh ball dhen sgioba leasachaidh toilichte do chuideachadh."
+msgstr "Feuch an leugh thu na teirmichean is cumhaichean airson 40-K(art) air “%s”. Feumaidh tu aontachadh ris na teirmichean sin mus clàraich thu cunntas airson 40-K(art). Ma tha ceist no beachd sam bith agad mu na teirmichean sin, bidh ball dhen sgioba leasachaidh toilichte do chuideachadh."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5879,8 +5879,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "Fuirich ort fhad ’s a tha tuilleadain ’gan luchdadh"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "A bheil thu cinnteach gu bheil thu airson STK fhàgail?"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "A bheil thu cinnteach gu bheil thu airson 40-K(art) fhàgail?"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6072,7 +6072,7 @@ msgid "Failed to change E-mail: %s"
 msgstr "Cha deach leinn am post-d atharrachadh: %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
+msgid "40-K(art) Online News"
 msgstr ""
 
 #: src/states_screens/online/online_screen.cpp:110
@@ -7152,11 +7152,11 @@ msgstr "tux;game;race;geama;rèis;rèiseadh;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "Cartaichean. Naidhtreo. Steall ort! ’S e geama rèisidh 3D le bun-tùs fosgailte a th’ ann an SuperTxKart le pailteas phearsachan, slighean is modhan cluiche. Tha sinn ag amas geama a chruthachadh a tha spòrsail seach fìor-riochdail ’s a bhios tlachdmhor do chluicheadairean de gach aois."
+msgstr "Cartaichean. Naidhtreo. Steall ort! ’S e geama rèisidh 3D le bun-tùs fosgailte a th’ ann an 40-K(art) le pailteas phearsachan, slighean is modhan cluiche. Tha sinn ag amas geama a chruthachadh a tha spòrsail seach fìor-riochdail ’s a bhios tlachdmhor do chluicheadairean de gach aois."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7182,10 +7182,10 @@ msgstr "Chan eil sanasachd am broinn a’ gheama seo."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "Seo tionndadh neo-sheasmhach de SuperTuxKart aig a bheil na leasachaidhean as ùire. Sgaoilidh sinn e ach an gabh a chur fo dheuchainn ach am bi an tionndadh seasmhach de SuperTuxKart cho math ’s a ghabhas an uairsin."
+msgstr "Seo tionndadh neo-sheasmhach de 40-K(art) aig a bheil na leasachaidhean as ùire. Sgaoilidh sinn e ach an gabh a chur fo dheuchainn ach am bi an tionndadh seasmhach de 40-K(art) cho math ’s a ghabhas an uairsin."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7198,5 +7198,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "Nam bu toigh leat tionndadh nas seasmhaiche dheth, beachdaich air an tionndadh seasmhach: %s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "Sgioba SuperTuxKart"
+msgid "40-K(art) Team"
+msgstr "Sgioba 40-K(art)"

@@ -106,7 +106,7 @@ void OnlineScreen::unloaded()
 void OnlineScreen::beforeAddingWidget()
 {
     m_news_list->clearColumns();
-    m_news_list->addColumn( _("News from STK Blog"), 4 );
+    m_news_list->addColumn( _("40-K(art) Online News"), 4 );
     m_news_list->addColumn( _("Date"), 1 );
 } // beforeAddingWidget
 
@@ -218,7 +218,7 @@ void OnlineScreen::onUpdate(float delta)
     {
         m_online->setActive(true);
         m_online->setLabel(m_online_string);
-        m_user_id->setText(player->getLastOnlineName() + "@stk");
+        m_user_id->setText(player->getLastOnlineName());
     }
     else if (PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_OUT)
     {

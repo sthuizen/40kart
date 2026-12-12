@@ -16,7 +16,7 @@
 # 黃柏諺 <s8321414@gmail.com>, 2019-2025
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -37,8 +37,8 @@ msgid "Game data extraction error"
 msgstr "遊戲資料解壓縮時發生錯誤"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "檢查裝置的剩餘空間或重新安裝 SuperTuxKart。"
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "檢查裝置的剩餘空間或重新安裝 40-K(art)。"
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1056,8 +1056,8 @@ msgid "Race Setup"
 msgstr "比賽設定"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "SuperTuxKart 附加元件"
+msgid "40-K(art) Addons"
+msgstr "40-K(art) 附加元件"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1365,8 +1365,8 @@ msgstr "儲存大獎賽"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "SuperTuxKart 說明"
+msgid "40-K(art) Help"
+msgstr "40-K(art) 說明"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1525,8 +1525,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "※ 目前的按鍵組合可以在「選項」選單中查看或更改"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "SuperTuxKart 有許多遊戲模式："
+msgid "40-K(art) features several game modes:"
+msgstr "40-K(art) 有許多遊戲模式："
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1746,8 +1746,8 @@ msgstr "如果你跟在其它卡丁車後數秒鐘，在你超車的時候就會
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "SuperTuxKart 可以以多人模式線上遊玩……"
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "40-K(art) 可以以多人模式線上遊玩……"
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2107,8 +2107,8 @@ msgstr "使用者搜尋"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "SuperTuxKart 選項"
+msgid "40-K(art) Options"
+msgstr "40-K(art) 選項"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2940,8 +2940,8 @@ msgid "The Stadium"
 msgstr "大競技場"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "STK 企業號"
+msgid "40-K(art) Enterprise"
+msgstr "40-K(art) 企業號"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2969,8 +2969,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "已完成成就「%s」"
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "無法連線至 SuperTuxKart 附加元件伺服器。"
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "無法連線至 40-K(art) 附加元件伺服器。"
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3637,8 +3637,8 @@ msgid "Please re-configure your key bindings."
 msgstr "請重新設定您的按鍵組合。"
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "您的遊戲操作設定檔與此版本的 SuperTuxKart 不相容。"
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "您的遊戲操作設定檔與此版本的 40-K(art) 不相容。"
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3823,9 +3823,9 @@ msgstr "%s 已離開遊戲。"
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
-msgstr "SuperTuxKart 可能會連線到伺服器下載附加元件，並在有更新時通知您。"
+msgstr "40-K(art) 可能會連線到伺服器下載附加元件，並在有更新時通知您。"
 
 #: src/main.cpp:2144
 #, c-format
@@ -3840,8 +3840,8 @@ msgid ""
 msgstr "您是否想要啟用此功能？（若需日後變更此設定，請前往選項，選取「一般」分頁，並編輯「連線至網際網路」設定。）"
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "您的螢幕解析度太低了，不能玩 SuperTuxKart。"
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "您的螢幕解析度太低了，不能玩 40-K(art)。"
 
 #: src/main.cpp:2510
 msgid ""
@@ -3852,9 +3852,9 @@ msgstr "你的驅動程式版本太舊。請安裝最新的顯示卡驅動程式
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "您的顯示卡驅動程式似乎很老舊了。請檢查是否有更新。SuperTuxKart 建議支援 %s 或更新的驅動程式。遊戲仍然可以執行，但會使用較低畫質的模式。"
+msgstr "您的顯示卡驅動程式似乎很老舊了。請檢查是否有更新。40-K(art) 建議支援 %s 或更新的驅動程式。遊戲仍然可以執行，但會使用較低畫質的模式。"
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4554,9 +4554,9 @@ msgstr "附加元件更新中請稍待"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "抱歉，連接到附加元件網站時發生錯誤。請確定您已經連接到網際網路且 SuperTuxKart 沒有被防火牆阻擋。"
+msgstr "抱歉，連接到附加元件網站時發生錯誤。請確定您已經連接到網際網路且 40-K(art) 沒有被防火牆阻擋。"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5190,17 +5190,17 @@ msgstr "非常高"
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "SuperTuxKart 將會下載完整遊戲資源（包含高品質貼圖與音樂）以取得更好的遊戲體驗，如果您沒有 wifi 連線的話，這將會使用您的行動數據。"
+msgstr "40-K(art) 將會下載完整遊戲資源（包含高品質貼圖與音樂）以取得更好的遊戲體驗，如果您沒有 wifi 連線的話，這將會使用您的行動數據。"
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "SuperTuxKart 將會下載完整的遊戲資源（包含高品質貼圖與音樂）以取得更好的遊戲體驗。"
+msgstr "40-K(art) 將會下載完整的遊戲資源（包含高品質貼圖與音樂）以取得更好的遊戲體驗。"
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5461,11 +5461,11 @@ msgstr "使用者名稱及/或電子郵件位置無效。"
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "請在「%s」閱讀 SuperTuxKart 的服務條款。您必須同意這些條款以在 STK 上註冊一個帳號。若您對這些條款有任何問題或意見，開發團隊的任何一員都會很樂意為您服務。"
+msgstr "請在「%s」閱讀 40-K(art) 的服務條款。您必須同意這些條款以在 40-K(art) 上註冊一個帳號。若您對這些條款有任何問題或意見，開發團隊的任何一員都會很樂意為您服務。"
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5865,8 +5865,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "附加元件載入中請稍待"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "您確定您想要離開 STK 嗎？"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "您確定您想要離開 40-K(art) 嗎？"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6052,8 +6052,8 @@ msgid "Failed to change E-mail: %s"
 msgstr "變更電子郵件失敗：%s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
-msgstr "來自 STK 部落格的新聞"
+msgid "40-K(art) Online News"
+msgstr "來自 40-K(art) 部落格的新聞"
 
 #: src/states_screens/online/online_screen.cpp:110
 msgid "Date"
@@ -7132,11 +7132,11 @@ msgstr "tux;game;race;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "卡丁車。氮氣。行動！ SuperTuxKart 是一款 3D 開源卡丁車賽車遊戲，具有多種角色，賽道和遊戲模式。我們的目標是創造一款比逼真更有趣的遊戲，並為所有年齡層的用戶提供愉悅的體驗。"
+msgstr "卡丁車。氮氣。行動！ 40-K(art) 是一款 3D 開源卡丁車賽車遊戲，具有多種角色，賽道和遊戲模式。我們的目標是創造一款比逼真更有趣的遊戲，並為所有年齡層的用戶提供愉悅的體驗。"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7162,10 +7162,10 @@ msgstr "此遊戲無廣告。"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "這是 SuperTuxKart 的不穩定版本，當中包含了最新的改進。它主要是為了測試而發布，使 STK 的穩定版本盡善盡美。"
+msgstr "這是 40-K(art) 的不穩定版本，當中包含了最新的改進。它主要是為了測試而發布，使 40-K(art) 的穩定版本盡善盡美。"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7178,5 +7178,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "如果需要更高的穩定性，請考慮使用穩定版本：%s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "SuperTuxKart 團隊"
+msgid "40-K(art) Team"
+msgstr "40-K(art) 團隊"

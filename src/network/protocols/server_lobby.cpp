@@ -177,7 +177,7 @@ ServerLobby::ServerLobby() : LobbyProtocol()
     if (ServerConfig::m_ranked)
     {
         Log::info("ServerLobby", "This server will submit ranking scores to "
-            "the STK addons server. Don't bother hosting one without the "
+            "the online service. Don't bother hosting one without the "
             "corresponding permissions, as they would be rejected.");
 
         m_ranking = std::make_shared<Ranking>();
@@ -3973,7 +3973,7 @@ void ServerLobby::handleServerConfiguration(Event* event)
         m_game_mode.load() != new_game_mode))
     {
         Log::info("ServerLobby", "Updating server info with new "
-            "difficulty: %d, game mode: %d to stk-addons.", new_difficulty,
+            "difficulty: %d, game mode: %d to the online service.", new_difficulty,
             new_game_mode);
         int priority = Online::RequestManager::HTTP_MAX_PRIORITY;
         auto request = std::make_shared<Online::XMLRequest>(priority);

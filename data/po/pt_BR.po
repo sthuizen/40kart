@@ -23,7 +23,7 @@
 # Rui <xymarior@yandex.com>, 2018
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -44,8 +44,8 @@ msgid "Game data extraction error"
 msgstr "Erro ao extrair os arquivos do jogo"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "Verifique se há espaço suficiente no dispositivo ou reinstale o SuperTuxKart."
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "Verifique se há espaço suficiente no dispositivo ou reinstale o 40-K(art)."
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1063,8 +1063,8 @@ msgid "Race Setup"
 msgstr "Opções da corrida"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "Complementos do SuperTuxKart"
+msgid "40-K(art) Addons"
+msgstr "Complementos do 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1290,7 +1290,7 @@ msgstr "Apenas replays da dificuldade atual"
 #. I18N: ./data/gui/screens/ghost_replay_selection.stkgui
 #. I18N: In the ghost replay selection screen
 msgid "Only show replays matching the current version"
-msgstr "Somente replays da versão atual do SuperTuxKart"
+msgstr "Somente replays da versão atual do 40-K(art)"
 
 #. I18N: ./data/gui/screens/ghost_replay_selection.stkgui
 #. I18N: In the ghost replay selection screen
@@ -1372,8 +1372,8 @@ msgstr "Salvar campeonato"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "Ajuda do SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "Ajuda do 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1532,8 +1532,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "* Acesse o menu de configurações para visualizar ou alterar os controles"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "O SuperTuxKart apresenta diversas modalidades de jogo:"
+msgid "40-K(art) features several game modes:"
+msgstr "O 40-K(art) apresenta diversas modalidades de jogo:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1753,8 +1753,8 @@ msgstr "Se você ficar logo atrás de um adversário por alguns segundos, em seu
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "O SuperTuxKart pode ser jogado com vários amigos em rede..."
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "O 40-K(art) pode ser jogado com vários amigos em rede..."
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -1799,7 +1799,7 @@ msgid ""
 "keyboard to join the game, and use their input device to select their kart. "
 "The game continues when everyone selected their kart. Note that the mouse "
 "may not be used for this operation."
-msgstr "Depois de configurar os controladores, selecione a opção \"Multijogador local\" na tela inicial do SuperTuxKart. Em seguida, cada jogador aperta sua respectiva tecla de tiro para entrar na partida, que começará após todos os jogadores escolherem seus karts."
+msgstr "Depois de configurar os controladores, selecione a opção \"Multijogador local\" na tela inicial do 40-K(art). Em seguida, cada jogador aperta sua respectiva tecla de tiro para entrar na partida, que começará após todos os jogadores escolherem seus karts."
 
 #. I18N: ./data/gui/screens/high_score_selection.stkgui
 #. I18N: In the high score selection screen
@@ -2114,8 +2114,8 @@ msgstr "Buscar usuário"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "Configurações do SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "Configurações do 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2947,8 +2947,8 @@ msgid "The Stadium"
 msgstr "Estádio Esportivo"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "STK Enterprise"
+msgid "40-K(art) Enterprise"
+msgstr "40-K(art) Enterprise"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2976,8 +2976,8 @@ msgid "Completed achievement \"%s\"."
 msgstr "Você conquistou o título \"%s\"!"
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "Não foi possível se conectar ao servidor de complementos do SuperTuxKart."
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "Não foi possível se conectar ao servidor de complementos do 40-K(art)."
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3644,8 +3644,8 @@ msgid "Please re-configure your key bindings."
 msgstr "Reconfigure as teclas de controle."
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "O arquivo de configuração dos controles não é compatível com esta versão do STK."
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "O arquivo de configuração dos controles não é compatível com esta versão do 40-K(art)."
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3832,9 +3832,9 @@ msgstr "%s saiu da partida."
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
-msgstr "O SuperTuxKart pode se conectar a um servidor para baixar complementos e te notificar sobre novidades."
+msgstr "O 40-K(art) pode se conectar a um servidor para baixar complementos e te notificar sobre novidades."
 
 #: src/main.cpp:2144
 #, c-format
@@ -3849,8 +3849,8 @@ msgid ""
 msgstr "Você gostaria que este recurso seja ativado? (Para mudar essa configuração futuramente, vá para Opções, selecione a aba 'Geral', e altere a opção \"Conectar-se à internet\")."
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "Sua tela está com uma resolução baixa demais para o STK."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "Sua tela está com uma resolução baixa demais para o 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3861,7 +3861,7 @@ msgstr "Seu driver de vídeo está em uma versão muito antiga. Atualize-o."
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
 msgstr "Parece que seu driver de vídeo está em uma versão muito antiga. Não haveria uma mais recente disponível? Para o jogo poder rodar, colocaremos os gráficos em um nível bem baixo. Recomendamos utilizar um driver compatível com %s ou superior."
 
@@ -4573,9 +4573,9 @@ msgstr "Aguarde a atualização dos complementos"
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "Houve um erro ao tentar contatar o servidor dos complementos. Verifique sua conexão à internet e se o SuperTuxKart não está bloqueado por um firewall."
+msgstr "Houve um erro ao tentar contatar o servidor dos complementos. Verifique sua conexão à internet e se o 40-K(art) não está bloqueado por um firewall."
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5211,17 +5211,17 @@ msgstr "Qualidade máxima"
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "Para aprimorar o seu divertimento, o SuperTuxKart baixará o pacote de alta resolução, adequado para dispositivos mais potentes. Se você não estiver conectado a um ponto de acesso Wi-Fi, isso será descontado do pacote de dados de sua operadora de telefonia."
+msgstr "Para aprimorar o seu divertimento, o 40-K(art) baixará o pacote de alta resolução, adequado para dispositivos mais potentes. Se você não estiver conectado a um ponto de acesso Wi-Fi, isso será descontado do pacote de dados de sua operadora de telefonia."
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "Com o fim de aprimorar seu divertimento, o SuperTuxKart baixará o seu pacote de alta resolução, adequado para dispositivos mais potentes."
+msgstr "Com o fim de aprimorar seu divertimento, o 40-K(art) baixará o seu pacote de alta resolução, adequado para dispositivos mais potentes."
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5482,11 +5482,11 @@ msgstr "Nome de usuário e/ou email inválido."
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "Acesse \"%s\" para ler os termos e condições do SuperTuxKart. É necessário estar de acordo com eles para registrar uma conta. Em caso de dúvidas ou comentários a respeito deles, entre em contato com um dos membros da equipe de desenvolvimento. Eles terão o maior prazer em ajudar."
+msgstr "Acesse \"%s\" para ler os termos e condições do 40-K(art). É necessário estar de acordo com eles para registrar uma conta. Em caso de dúvidas ou comentários a respeito deles, entre em contato com um dos membros da equipe de desenvolvimento. Eles terão o maior prazer em ajudar."
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5886,8 +5886,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "Carregando complementos, aguarde..."
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "Deseja mesmo sair do STK?"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "Deseja mesmo sair do 40-K(art)?"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6077,8 +6077,8 @@ msgid "Failed to change E-mail: %s"
 msgstr "Não foi possível alterar o e-mail %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
-msgstr "Novidades do blog do STK"
+msgid "40-K(art) Online News"
+msgstr "Novidades do blog do 40-K(art)"
 
 #: src/states_screens/online/online_screen.cpp:110
 msgid "Date"
@@ -7157,11 +7157,11 @@ msgstr "tux;jogo;corrida;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "Karts. Nitro. Ação! O SuperTuxKart é um jogo de corrida tridimensional e de código aberto, com grande variedade de personagens, pistas e modos de jogo. Focamos mais na diversão do que no realismo, procurando agradar a todas as idades."
+msgstr "Karts. Nitro. Ação! O 40-K(art) é um jogo de corrida tridimensional e de código aberto, com grande variedade de personagens, pistas e modos de jogo. Focamos mais na diversão do que no realismo, procurando agradar a todas as idades."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7170,7 +7170,7 @@ msgid ""
 " while avoiding other karts as they may overtake you, but don't eat the "
 "bananas! Watch for bowling balls, plungers, bubble gum, and cakes thrown by "
 "your opponents."
-msgstr "Há diversos tipos de pistas no SuperTuxKart. Temos pistas debaixo d'água, no meio rural, na selva e até mesmo no espaço! Abuse de suas habilidades na direção para se desviar dos outros karts e das bananas, e tome cuidado com as bolas de boliche, os chicletes, as tortas e os desentupidores atirados pelos adversários."
+msgstr "Há diversos tipos de pistas no 40-K(art). Temos pistas debaixo d'água, no meio rural, na selva e até mesmo no espaço! Abuse de suas habilidades na direção para se desviar dos outros karts e das bananas, e tome cuidado com as bolas de boliche, os chicletes, as tortas e os desentupidores atirados pelos adversários."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:15
 msgid ""
@@ -7187,10 +7187,10 @@ msgstr "Este jogo não contém anúncios."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "Esta é uma versão experimental do SuperTuxKart. Ela contém diversas melhorias que estão sendo testadas pelos usuários antes de serem implementadas em definitivo na próxima versão oficial."
+msgstr "Esta é uma versão experimental do 40-K(art). Ela contém diversas melhorias que estão sendo testadas pelos usuários antes de serem implementadas em definitivo na próxima versão oficial."
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7203,5 +7203,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "Se você deseja mais estabilidade, recomendamos instalar a versão oficial: %s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "A equipe do SuperTuxKart"
+msgid "40-K(art) Team"
+msgstr "A equipe do 40-K(art)"

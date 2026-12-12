@@ -100,15 +100,15 @@
             else
                 getCallStack(callstack);
 
-            std::string msg =   "SuperTuxKart crashed!\n"
+            std::string msg =   "40-K(art) crashed!\n"
                                 "If you continue to encounter this issue, please hit Ctrl+C to copy this error "
                                 "to the clipboard and report the problem to the developers on our bug tracker:\n"
-                                "https://github.com/supertuxkart/stk-code/issues\n"
+                                "https://github.com/sthuizen/40kart/issues\n"
                                 "\n"
                                 "Call stack:\n";
             msg += callstack;
             Log::error("StackTrace", "%s", msg.c_str());
-            MessageBoxA(NULL, msg.c_str(), "SuperTuxKart crashed!", MB_ICONERROR | MB_OK);
+            MessageBoxA(NULL, msg.c_str(), "40-K(art) crashed!", MB_ICONERROR | MB_OK);
         }   // winCrashHandler
 
         // --------------------------------------------------------------------
@@ -411,11 +411,11 @@
             if (m_stk_bfd == NULL)
             {
                 Log::warn("CrashReporting", "Failed loading or missing BFD of "
-                          "STK binary, no backtrace available when reporting");
+                          "40-K(art) binary, no backtrace available when reporting");
                 exit(0);
             }
 
-            Log::error("CrashReporting", "STK has crashed! Backtrace info:");
+            Log::error("CrashReporting", "40-K(art) has crashed! Backtrace info:");
             std::string stack;
             getCallStack(stack);
 

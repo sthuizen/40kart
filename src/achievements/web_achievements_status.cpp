@@ -44,7 +44,7 @@ WebAchievementsStatus::WebAchievementsStatus(int version, std::map<uint32_t, Ach
     GamerzillaInitGame(&g);
     g.version = version;
     g.short_name = strdup("supertuxkart");
-    g.name = strdup("SuperTuxKart");
+    g.name = strdup("40-K(art)");
     g.image = strdup(main_image.c_str());
     for (auto const &i : info)
     {

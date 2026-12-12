@@ -124,7 +124,7 @@ void AssetsAndroid::init()
     {
         for (std::string path : paths)
         {
-            Log::info("AssetsAndroid", "Check data files for different STK "
+            Log::info("AssetsAndroid", "Check data files for different 40-K(art) "
                                        "version in: %s", path.c_str());
                                        
             if (!isWritable(path))
@@ -196,7 +196,7 @@ void AssetsAndroid::init()
     // We can't continue if STK dir has not been found
     if (m_stk_dir.size() == 0)
     {
-        Log::fatal("AssetsAndroid", "Fatal error: Couldn't find Supertuxkart "
+        Log::fatal("AssetsAndroid", "Fatal error: Couldn't find 40-K(art) "
                    "data directory");
     }
 

@@ -10,7 +10,7 @@
 # Benau, 2020
 msgid ""
 msgstr ""
-"Project-Id-Version: SuperTuxKart\n"
+"Project-Id-Version: 40-K(art)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-16 18:58+0200\n"
 "PO-Revision-Date: 2015-02-15 01:58+0000\n"
@@ -31,8 +31,8 @@ msgid "Game data extraction error"
 msgstr "มีปัญหาก่ารแตกไฟล์ข้อมูลเกม"
 
 #. I18N: In Android UI, po_extract_error_msg
-msgid "Check remaining device space or reinstall SuperTuxKart."
-msgstr "ตรวจสอบพื้นที่ของอุปกรณ์หรือติดตั้ง SuperTuxKart ใหม่"
+msgid "Check remaining device space or reinstall 40-K(art)."
+msgstr "ตรวจสอบพื้นที่ของอุปกรณ์หรือติดตั้ง 40-K(art) ใหม่"
 
 #. I18N: In Android UI, po_quit
 #. I18N: ./data/gui/screens/main_menu.stkgui
@@ -1050,8 +1050,8 @@ msgid "Race Setup"
 msgstr "เริ่มต้นการแข่งขัน"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
-msgid "SuperTuxKart Addons"
-msgstr "ส่วนเพิ่มเติมของ SuperTuxKart"
+msgid "40-K(art) Addons"
+msgstr "ส่วนเพิ่มเติมของ 40-K(art)"
 
 #. I18N: ./data/gui/screens/addons_screen.stkgui
 #. I18N: In addons screen, in the filtering bar, to enable a filter that will
@@ -1359,8 +1359,8 @@ msgstr "บันทึกกรังปรีซ์"
 #. I18N: ./data/gui/screens/help/help5.stkgui
 #. I18N: ./data/gui/screens/help/help6.stkgui
 #. I18N: ./data/gui/screens/help/help7.stkgui
-msgid "SuperTuxKart Help"
-msgstr "ความช่วยเหลือ SuperTuxKart"
+msgid "40-K(art) Help"
+msgstr "ความช่วยเหลือ 40-K(art)"
 
 #. I18N: ./data/gui/screens/help/help1.stkgui
 #. I18N: Tab in help menu
@@ -1519,8 +1519,8 @@ msgid "* Current key bindings can be seen/changed in the Options menu"
 msgstr "การเชื่อมโยงคีย์ปัจจุบันสามารถเห็น / เปลี่ยนแปลงได้ในเมนูตัวเลือก"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
-msgid "SuperTuxKart features several game modes:"
-msgstr "ฟีเจอร์ของ SuperTuxKart มีหลายโหมดเกม:"
+msgid "40-K(art) features several game modes:"
+msgstr "ฟีเจอร์ของ 40-K(art) มีหลายโหมดเกม:"
 
 #. I18N: ./data/gui/screens/help/help2.stkgui
 #. I18N: In the help menu
@@ -1740,8 +1740,8 @@ msgstr "หากคุณติดตามรถแข่งคันอื่
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
-msgid "SuperTuxKart can be played in multiplayer mode online...:"
-msgstr "SuperTuxKart สามารถเล่นได้ในโหมดผู้เล่นหลายคนออนไลน์ ..."
+msgid "40-K(art) can be played in multiplayer mode online...:"
+msgstr "40-K(art) สามารถเล่นได้ในโหมดผู้เล่นหลายคนออนไลน์ ..."
 
 #. I18N: ./data/gui/screens/help/help7.stkgui
 #. I18N: In the help menu
@@ -2101,8 +2101,8 @@ msgstr "ค้นหาผู้ใช้"
 #. I18N: ./data/gui/screens/options/options_ui.stkgui
 #. I18N: ./data/gui/screens/options/options_video.stkgui
 #. I18N: ./data/gui/screens/options/user_screen_tab.stkgui
-msgid "SuperTuxKart Options"
-msgstr "ตัวเลือกของ SuperTuxKart"
+msgid "40-K(art) Options"
+msgstr "ตัวเลือกของ 40-K(art)"
 
 #. I18N: ./data/gui/screens/options/options_audio.stkgui
 #. I18N: Section in the settings menu
@@ -2934,8 +2934,8 @@ msgid "The Stadium"
 msgstr "The Stadium"
 
 #. I18N: ../stk-assets/tracks/stk_enterprise/track.xml
-msgid "STK Enterprise"
-msgstr "STK Enterprise"
+msgid "40-K(art) Enterprise"
+msgstr "40-K(art) Enterprise"
 
 #. I18N: ../stk-assets/tracks/temple/track.xml
 msgid "Temple"
@@ -2963,8 +2963,8 @@ msgid "Completed achievement \"%s\"."
 msgstr " อะชีฝเม็นทสมบูรณ์ \"%s\""
 
 #: src/addons/addons_manager.cpp:113 src/addons/news_manager.cpp:353
-msgid "Failed to connect to the SuperTuxKart add-ons server."
-msgstr "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Add-on ของ SuperTuxKart"
+msgid "Failed to connect to the 40-K(art) add-ons server."
+msgstr "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Add-on ของ 40-K(art)"
 
 #: src/addons/news_manager.cpp:184
 #, c-format
@@ -3631,8 +3631,8 @@ msgid "Please re-configure your key bindings."
 msgstr "โปรดกำหนดค่าการเชื่อมโยงคีย์ของคุณอีกครั้ง"
 
 #: src/input/device_manager.cpp:497
-msgid "Your input config file is not compatible with this version of STK."
-msgstr "ไฟล์กำหนดค่าอินพุตของคุณเข้ากันไม่ได้กับ STK รุ่นนี้"
+msgid "Your input config file is not compatible with this version of 40-K(art)."
+msgstr "ไฟล์กำหนดค่าอินพุตของคุณเข้ากันไม่ได้กับ 40-K(art) รุ่นนี้"
 
 #. I18N: name of buttons on gamepads
 #: src/input/gamepad_config.cpp:159
@@ -3817,7 +3817,7 @@ msgstr "%sออกจากเกม"
 
 #: src/main.cpp:2142
 msgid ""
-"SuperTuxKart may connect to a server to download add-ons and notify you of "
+"40-K(art) may connect to a server to download add-ons and notify you of "
 "updates."
 msgstr ""
 
@@ -3834,8 +3834,8 @@ msgid ""
 msgstr ""
 
 #: src/main.cpp:2459
-msgid "Your screen resolution is too low to run STK."
-msgstr "ความละเอียดของหน้าจอต่ำในการรัน STK."
+msgid "Your screen resolution is too low to run 40-K(art)."
+msgstr "ความละเอียดของหน้าจอต่ำในการรัน 40-K(art)."
 
 #: src/main.cpp:2510
 msgid ""
@@ -3846,9 +3846,9 @@ msgstr "ไดร์เวอร์การ์ดจอเก่ามาก.�
 #, c-format
 msgid ""
 "Your graphics driver appears to be very old. Please check if an update is "
-"available. SuperTuxKart recommends a driver supporting %s or better. The "
+"available. 40-K(art) recommends a driver supporting %s or better. The "
 "game will likely still run, but in a reduced-graphics mode."
-msgstr "ไดรเวอร์กราฟิกของคุณดูเหมือนจะเก่ามาก. โปรดตรวจสอบว่ามีการอัพเดตหรือไม่. SuperTuxKart แนะนำไดรเวอร์ที่รองรับ %s หรือดีกว่า เกมดังกล่าวจะยังคงทำงาน แต่อยู่ในโหมดลดกราฟิก"
+msgstr "ไดรเวอร์กราฟิกของคุณดูเหมือนจะเก่ามาก. โปรดตรวจสอบว่ามีการอัพเดตหรือไม่. 40-K(art) แนะนำไดรเวอร์ที่รองรับ %s หรือดีกว่า เกมดังกล่าวจะยังคงทำงาน แต่อยู่ในโหมดลดกราฟิก"
 
 #: src/main_loop.cpp:480 src/network/protocols/client_lobby.cpp:132
 msgid "Server connection timed out."
@@ -4548,9 +4548,9 @@ msgstr "โปรดรอในขณะที่มีการอัปเด
 #: src/states_screens/main_menu_screen.cpp:690
 msgid ""
 "Sorry, an error occurred while contacting the add-ons website. Make sure you"
-" are connected to the Internet and that SuperTuxKart is not blocked by a "
+" are connected to the Internet and that 40-K(art) is not blocked by a "
 "firewall"
-msgstr "ขออภัยเกิดข้อผิดพลาดขณะติดต่อเว็บไซต์ Add-on ตรวจสอบให้แน่ใจว่าคุณเชื่อมต่อกับอินเทอร์เน็ตและ SuperTuxKart ไม่ได้ถูกบล็อกโดยไฟร์วอลล์"
+msgstr "ขออภัยเกิดข้อผิดพลาดขณะติดต่อเว็บไซต์ Add-on ตรวจสอบให้แน่ใจว่าคุณเชื่อมต่อกับอินเทอร์เน็ตและ 40-K(art) ไม่ได้ถูกบล็อกโดยไฟร์วอลล์"
 
 #. I18N: track group name
 #: src/states_screens/arenas_screen.cpp:89
@@ -5184,17 +5184,17 @@ msgstr ""
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:113
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience, this will use your mobile data if you "
 "don't have a wifi connection."
-msgstr "SuperTuxKart จะดาวน์โหลดเนื้อหาทั้งหมด (รวมถึงเทกเจอร์และเพลงคุณภาพสูง) เพื่อประสบการณ์การเล่นเกมที่ดียิ่งขึ้น ซึ่งจะใช้ข้อมูลมือถือของคุณหากคุณไม่มีการเชื่อมต่อไวไฟ"
+msgstr "40-K(art) จะดาวน์โหลดเนื้อหาทั้งหมด (รวมถึงเทกเจอร์และเพลงคุณภาพสูง) เพื่อประสบการณ์การเล่นเกมที่ดียิ่งขึ้น ซึ่งจะใช้ข้อมูลมือถือของคุณหากคุณไม่มีการเชื่อมต่อไวไฟ"
 
 #. I18N: In download assets dialog
 #: src/states_screens/dialogs/download_assets.cpp:121
 msgid ""
-"SuperTuxKart will download full assets (including high quality textures and "
+"40-K(art) will download full assets (including high quality textures and "
 "music) for better gaming experience."
-msgstr "SuperTuxKart จะดาวน์โหลดเนื้อหาทั้งหมด (รวมถึงเทกเจอร์และเพลงคุณภาพสูง) เพื่อประสบการณ์การเล่นเกมที่ดียิ่งขึ้น"
+msgstr "40-K(art) จะดาวน์โหลดเนื้อหาทั้งหมด (รวมถึงเทกเจอร์และเพลงคุณภาพสูง) เพื่อประสบการณ์การเล่นเกมที่ดียิ่งขึ้น"
 
 #: src/states_screens/dialogs/enter_address_dialog.cpp:42
 msgid ""
@@ -5455,11 +5455,11 @@ msgstr "ชื่อผู้ใช้และ / หรือที่อยู
 #: src/states_screens/dialogs/registration_dialog.cpp:43
 #, c-format
 msgid ""
-"Please read the terms and conditions for SuperTuxKart at '%s'. You must "
-"agree to these terms in order to register an account for STK. If you have "
+"Please read the terms and conditions for 40-K(art) at '%s'. You must "
+"agree to these terms in order to register an account for 40-K(art). If you have "
 "any questions or comments regarding these terms, one of the members of the "
 "development team would gladly assist you."
-msgstr "โปรดอ่านข้อกำหนดและเงื่อนไขสำหรับ SuperTuxKart ที่ %s คุณต้องยอมรับข้อกำหนดเหล่านี้เพื่อลงทะเบียนบัญชีสำหรับ STK หากคุณมีคำถามหรือความคิดเห็นเกี่ยวกับข้อกำหนดเหล่านี้ หนึ่งในสมาชิกของทีมพัฒนายินดีที่จะช่วยเหลือคุณ"
+msgstr "โปรดอ่านข้อกำหนดและเงื่อนไขสำหรับ 40-K(art) ที่ %s คุณต้องยอมรับข้อกำหนดเหล่านี้เพื่อลงทะเบียนบัญชีสำหรับ 40-K(art) หากคุณมีคำถามหรือความคิดเห็นเกี่ยวกับข้อกำหนดเหล่านี้ หนึ่งในสมาชิกของทีมพัฒนายินดีที่จะช่วยเหลือคุณ"
 
 #. I18N: In the Select challenge dialog
 #: src/states_screens/dialogs/select_challenge.cpp:60
@@ -5859,8 +5859,8 @@ msgid "Please wait while the add-ons are loading"
 msgstr "โปรดรอสักครู่ขณะกำลังโหลดส่วนเสริม"
 
 #: src/states_screens/main_menu_screen.cpp:718
-msgid "Are you sure you want to quit STK?"
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการออกจาก STK?"
+msgid "Are you sure you want to quit 40-K(art)?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการออกจาก 40-K(art)?"
 
 #: src/states_screens/online/create_server_screen.cpp:107
 msgid "Create LAN Server"
@@ -6046,7 +6046,7 @@ msgid "Failed to change E-mail: %s"
 msgstr "ไม่สามารถเปลี่ยนอีเมล: %s"
 
 #: src/states_screens/online/online_screen.cpp:109
-msgid "News from STK Blog"
+msgid "40-K(art) Online News"
 msgstr ""
 
 #: src/states_screens/online/online_screen.cpp:110
@@ -7126,11 +7126,11 @@ msgstr "tux;game;race;"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:9
 msgid ""
-"Karts. Nitro. Action! SuperTuxKart is a 3D open-source arcade racer with a "
+"Karts. Nitro. Action! 40-K(art) is a 3D open-source arcade racer with a "
 "variety of characters, tracks, and modes to play. Our aim is to create a "
 "game that is more fun than realistic, and provide an enjoyable experience "
 "for all ages."
-msgstr "รถแข่ง ไนโตร. แอกชั่น! SuperTuxKart เป็นเกมโอเพ่นซอร์สแข่งรถแบบอาเขต 3 มิติที่มีตัวละคร สนามแข่ง และโหมดต่างๆ ให้เล่นมากมาย เป้าหมายของเราคือการสร้างเกมที่สนุกกว่าความเป็นจริง และมอบประสบการณ์ที่สนุกสนานสำหรับทุกวัย"
+msgstr "รถแข่ง ไนโตร. แอกชั่น! 40-K(art) เป็นเกมโอเพ่นซอร์สแข่งรถแบบอาเขต 3 มิติที่มีตัวละคร สนามแข่ง และโหมดต่างๆ ให้เล่นมากมาย เป้าหมายของเราคือการสร้างเกมที่สนุกกว่าความเป็นจริง และมอบประสบการณ์ที่สนุกสนานสำหรับทุกวัย"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:12
 msgid ""
@@ -7156,10 +7156,10 @@ msgstr "เกมนี้ไม่มีโฆษณา"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:21
 msgid ""
-"This is an unstable version of SuperTuxKart that contains latest "
-"improvements. It is released mainly for testing, to make stable STK as good "
+"This is an unstable version of 40-K(art) that contains latest "
+"improvements. It is released mainly for testing, to make stable 40-K(art) as good "
 "as possible."
-msgstr "นี่คือ SuperTuxKart เวอร์ชันที่ไม่เสถียรซึ่งมีการปรับปรุงล่าสุด มันถูกปล่อยออกมาเพื่อการทดสอบเป็นหลัก เพื่อทำให้ STK เสถียรดีที่สุด"
+msgstr "นี่คือ 40-K(art) เวอร์ชันที่ไม่เสถียรซึ่งมีการปรับปรุงล่าสุด มันถูกปล่อยออกมาเพื่อการทดสอบเป็นหลัก เพื่อทำให้ 40-K(art) เสถียรดีที่สุด"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:24
 msgid ""
@@ -7172,5 +7172,5 @@ msgid "If you need more stability, consider using the stable version: %s"
 msgstr "หากคุณต้องการความเสถียรมากขึ้น ให้พิจารณาใช้เวอร์ชันเสถียร:%s"
 
 #: net.supertuxkart.SuperTuxKart.metainfo.xml:49
-msgid "SuperTuxKart Team"
-msgstr "SuperTuxKart Team"
+msgid "40-K(art) Team"
+msgstr "40-K(art) Team"

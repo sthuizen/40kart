@@ -559,6 +559,9 @@ void Track::loadTrackInfo()
         throw std::runtime_error(o.str());
     }
     root->get("name",                  &m_name);
+    // Keep the original asset directory and race IDs for replay compatibility.
+    if (m_ident == "stk_enterprise")
+        m_name = "40-K(art) Enterprise";
 
     std::string designer;
     root->get("designer",              &designer);

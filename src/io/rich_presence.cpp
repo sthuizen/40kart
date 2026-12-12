@@ -443,7 +443,7 @@ void RichPresence::update(bool force)
         if (PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_GUEST ||
             PlayerManager::getCurrentOnlineState() == PlayerProfile::OS_SIGNED_IN)
         {
-            playerName = StringUtils::wideToUtf8(player->getLastOnlineName()) + "@stk";
+            playerName = StringUtils::wideToUtf8(player->getLastOnlineName());
         }
         else
         {
@@ -579,7 +579,7 @@ void RichPresence::update(bool force)
     }
     else
     {
-        assets.add("large_text", "SuperTuxKart");
+        assets.add("large_text", "40-K(art)");
         assets.add("large_image", "logo");
         assets.add("small_text", playerName);
         // std::string filename = std::string(basename(player->getIconFilename().c_str()));

@@ -350,7 +350,7 @@ void NewsManager::updateNews(const XMLNode *xml, const std::string &filename)
         // a new read on the next start, instead of waiting
         // for some time).
         file_manager->removeFile(filename);
-        NewsMessage n(_("Failed to connect to the SuperTuxKart add-ons server."), -1);
+        NewsMessage n(_("Failed to connect to the 40-K(art) add-ons server."), -1);
 
         for (int type = 0; type < NTYPE_COUNT; type++)
         {

@@ -36,7 +36,7 @@ echo "Compressing"
 
 # Zip up actual release:
 cd sdcard
-ZIP_PATH="${STK_DIR}/cmake_build/bin/SuperTuxKart-${PROJECT_VERSION}-switch.zip"
+ZIP_PATH="${STK_DIR}/cmake_build/bin/40kart-${PROJECT_VERSION}-switch.zip"
 if [[ -f "${ZIP_PATH}" ]]; then
   rm "${ZIP_PATH}"
 fi

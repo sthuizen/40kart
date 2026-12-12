@@ -1795,7 +1795,7 @@ void ClientLobby::handleClientCommand(const std::string& cmd)
                 msg = msg.substr(0, msg.size() - 2);
                 NetworkingLobby::getInstance()->addMoreServerInfo(
                     StringUtils::utf8ToWide
-                    (std::string("STK addon: ") + msg));
+                    (std::string("40-K(art) addon: ") + msg));
             }
         }
     }
