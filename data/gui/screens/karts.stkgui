@@ -11,7 +11,7 @@
             <!-- Contents is added programatically -->
         </placeholder>
 
-        <spacer height="1f"/>
+        <label id="trait" width="100%" height="1f" text_align="center" align="center" text=""/>
         <div width="100%" height="37%" layout="vertical-row" >
             <box proportion="2" width="100%" layout="vertical-row" padding="2">
                 <spacer height="5%"/>

@@ -198,7 +198,7 @@ private:
 
     void  load              (const std::string &filename,
                              const std::string &node);
-    void combineCharacteristics(HandicapLevel h);
+    void combineCharacteristics(HandicapLevel h, bool for_player = false);
 
     void setWheelBase(float kart_length)
     {

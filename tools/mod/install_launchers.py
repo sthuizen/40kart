@@ -28,7 +28,24 @@ PrefersNonDefaultGPU=true
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--install", action="store_true")
+    parser.add_argument("--preview", action="store_true",
+                        help="Install an independent faction preview with a classic action")
     args = parser.parse_args()
+    if args.preview:
+        path = CODE.parent / "40kart-preview.desktop"
+        command = f'"{CODE}/tools/mod/play.sh"'
+        path.write_text(entry(
+            "40-K(art) Faction Preview", "Try faction handling in the Training Cup",
+            command + " --faction", CODE / "data/warhammer/ui/app-icon.png") +
+            f"Actions=Classic;\n\n[Desktop Action Classic]\n"
+            f"Name=Classic handling\nExec={command} --classic\n")
+        path.chmod(0o755)
+        if args.install:
+            applications = Path.home() / ".local/share/applications"
+            applications.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, applications / path.name)
+        print(path)
+        return
     path = CODE.parent / "40-K(art).desktop"
     path.write_text(entry(
         "40-K(art)", "Eight factions. Tiny wheels. Big galaxy.",

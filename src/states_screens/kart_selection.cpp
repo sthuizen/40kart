@@ -17,6 +17,7 @@
 //  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "states_screens/kart_selection.hpp"
+#include "guiengine/widgets/label_widget.hpp"
 
 #include "audio/sfx_manager.hpp"
 #include "challenges/unlock_manager.hpp"
@@ -508,6 +509,8 @@ bool KartSelectionScreen::joinPlayer(InputDevice* device, PlayerProfile* p)
     m_kart_widgets.push_back(newPlayerWidget);
 
     newPlayerWidget->add();
+    if (!NetworkConfig::get()->isNetworking())
+        updateKartStats(m_kart_widgets.size() - 1, newPlayerWidget->getKartInternalName());
     // From network kart selection, the player name is already defined
     if (p != NULL)
     {
@@ -810,6 +813,16 @@ void KartSelectionScreen::playerConfirm(const int player_id)
 void KartSelectionScreen::updateKartStats(uint8_t widget_id,
                                           const std::string& selection)
 {
+    if (!NetworkConfig::get()->isNetworking())
+    {
+        if (auto* label = getWidget<LabelWidget>("trait"))
+        {
+            std::string tip = kart_properties_manager->getFactionTrait(selection);
+            if (m_multiplayer)
+                tip = "P" + std::to_string(widget_id + 1) + "   " + tip;
+            label->setText(StringUtils::utf8ToWide(tip), false);
+        }
+    }
     KartStatsWidget* w = m_kart_widgets[widget_id].m_kart_stats;
     assert(w != NULL);
 
@@ -1304,11 +1317,11 @@ void KartSelectionScreen::allPlayersDone()
         m_go_to_overworld_next = false;
         OverWorld::enterOverWorld();
     }
-    else if (m_faction_circuit)
+    else if (!m_faction_circuit.empty())
     {
-        m_faction_circuit = false;
         RaceManager::get()->setMinorMode(RaceManager::MINOR_MODE_NORMAL_RACE);
-        GPInfoScreen::getInstance()->setGP("5_warhammer_circuit");
+        GPInfoScreen::getInstance()->setGP(m_faction_circuit);
+        m_faction_circuit.clear();
         GPInfoScreen::getInstance()->push();
     }
     else

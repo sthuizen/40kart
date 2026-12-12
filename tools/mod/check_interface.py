@@ -13,7 +13,7 @@ CODE = Path(__file__).resolve().parents[2]
 WORK = CODE.parent
 SKIN = CODE / "data/skins/40kart"
 PAGES = {"menu":"main_menu.stkgui", "roster":"karts.stkgui", "setup":"race_setup.stkgui",
-         "circuit":"gp_info.stkgui", "tracks":"tracks_and_gp.stkgui", "multiplayer":"karts.stkgui",
+         "circuit":"gp_info.stkgui", "training":"gp_info.stkgui", "tracks":"tracks_and_gp.stkgui", "multiplayer":"karts.stkgui",
          "network":"online/online.stkgui", "audio":"options/options_audio.stkgui", "interface":"options/options_ui.stkgui",
          "help":"help/help1.stkgui", "weapons":"help/help3.stkgui", "credits":"credits.stkgui",
          "hud":"race", "pause":"race", "results":"race_result.stkgui"}
@@ -48,6 +48,7 @@ def assets():
 
 
 def live(pages):
+    (WORK / "logs").mkdir(exist_ok=True)
     profile = WORK / ".local/interface-live"
     configdir = profile / "supertuxkart/config-0.10"
     configdir.mkdir(parents=True, exist_ok=True)

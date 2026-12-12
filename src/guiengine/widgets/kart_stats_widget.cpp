@@ -26,6 +26,7 @@
 #include "utils/translation.hpp"
 #include "io/file_manager.hpp"
 
+#include <algorithm>
 #include <IGUIEnvironment.h>
 #include <IGUIElement.h>
 #include <IGUIButton.h>
@@ -133,7 +134,10 @@ void KartStatsWidget::setValues(const KartProperties* props, HandicapLevel h)
 void KartStatsWidget::setSkillValues(Stats skill_type, float value, const std::string icon_name,
                                      const std::string skillbar_propID, const irr::core::stringw icon_tooltip)
 {
+    value = std::min(99.0f, std::max(0.0f, value));
     m_skills[skill_type]->setValue(value);
+    if (m_title_font)
+        m_skills[skill_type]->m_bar->setText(icon_tooltip);
     m_skills[skill_type]->setIcon(irr::core::stringc(
             file_manager->getAsset(FileManager::GUI_ICON, icon_name).c_str()));
     m_skills[skill_type]->m_properties[PROP_ID] = StringUtils::insertValues("@p%i_"+skillbar_propID, m_player_id);

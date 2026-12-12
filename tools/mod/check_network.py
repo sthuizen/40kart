@@ -84,6 +84,8 @@ def start(name, extra):
     env = dict(os.environ, APPDATA=str(profile), XDG_CONFIG_HOME=str(profile),
         XDG_DATA_HOME=str(profile / 'data'), XDG_CACHE_HOME=str(profile / 'cache'),
         SUPERTUXKART_DATADIR=str(fixture), SUPERTUXKART_ASSETS_DIR=str(fixture / ('assets' if assets else 'data')) + '/')
+    # Exercise the local preview's fallback against a classic client and server.
+    env['FORTYKART_HANDLING'] = 'faction' if name == 'client1' else 'classic'
     log = work / (name + '.log')
     output = log.open('w')
     handles.append(output)

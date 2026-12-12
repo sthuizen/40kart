@@ -1204,6 +1204,11 @@ void Skin::drawProgress(Widget* w, const core::recti &rect,
         ProgressBarWidget * progress = (ProgressBarWidget*)w;
         drawProgressBarInScreen(w, rect, progress->getValue(),
                                 w->m_deactivated);
+#ifndef SERVER_ONLY
+        // The bright skill fill needs contrast behind single-player labels.
+        if (w->getText().size() && w->getName().find("_skill_bar") != std::string::npos)
+            GL32_draw2DRectangle(SColor(145, 5, 17, 23), rect);
+#endif
     }
 }   // drawProgress
 

@@ -362,13 +362,14 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
     }
     else
 #endif
-    if (selection == "new" || selection == "story")
+    if (selection == "new" || selection == "story" || selection == "training")
     {
         NetworkConfig::get()->unsetNetworking();
         KartSelectionScreen* s = OfflineKartSelectionScreen::getInstance();
         s->setMultiplayer(false);
         s->setFromOverworld(false);
-        s->setFactionCircuit(selection == "story");
+        s->setFactionCircuit(selection == "story" ? "5_warhammer_circuit" :
+                            selection == "training" ? "6_faction_training" : "");
         s->push();
     }
     else if (selection == "multiplayer")
@@ -377,7 +378,7 @@ void MainMenuScreen::eventCallback(Widget* widget, const std::string& name,
         NetworkConfig::get()->unsetNetworking();
         s->setMultiplayer(true);
         s->setFromOverworld(false);
-        s->setFactionCircuit(false);
+        s->setFactionCircuit("");
         s->push();
     }
     else if (selection == "options")

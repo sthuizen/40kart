@@ -42,6 +42,8 @@ class KartPropertiesManager: public NoCopy
 {
 private:
     std::set<std::string> m_faction_roster;
+    std::map<std::string, std::unique_ptr<AbstractCharacteristic>> m_profiles;
+    std::map<std::string, std::string> m_traits;
     /** The list of all directories in which to search for karts. */
     static std::vector<std::string>          m_kart_search_path;
 
@@ -90,6 +92,8 @@ protected:
 public:
                              KartPropertiesManager();
                             ~KartPropertiesManager();
+    const AbstractCharacteristic* getFactionProfile(const std::string& id) const;
+    std::string getFactionTrait(const std::string& id) const;
     static void              removeKartSearchDirs();
     static void              addKartSearchDir       (const std::string &s);
     const KartProperties*    getKartById            (int i) const;

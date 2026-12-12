@@ -17,6 +17,17 @@ Limited and their respective rights holders.
 
 ![40-K(art) main menu](mods/previews/interface/menu.png)
 
+## Faction handling preview
+
+On Linux, launch **40-K(art) Faction Preview** or run
+`./tools/mod/play.sh --faction`. Pick **Training Cup** for three one-lap races.
+For the standard handling classes use `./tools/mod/play.sh --classic`.
+The two launch modes keep separate local settings and records. Network races
+always use classic handling. The preview is local to this development branch.
+The published installers below predate these changes.
+
+[Driving guide and balance checks](mods/FACTION_PREVIEW.md)
+
 ## Play
 
 - [Windows x64 test installer and checksums](https://github.com/sthuizen/40kart/releases/tag/40kart-network-test-v0.1.0).

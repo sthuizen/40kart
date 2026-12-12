@@ -1,11 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <roster name="40-K(art)" default="ultramarine_trike">
-  <kart id="ultramarine_trike" />
-  <kart id="ork_scrapbuggy" />
-  <kart id="eldar_gravbike" />
-  <kart id="necron_skimmer" />
-  <kart id="chaos_minidozer" />
-  <kart id="tau_monowheel" />
-  <kart id="guard_scoutwalker" />
-  <kart id="sister_sidecar" />
+  <!-- Optional local profiles. Multipliers apply after class and handicap. -->
+  <kart id="ultramarine_trike" trait="Formation Run  /  Draft behind a rival to charge in 20% less time.">
+    <engine power="*1.05" max-speed="*0.98"/>
+    <slipstream min-collect-time="*0.8"/>
+  </kart>
+  <kart id="ork_scrapbuggy" trait="Redline  /  Longer plasma bursts, slower acceleration.">
+    <engine power="*0.99" max-speed="*1.005"/>
+    <nitro duration="*1.2" consumption="*1.06"/>
+  </kart>
+  <kart id="eldar_gravbike" trait="Glide  /  Tight turns and quicker drift boosts.">
+    <turn radius="0:1.97 10:7.3 25:14.6 45:29.2"/>
+    <engine power="*0.955" max-speed="*0.985"/>
+    <skid time-till-bonus="*0.88 *0.88"/>
+  </kart>
+  <kart id="necron_skimmer" trait="Reassembly  /  Return from a rescue 25% sooner.">
+    <engine power="*1.04" max-speed="*0.99"/>
+    <rescue duration="*0.75"/>
+  </kart>
+  <kart id="chaos_minidozer" trait="Overdrive  /  More plasma speed at a higher fuel cost.">
+    <engine power="*1.02" max-speed="*0.985"/>
+    <nitro max-speed-increase="*1.2" consumption="*1.15"/>
+  </kart>
+  <kart id="tau_monowheel" trait="Economy Drive  /  Spend 8% less plasma per second.">
+    <engine power="*0.96" max-speed="*1.025"/>
+    <nitro consumption="*0.92" engine-force="*0.95"/>
+  </kart>
+  <kart id="guard_scoutwalker" trait="Quick March  /  Time the start for a 25% stronger launch.">
+    <engine power="*1.06" max-speed="*0.995" brake-factor="*1.08"/>
+    <startup boost="*1.25 *1.25"/>
+  </kart>
+  <kart id="sister_sidecar" trait="Crescendo  /  Hold a long drift for a 20% longer boost.">
+    <engine power="*0.97" max-speed="*1.01"/>
+    <skid bonus-time="*1.05 *1.2"/>
+  </kart>
 </roster>

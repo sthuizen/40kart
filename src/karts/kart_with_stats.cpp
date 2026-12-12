@@ -60,6 +60,15 @@ void KartWithStats::reset()
  */
 void KartWithStats::update(int ticks)
 {
+    // Registration happens in the base animation constructor, before
+    // derived animations set the end tick. Measure actual simulation time.
+    if (const auto* animation = getKartAnimation())
+    {
+        if (animation->getName() == "ExplosionAnimation")
+            m_explosion_time += stk_config->ticks2Time(ticks);
+        else if (animation->getName() == "RescueAnimation")
+            m_rescue_time += stk_config->ticks2Time(ticks);
+    }
     Kart::update(ticks);
     if(getSpeed()>m_top_speed        ) m_top_speed = getSpeed();
     float dt = stk_config->ticks2Time(ticks);
@@ -88,12 +97,10 @@ void KartWithStats::setKartAnimation(AbstractKartAnimation *ka)
     if(ka && ka->getName()=="ExplosionAnimation")
     {
         m_explosion_count ++;
-        m_explosion_time += ka->getAnimationTimer();
     }
     else if(ka && ka->getName()=="RescueAnimation")
     {
         m_rescue_count ++;
-        m_rescue_time += ka->getAnimationTimer();
     }
 }   // setKartAnimation
 

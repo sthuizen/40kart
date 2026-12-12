@@ -129,6 +129,15 @@ std::shared_ptr<AbstractKart> ProfileWorld::createKart
         std::make_shared<KartWithStats>(kart_ident, /*world kart id*/ index,
         /*position*/ index + 1, init_pos, handicap);
     new_kart->init(RaceManager::KT_AI);
+    const auto* stats = new_kart->getKartProperties();
+    Log::verbose("Handling", "%s power=%.4f speed=%.4f plasma=%.4f "
+        "draft=%.4f duration=%.4f drift=%.4f recovery=%.4f "
+        "surge=%.4f launch=%.4f bonus=%.4f",
+        kart_ident.c_str(), stats->getEnginePower(), stats->getEngineMaxSpeed(),
+        stats->getNitroConsumption(), stats->getSlipstreamMinCollectTime(),
+        stats->getNitroDuration(), stats->getSkidTimeTillBonus().front(),
+        stats->getRescueDuration(), stats->getNitroMaxSpeedIncrease(),
+        stats->getStartupBoost().front(), stats->getSkidBonusTime().back());
     if (m_vehicle_audio_audit)
         Log::info("VehicleAudioAudit", "kart=%s engine=%s skid=%s",
             kart_ident.c_str(), new_kart->getKartProperties()->getEngineSfxType().c_str(),

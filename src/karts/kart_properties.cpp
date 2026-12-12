@@ -162,7 +162,7 @@ void KartProperties::copyForPlayer(const KartProperties *source,
 
         // Combine the characteristics for this object. We can't copy it because
         // this object has other pointers (to m_characteristic).
-        combineCharacteristics(h);
+        combineCharacteristics(h, true);
     }
 }   // copyForPlayer
 
@@ -430,7 +430,7 @@ void KartProperties::adjustForOnlineAddonKart(const KartProperties* source)
 }  // adjustForOnlineAddonKart
 
 //-----------------------------------------------------------------------------
-void KartProperties::combineCharacteristics(HandicapLevel handicap)
+void KartProperties::combineCharacteristics(HandicapLevel handicap, bool for_player)
 {
     m_combined_characteristic = std::make_shared<CombinedCharacteristic>();
     m_combined_characteristic->addCharacteristic(kart_properties_manager->
@@ -458,6 +458,13 @@ void KartProperties::combineCharacteristics(HandicapLevel handicap)
         getPlayerCharacteristic(getHandicapAsString(handicap)));
 
     m_combined_characteristic->addCharacteristic(m_characteristic.get());
+    // Only modify the per-race copy and its selection-screen preview.
+    // Keep the shared master independent of the current network session.
+    if (for_player)
+    {
+        if (const auto* profile = kart_properties_manager->getFactionProfile(m_ident))
+            m_combined_characteristic->addCharacteristic(profile);
+    }
     m_cached_characteristic = std::make_shared<CachedCharacteristic>
         (m_combined_characteristic.get());
 }   // combineCharacteristics

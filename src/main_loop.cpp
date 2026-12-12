@@ -608,11 +608,12 @@ void MainLoop::run()
                     {
                         auto menu = MainMenuScreen::getInstance();
                         if (m_interface_audit == "roster" || m_interface_audit == "setup" ||
-                            m_interface_audit == "circuit" || m_interface_audit == "tracks" ||
+                            m_interface_audit == "circuit" || m_interface_audit == "training" || m_interface_audit == "tracks" ||
                             m_interface_audit == "multiplayer" || m_interface_audit == "network" || race_audit)
                         {
                             auto ribbon = menu->getWidget<GUIEngine::RibbonWidget>("menu_toprow");
                             ribbon->select(m_interface_audit == "circuit" ? "story" :
+                                m_interface_audit == "training" ? "training" :
                                 m_interface_audit == "multiplayer" ? "multiplayer" :
                                 m_interface_audit == "network" ? "online" : "new", 0);
                             menu->eventCallback(ribbon, "menu_toprow", 0);
@@ -624,7 +625,7 @@ void MainLoop::run()
                         else if (m_interface_audit == "credits") CreditsScreen::getInstance()->push();
                     }
                     if (previous < 1.3f && m_interface_audit_time >= 1.3f &&
-                        (m_interface_audit == "setup" || m_interface_audit == "circuit" || m_interface_audit == "tracks" || race_audit))
+                        (m_interface_audit == "setup" || m_interface_audit == "circuit" || m_interface_audit == "training" || m_interface_audit == "tracks" || race_audit))
                     {
                         auto karts = OfflineKartSelectionScreen::getInstance();
                         karts->eventCallback(karts->getWidget("continue"), "continue", 0);

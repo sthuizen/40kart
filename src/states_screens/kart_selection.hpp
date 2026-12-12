@@ -65,7 +65,7 @@ protected:
 
     /** Whether this screen is being visited from overworld or not */
     bool m_from_overworld;
-    bool m_faction_circuit = false;
+    std::string m_faction_circuit;
 
     bool m_go_to_overworld_next;
 
@@ -148,7 +148,7 @@ public:
 
     /** \brief Set whether this screen is being visited from overworld or not */
     void setFromOverworld(bool from_overworld) { m_from_overworld = from_overworld; }
-    void setFactionCircuit(bool circuit) { m_faction_circuit = circuit; }
+    void setFactionCircuit(const std::string& circuit) { m_faction_circuit = circuit; }
 
     void setGoToOverworldNext() { m_go_to_overworld_next = true; }
 

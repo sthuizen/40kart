@@ -37,6 +37,8 @@
 
 #include <algorithm>
 #include <ctime>
+#include <cstdlib>
+#include "network/network_config.hpp"
 #include <stdio.h>
 #include <stdexcept>
 #include <iostream>
@@ -59,11 +61,22 @@ KartPropertiesManager::KartPropertiesManager()
     auto roster = std::unique_ptr<XMLNode>(file_manager->createXMLTree(roster_file));
     if (!roster || roster->getName() != "roster")
         Log::fatal("40Kart", "The faction roster is missing or invalid.");
+    const char* mode = std::getenv("FORTYKART_HANDLING");
+    const bool enhanced = mode && std::string(mode) == "faction";
     for (unsigned int i = 0; i < roster->getNumNodes(); i++)
     {
         std::string id;
         roster->getNode(i)->get("id", &id);
-        if (!id.empty()) m_faction_roster.insert(id);
+        if (id.empty() || !m_faction_roster.insert(id).second)
+            Log::fatal("40Kart", "Invalid or duplicate faction id: %s", id.c_str());
+        if (enhanced)
+        {
+            const XMLNode* kart = roster->getNode(i);
+            kart->get("trait", &m_traits[id]);
+            if (m_traits[id].empty())
+                Log::fatal("40Kart", "Missing trait for %s", id.c_str());
+            m_profiles[id].reset(new XmlCharacteristic(kart));
+        }
     }
     m_current_favorite_status = NULL;
     m_hat_name = "";
@@ -78,6 +91,26 @@ KartPropertiesManager::~KartPropertiesManager()
 }   // ~KartPropertiesManager
 
 //-----------------------------------------------------------------------------
+// Check network state at race creation, since a local game can join a
+// classic LAN server without restarting the process.
+const AbstractCharacteristic* KartPropertiesManager::getFactionProfile(
+    const std::string& id) const
+{
+    auto it = m_profiles.find(id);
+    if (it == m_profiles.end() || NetworkConfig::get()->isNetworking())
+        return nullptr;
+    return it->second.get();
+}
+
+std::string KartPropertiesManager::getFactionTrait(const std::string& id) const
+{
+    if (m_profiles.empty() || NetworkConfig::get()->isNetworking())
+        return "Classic handling  /  Standard vehicle classes";
+    auto it = m_traits.find(id);
+    return it == m_traits.end() ? "Random faction  /  Let the grid decide"
+                                : it->second;
+}
+
 void KartPropertiesManager::removeKartSearchDirs()
 {
     m_kart_search_path.clear();

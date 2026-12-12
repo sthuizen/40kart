@@ -1,0 +1,5 @@
+<supertuxkart_grand_prix name="Training Cup">
+  <track id="macragge_outpost" laps="1" reverse="false" />
+  <track id="eldar_spirit_garden" laps="1" reverse="false" />
+  <track id="necron_tombway" laps="1" reverse="false" />
+</supertuxkart_grand_prix>
