@@ -518,6 +518,25 @@ that skips the GPU palette assertion while retaining the gameplay audit.
 
 ## Ultramarine combat trike
 
+The HD prototype adds articulated gauntlet bands, inset red lenses, a layered
+chest emblem, rear turbine vents, a chapter badge, springs and striped wheel
+rims. The kart shares a 2048 × 2048 colour atlas across its body and wheels.
+The 1024 × 1024 normal and gloss maps add relief and reflections with advanced
+lighting enabled. [Surface generator](../tools/mod/trike_finish.py) uses
+Blender's bundled NumPy. The body retains its original physics dimensions.
+Run `python tools/mod/check_ultramarine.py` after exporting.
+
+The [Macragge start gate](source/macragge-outpost/start-gate.blend) is a
+separate editable scene. It uses the existing outpost palette and the
+original non-colliding placement. Rebuild only the gate from the checkout
+root with the following command.
+
+```bash
+OUTPOST_GATE_ONLY=1 tools/mod/blender.sh -b --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_outpost.py
+python tools/mod/check_outpost.py
+```
+
 The design includes blue power armour, gold shoulder trim, raised chapter and
 tactical markings, a backpack, red eye slits, chunky boots, a little saddle,
 bicycle bell, three independently rotating wheels, and soft exhaust puffs.
@@ -600,7 +619,7 @@ Open it with the project launcher to enable the STK export tools:
 ```
 
 The source scene includes the labelled armour pieces, a seven-bone rig,
-animation markers, palette materials and a studio lighting setup. The floor,
+animation markers, packed enamel and normal maps, and a studio lighting setup. The floor,
 camera and lights are presentation objects and should not be exported as kart parts.
 
 The generator is also versioned, so the whole asset can be recreated:

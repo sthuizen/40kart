@@ -7,7 +7,8 @@ Blender coordinates: +Y forwards, +Z up. STK export maps those to +Z and +Y.
 from pathlib import Path
 import math
 import runpy
-import subprocess
+import os
+import sys
 import xml.etree.ElementTree as ET
 
 import bpy
@@ -27,10 +28,13 @@ scene = bpy.context.scene
 scene.frame_start, scene.frame_end = 1, 240
 scene.render.fps = 25
 
-# One tiny palette texture means one texture bind for the whole kart in-game.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from trike_finish import paint, project
+
+# Shared panel finishes keep the whole rig on one atlas.
 SWATCHES = {
-    "blue": (0.035, 0.19, 0.60), "blue_light": (0.075, 0.32, 0.84),
-    "blue_dark": (0.018, 0.055, 0.17), "gold": (0.88, 0.57, 0.16),
+    "blue": (0.075, 0.31, 0.73), "blue_light": (0.14, 0.44, 0.92),
+    "blue_dark": (0.018, 0.055, 0.17), "gold": (0.96, 0.64, 0.21),
     "gold_light": (1.0, 0.77, 0.33), "white": (0.91, 0.94, 0.96),
     "rubber": (0.025, 0.032, 0.045), "tread": (0.075, 0.09, 0.12),
     "steel": (0.31, 0.39, 0.48), "dark_steel": (0.11, 0.15, 0.20),
@@ -38,17 +42,8 @@ SWATCHES = {
     "leather": (0.20, 0.07, 0.035), "parchment": (0.87, 0.73, 0.46),
     "lamp": (1.0, 0.89, 0.57), "black": (0.008, 0.012, 0.022),
 }
-palette = bpy.data.images.new("trike_palette.png", width=128, height=128)
-pixels = []
-colors = list(SWATCHES.values())
-for y in range(128):
-    for x in range(128):
-        rgb = colors[(y // 32) * 4 + x // 32]
-        pixels.extend((*rgb, 1.0))
-palette.pixels.foreach_set(pixels)
-palette.filepath_raw = str(OUT / "trike_palette.png")
-palette.file_format = "PNG"
-palette.save()
+enamel, relief, gloss = paint(OUT, SWATCHES)
+gloss.use_fake_user = True  # The game shader reads this map via materials.xml.
 materials = {}
 for index, (name, color) in enumerate(SWATCHES.items()):
     mat = bpy.data.materials.new(name)
@@ -56,8 +51,15 @@ for index, (name, color) in enumerate(SWATCHES.items()):
     mat.use_nodes = True
     shader = mat.node_tree.nodes.get("Principled BSDF")
     texture = mat.node_tree.nodes.new("ShaderNodeTexImage")
-    texture.image = palette
-    texture.interpolation = "Closest"
+    texture.image = enamel
+    texture.location = (-500, 300)
+    bump = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    bump.image = relief
+    bump.location = (-730, -40)
+    normal = mat.node_tree.nodes.new("ShaderNodeNormalMap")
+    normal.location = (-400, -40)
+    mat.node_tree.links.new(bump.outputs["Color"], normal.inputs["Color"])
+    mat.node_tree.links.new(normal.outputs["Normal"], shader.inputs["Normal"])
     mat.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
     shader.inputs["Roughness"].default_value = 0.34 if "gold" in name else 0.48
     shader.inputs["Metallic"].default_value = 0.65 if name in ("gold", "gold_light", "steel", "dark_steel") else 0.12
@@ -85,9 +87,7 @@ def finish(obj, name, color, bone="Rider", bevel=0.0, smooth=False):
     mat, tile = materials[color]
     obj.data.materials.clear()
     obj.data.materials.append(mat)
-    uv = obj.data.uv_layers.active or obj.data.uv_layers.new(name="Palette")
-    for loop in uv.data:
-        loop.uv = ((tile % 4 + 0.5) / 4, (tile // 4 + 0.5) / 4)
+    project(obj.data, tile)
     if smooth:
         for polygon in obj.data.polygons:
             polygon.use_smooth = True
@@ -108,7 +108,7 @@ def box(name, location, size, color, bone="Rider", bevel=0.025, rotation=None):
 
 
 def ellipsoid(name, location, size, color, bone="Rider"):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1, location=location)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24 if name == "Helmet dome" else 12, ring_count=14 if name == "Helmet dome" else 6, radius=1, location=location)
     obj = bpy.context.object
     obj.scale = size
     return finish(obj, name, color, bone, smooth=True)
@@ -179,14 +179,14 @@ for side in (-1, 1):
     rod("Front fork", (side * 0.115, 0.48, 0.24), (side * 0.115, 0.38, 0.52), 0.021, "gold", "Chassis")
 cylinder("Bicycle bell", (-0.12, 0.30, 0.91), 0.042, 0.026, "gold_light", "Chassis")
 rod("Bell striker", (-0.15, 0.29, 0.92), (-0.18, 0.28, 0.94), 0.009, "steel", "Chassis")
-cylinder("Headlamp gold rim", (0, 0.54, 0.51), 0.071, 0.04, "gold", "Chassis", (0, 1, 0))
-cylinder("Warm little headlamp", (0, 0.565, 0.51), 0.055, 0.012, "lamp", "Chassis", (0, 1, 0))
 # Oversized exhaust with a dark hollow opening, behind the left rear wheel.
 rod("Exhaust riser", (-0.25, -0.38, 0.38), (-0.27, -0.57, 0.62), 0.067, "steel", "Chassis")
 cylinder("Exhaust collar", (-0.27, -0.60, 0.64), 0.088, 0.15, "gold", "Chassis", (0, -1, 0.1))
 cylinder("Exhaust opening", (-0.27, -0.681, 0.648), 0.063, 0.008, "black", "Chassis", (0, -1, 0.1))
-box("Tiny number plate", (0.14, -0.558, 0.45), (0.15, 0.015, 0.10), "white", "Chassis", 0.008)
-for x in (0.115, 0.14, 0.165):
+box("Tiny number plate", (0, -0.558, 0.45), (0.15, 0.015, 0.10), "white", "Chassis", 0.008)
+for angle in (-.49,.49):
+    box("Number X", (-.036,-.57,.45), (.011,.008,.062), "blue_dark", "Chassis", .002,(0,angle,0))
+for x in (0, .021, .042):
     box("Number XIII", (x, -0.57, 0.45), (0.01, 0.008, 0.06), "blue_dark", "Chassis", 0.002)
 
 # Seated adult proportions, thick boots outside a vehicle narrower than his hips.
@@ -213,22 +213,25 @@ box("Broad breastplate", (0, -0.07, 1.34), (0.66, 0.40, 0.40), "blue", bevel=0.0
 box("Lower chest plate", (0, 0.03, 1.12), (0.45, 0.26, 0.16), "blue_light", bevel=0.045)
 for z in (1.04, 1.105, 1.17):
     box("Abdominal armour rib", (0, 0.172, z), (0.29, 0.025, 0.035), "blue_dark", bevel=0.008)
+# Overlapping chased gold feathers flank the raised central badge.
 for side in (-1, 1):
-    for n in range(4):
-        x = side * (0.075 + 0.044 * n)
-        feather = box("Gold chest eagle feather", (x, 0.148, 1.37 - n * 0.019), (0.075, 0.025, 0.045 + n * 0.012), "gold_light", bevel=0.009)
-        feather.rotation_euler.y = side * -0.25
-ellipsoid("Chest eagle skull", (0, 0.172, 1.36), (0.046, 0.027, 0.052), "gold_light")
+    for j in range(3):
+        z = 1.44 - .042*j
+        w = .258 - .048*j
+        plate("Swept breastplate wing", [(side*x,.153,z+dz) for x,dz in
+              [(.032,-.016),(w,.035),(w-.038,-.018),(.045,-.055)]], "gold_light" if j==0 else "gold")
+ellipsoid("Chest eagle skull", (0, .168, 1.37), (.064, .031, .071), "gold_light")
+box("Skull teeth", (0,.184,1.316), (.067,.034,.044), "gold", bevel=.009)
 for side in (-1, 1):
-    ellipsoid("Skull eye", (side * 0.019, 0.197, 1.37), (0.01, 0.005, 0.008), "blue_dark")
+    ellipsoid("Skull eye", (side*.025,.197,1.377), (.017,.007,.014), "blue_dark")
 
 # Massive gold-edged pauldrons. The chapter U is real raised geometry.
 for side in (-1, 1):
-    box("Gold pauldron rim", (side * 0.46, -0.10, 1.48), (0.47, 0.51, 0.42), "gold", bevel=0.13)
-    box("Blue pauldron shell", (side * 0.48, -0.10, 1.48), (0.45, 0.58, 0.34), "blue", bevel=0.10)
+    box("Gold pauldron rim", (side * 0.46, -0.10, 1.48), (0.486, 0.62, 0.46), "gold", bevel=0.135)
+    box("Blue pauldron shell", (side * 0.48, -0.10, 1.48), (0.45, 0.645, 0.37), "blue", bevel=0.10)
     # Shoulder studs catch light without adding noisy texture detail.
-    for y in (-0.22, -0.10, 0.02):
-        ellipsoid("Pauldron gold stud", (side * 0.703, y, 1.42), (0.018, 0.018, 0.018), "gold_light")
+    for y in (-0.215, -0.10, 0.015):
+        ellipsoid("Pauldron gold stud", (side * 0.697, y, 1.319), (0.018, 0.018, 0.018), "gold_light")
     if side == -1:
         points = [(side * 0.714, 0.005, 1.61), (side * 0.714, 0.005, 1.50)]
         points += [(side * 0.714, -0.095 + 0.10 * math.cos(t), 1.50 - 0.10 * math.sin(t)) for t in [i * math.pi / 12 for i in range(13)]]
@@ -261,30 +264,284 @@ for side in (-1, 1):
     cylinder("Backpack vent darkness", (side * 0.30, -0.593, 1.48), 0.08, 0.014, "black", axis=(0, -1, 0))
     for n in range(3):
         box("Backpack vent grille", (side * 0.30, -0.605, 1.43 + n * 0.05), (0.13, 0.012, 0.015), "steel", bevel=0.003)
+for side in (-1,1):
+    box("Vent power feed",(.287*side,-.516,1.256),(.091,.074,.215),"dark_steel",bevel=.018)
+    for i in range(3):
+        box("Feed fin",(.287*side,-.537,1.202+i*.043),(.115,.061,.018),"gold",bevel=.004)
 box("Backpack chapter stripe", (0, -0.59, 1.33), (0.06, 0.015, 0.28), "white", bevel=0.005)
 
 # Helmet: dome, fierce brow, red eye slits and a compact respirator grille.
 cylinder("Neck seal", (0, -0.10, 1.59), 0.14, 0.12, "rubber", "Head")
 ellipsoid("Helmet dome", (0, -0.09, 1.79), (0.215, 0.225, 0.245), "blue", "Head")
 box("Helmet jaw", (0, 0.035, 1.70), (0.33, 0.24, 0.19), "blue", "Head", 0.055)
-box("Black recessed visor", (0, 0.114, 1.81), (0.34, 0.075, 0.080), "blue_dark", "Head", 0.022)
+box("Obsidian visor gasket", (0, 0.132, 1.811), (0.354, 0.084, 0.092), "black", "Head", 0.023)
 for side in (-1, 1):
-    plate("Angular red eye", [(side * 0.025, 0.159, 1.817), (side * 0.155, 0.145, 1.835), (side * 0.145, 0.158, 1.803), (side * 0.045, 0.17, 1.792)], "eye", "Head")
-    box("Heavy helmet brow", (side * 0.099, 0.137, 1.862), (0.18, 0.068, 0.037), "blue_light", "Head", 0.011, (0, side * 0.10, 0))
+
+    def mask(name, profile, shade, y):
+        plate(name, [(side * x, y - 0.10 * x, z) for x, z in profile], shade, "Head", 0.012)
+
+    mask("Ruby lens", [(0.012, 1.813), (0.161, 1.845), (0.138, 1.799), (0.035, 1.785)], "eye", 0.197)
+    mask("Lens reflection", [(0.04, 1.809), (0.14, 1.833), (0.115, 1.819)], "lamp", 0.202)
+    mask("Swept visor brow", [(0.0, 1.825), (0.18, 1.86), (0.16, 1.899), (0.0, 1.87)], "blue_light", 0.198)
+    mask("Cheek armour", [(0.071, 1.773), (0.183, 1.791), (0.167, 1.66), (0.09, 1.64)], "blue", 0.19)
     box("Cheek guard", (side * 0.153, 0.119, 1.71), (0.084, 0.125, 0.13), "blue_light", "Head", 0.025)
-    cylinder("Helmet ear disc", (side * 0.208, -0.055, 1.76), 0.071, 0.04, "blue_dark", "Head", (1, 0, 0))
-    cylinder("Helmet ear cap", (side * 0.23, -0.055, 1.76), 0.042, 0.01, "steel", "Head", (1, 0, 0))
-box("Respirator housing", (0, 0.19, 1.705), (0.18, 0.12, 0.13), "dark_steel", "Head", 0.025)
-for n in range(3):
-    box("Respirator silver grille", (0, 0.257, 1.67 + n * 0.036), (0.13, 0.012, 0.012), "steel", "Head", 0.003)
-line("White helmet crest", [(0, 0.05, 2.004), (0, -0.08, 2.035), (0, -0.20, 2.005), (0, -0.29, 1.94)], 0.026, "white", "Head")
-ellipsoid("Helmet forehead stud", (0, 0.108, 1.94), (0.028, 0.012, 0.031), "gold_light", "Head")
+    for x, r, shade in [
+        (0.208, 0.083, "blue_dark"),
+        (0.23, 0.066, "gold"),
+        (0.245, 0.051, "steel"),
+        (0.257, 0.027, "black"),
+    ]:
+        cylinder("Headset", (side * x, -0.055, 1.76), r, 0.022, shade, "Head", (1, 0, 0))
+    line(
+        "Breathing hose",
+        [
+            (side * x, y, z)
+            for x, y, z in [
+                (0.195, -0.04, 1.71),
+                (0.205, 0.075, 1.663),
+                (0.168, 0.181, 1.644),
+                (0.102, 0.223, 1.689),
+            ]
+        ],
+        0.024,
+        "rubber",
+        "Head",
+    )
+    cylinder("Intake collar", (side * 0.114, 0.22, 1.684), 0.036, 0.036, "gold", "Head", (1, 0, 0), 10)
+    cylinder("Filter", (side * 0.15, 0.215, 1.68), 0.028, 0.016, "dark_steel", "Head", (1, 0, 0), 10)
+    cylinder("Cheek stud", (side * 0.143, 0.183, 1.743), 0.011, 0.013, "gold_light", "Head", (0, 1, 0), 8)
+box("Respirator housing", (0, 0.195, 1.703), (0.201, 0.125, 0.147), "blue_dark", "Head", 0.03)
+box("Filter recess", (0, 0.253, 1.705), (0.157, 0.022, 0.115), "black", "Head", 0.014)
+for n in range(-2, 3):
+    box(
+        "Respirator grille",
+        (n * 0.031, 0.27, 1.704),
+        (0.014, 0.014, 0.102 - 0.013 * abs(n)),
+        "steel",
+        "Head",
+        0.004,
+    )
+# The helmet crest and front bumper define the original collision envelope.
+line(
+    "White helmet crest",
+    [(0, 0.05, 2.004), (0, -0.08, 2.035), (0, -0.20, 2.005), (0, -0.29, 1.94)],
+    0.026,
+    "white",
+    "Head",
+)
+for j in range(14):
+    a, b = j * 0.17 - 0.32, (j + 1) * 0.17 - 0.32
+    plate(
+        "Ivory helmet band",
+        [
+            (x, -0.09 + 0.236 * math.sin(t), 1.79 + 0.257 * math.cos(t))
+            for x, t in [(-0.033, a), (0.033, a), (0.033, b), (-0.033, b)]
+        ],
+        "white",
+        "Head",
+        0.009,
+    )
+cylinder("Forehead crest", (0, 0.112, 1.936), 0.038, 0.026, "gold", "Head", (0, 1, 0), 6)
+cylinder("Forehead ruby", (0, 0.13, 1.936), 0.021, 0.013, "red", "Head", (0, 1, 0), 6)
 
 # A wax purity seal with tiny illegible lines, on the right breastplate.
-box("Purity parchment", (0.23, 0.155, 1.24), (0.075, 0.014, 0.15), "parchment", bevel=0.004, rotation=(0, 0.12, -0.10))
+box(
+    "Purity parchment",
+    (0.23, 0.155, 1.24),
+    (0.075, 0.014, 0.15),
+    "parchment",
+    bevel=0.004,
+    rotation=(0, 0.12, -0.10),
+)
 cylinder("Red wax seal", (0.23, 0.173, 1.33), 0.042, 0.018, "red", axis=(0, 1, 0))
 for n in range(4):
-    box("Parchment tiny writing", (0.23, 0.169, 1.20 + n * 0.025), (0.045, 0.004, 0.005), "leather", bevel=0.001)
+    box(
+        "Parchment tiny writing",
+        (0.23, 0.169, 1.20 + n * 0.025),
+        (0.045, 0.004, 0.005),
+        "leather",
+        bevel=0.001,
+    )
+
+
+# Trim, fasteners and articulated forearm guards.
+for side, label in ((-1, "Left"), (1, "Right")):
+    x = 0.48 * side
+    for direction in (-1, 1):
+        y = -0.1 + direction * 0.225
+        line(
+            "Pauldron piping",
+            [
+                (side * u, y + direction * v, z)
+                for u, v, z in [
+                    (0.35, 0.061, 1.337),
+                    (0.55, 0.063, 1.337),
+                    (0.637, 0.046, 1.36),
+                    (0.698, 0.012, 1.42),
+                    (0.704, -0.02, 1.54),
+                    (0.671, -0.012, 1.608),
+                    (0.604, 0.012, 1.66),
+                    (0.37, 0.012, 1.66),
+                ]
+            ],
+            0.014,
+            "gold_light",
+        )
+        for u in (0.39, 0.48, 0.57):
+            cylinder(
+                "Shoulder fastener",
+                (u * side, -0.1 + direction * 0.322, 1.417),
+                0.014,
+                0.018,
+                "gold_light",
+                axis=(0, direction, 0),
+                vertices=8,
+            )
+    # Veteran service stripes on the leading face.
+    for i in range(2):
+        box(
+            "Veteran stripe",
+            (side * (0.438 + i * 0.063), 0.226, 1.524),
+            (0.033, 0.012, 0.116),
+            "white",
+            bevel=0.003,
+            rotation=(0, side * 0.37, 0),
+        )
+    bone = label + "Forearm"
+    elbow, hand = Vector((side * 0.58, 0.12, 1.10)), Vector((side * 0.25, 0.30, 0.89))
+    for t, r, width, shade in [
+        (0.17, 0.134, 0.052, "blue_dark"),
+        (0.26, 0.136, 0.024, "gold"),
+        (0.54, 0.134, 0.11, "blue"),
+        (0.73, 0.135, 0.028, "gold_light"),
+    ]:
+        cylinder("Gauntlet band", elbow.lerp(hand, t), r, width, shade, bone, elbow - hand)
+    for i in range(3):
+        box(
+            "Finger plate",
+            (side * (0.202 + 0.049 * i), 0.383, 0.894),
+            (0.042, 0.059, 0.071),
+            "blue_light",
+            bone,
+            0.012,
+        )
+    box("Knee trim", (x, 0.461, 0.663), (0.205, 0.043, 0.193), "gold", bevel=0.031)
+    box("Knee enamel", (x, 0.479, 0.663), (0.17, 0.031, 0.157), "blue", bevel=0.022)
+    for i in range(2):
+        box(
+            "Knee service marker",
+            (x + side * (i - 0.5) * 0.048, 0.497, 0.66),
+            (0.018, 0.01, 0.092),
+            "white",
+            bevel=0.003,
+            rotation=(0, -0.25, 0),
+        )
+    for n in range(3):
+        box(
+            "Foot armour",
+            (x, 0.385 + 0.055 * n, 0.443 - 0.012 * n),
+            (0.263, 0.06, 0.04),
+            "blue_light",
+            bevel=0.014,
+        )
+    box("Toe cap", (x, 0.527, 0.31), (0.282, 0.066, 0.14), "blue_dark", bevel=0.028)
+    box("Toe trim", (x, 0.556, 0.32), (0.219, 0.012, 0.023), "gold", bevel=0.004)
+    cylinder("Knee pivot", (side * 0.605, 0.307, 0.668), 0.078, 0.055, "blue_dark", axis=(1, 0, 0))
+    cylinder("Pivot bolt", (side * 0.64, 0.307, 0.668), 0.048, 0.029, "gold", axis=(1, 0, 0), vertices=8)
+    # Reinforced forks with compressed springs.
+    rod("Fork housing", (side * 0.115, 0.5, 0.22), (side * 0.115, 0.462, 0.378), 0.035, "steel", "Chassis")
+    for n in range(5):
+        cylinder(
+            "Spring",
+            (side * 0.115, 0.49 - n * 0.005, 0.29 + n * 0.019),
+            0.04,
+            0.012,
+            "gold",
+            "Chassis",
+            (0, -0.25, 1),
+            10,
+        )
+    # Rear pack, racing lamps and coolant conduits.
+    line(
+        "Coolant hose",
+        [
+            (side * u, y, z)
+            for u, y, z in [
+                (0.29, -0.46, 1.42),
+                (0.299, -0.5, 1.218),
+                (0.24, -0.53, 1.094),
+                (0.14, -0.5, 1.14),
+            ]
+        ],
+        0.035,
+        "rubber",
+    )
+    cylinder(
+        "Turbine outer ring", (0.3 * side, -0.577, 1.48), 0.117, 0.024, "gold", axis=(0, 1, 0), vertices=24
+    )
+    for n in range(3):
+        box("Vent light", (0.3 * side, -0.604, 1.45 + n * 0.044), (0.099, 0.01, 0.012), "eye", bevel=0.002)
+    box(
+        "Brake housing", (0.135 * side, -0.55, 0.487), (0.087, 0.039, 0.069), "dark_steel", "Chassis", 0.012
+    )
+    box("Tail light", (0.135 * side, -0.57, 0.49), (0.072, 0.021, 0.038), "eye", "Chassis", 0.008)
+    for n in range(3):
+        box(
+            "Rear grille",
+            (0.145 * side, -0.59, 1.213 + n * 0.041),
+            (0.107, 0.035, 0.021),
+            "steel",
+            bevel=0.006,
+        )
+    box("Pack spine", (0.19 * side, -0.567, 1.38), (0.029, 0.058, 0.325), "gold", bevel=0.008)
+    rod(
+        "Rear suspension",
+        (side * 0.276, -0.37, 0.204),
+        (side * 0.16, -0.396, 0.54),
+        0.032,
+        "steel",
+        "Chassis",
+    )
+
+# Inset rear chapter badge, visible from the chase camera.
+cylinder("Chapter medallion", (0, -0.608, 1.418), 0.146, 0.051, "gold", axis=(0, -1, 0), vertices=24)
+cylinder("Enamel ground", (0, -0.636, 1.418), 0.121, 0.021, "blue_dark", axis=(0, -1, 0), vertices=24)
+arc = [
+    (0.072 * math.cos(i * math.pi / 16), -0.658, 1.424 - 0.072 * math.sin(i * math.pi / 16))
+    for i in range(17)
+]
+line("Rear chapter U", [(0.072, -0.658, 1.482)] + arc + [(-0.072, -0.658, 1.482)], 0.017, "white")
+for x in (-0.072, 0.072):
+    box("Chapter serif", (x, -0.658, 1.483), (0.054, 0.024, 0.024), "white", bevel=0.004)
+
+# Curved mudguard and inset racing stripe follow the front tyre.
+for width, radius, shade in [(0.105, 0.263, "gold"), (0.089, 0.269, "blue"), (0.022, 0.274, "white")]:
+    for i in range(7):
+        a = -0.608 + i * 0.132
+        plate(
+            "Front mudguard",
+            [
+                (x, 0.49 + radius * math.sin(t), 0.22 + radius * math.cos(t))
+                for x, t in [(-width, a), (width, a), (width, a + 0.132), (-width, a + 0.132)]
+            ],
+            shade,
+            "Chassis",
+            0.009,
+        )
+for side in (-1, 1):
+    rod("Guard stay", (side * 0.1, 0.488, 0.224), (side * 0.1, 0.568, 0.462), 0.011, "gold", "Chassis")
+    for j in range(3):
+        box(
+            "Nose louvre",
+            (side * 0.116, 0.511, 0.475 + j * 0.027),
+            (0.06, 0.018, 0.014),
+            "blue_dark",
+            "Chassis",
+            0.003,
+        )
+cylinder("Lamp bezel", (0, 0.525, 0.545), 0.091, 0.038, "gold_light", "Chassis", (0, 1, 0), 24)
+cylinder("Lamp gasket", (0, 0.549, 0.545), 0.076, 0.018, "dark_steel", "Chassis", (0, 1, 0), 24)
+ellipsoid("Domed lamp", (0, 0.558, 0.545), (0.063, 0.023, 0.063), "lamp", "Chassis")
 
 
 def make_wheel(name, center, radius, width):
@@ -293,16 +550,87 @@ def make_wheel(name, center, radius, width):
     cylinder(name + " fat tyre", center, radius, width, "rubber", None, (1, 0, 0), 24)
     for side in (-1, 1):
         x = center[0] + side * (width / 2 + 0.006)
-        cylinder(name + " sidewall", (x, center[1], center[2]), radius * 0.79, 0.014, "tread", None, (1, 0, 0), 24)
-        cylinder(name + " gold hub rim", (x + side * 0.01, center[1], center[2]), radius * 0.53, 0.019, "gold", None, (1, 0, 0))
-        cylinder(name + " blue hub", (x + side * 0.022, center[1], center[2]), radius * 0.36, 0.02, "blue_light", None, (1, 0, 0))
-        cylinder(name + " axle bolt", (x + side * 0.038, center[1], center[2]), radius * 0.12, 0.018, "steel", None, (1, 0, 0), 6)
+        cylinder(
+            name + " sidewall",
+            (x, center[1], center[2]),
+            radius * 0.79,
+            0.014,
+            "tread",
+            None,
+            (1, 0, 0),
+            24,
+        )
+        cylinder(
+            name + " gold hub rim",
+            (x + side * 0.01, center[1], center[2]),
+            radius * 0.53,
+            0.019,
+            "gold",
+            None,
+            (1, 0, 0),
+        )
+        cylinder(
+            name + " blue hub",
+            (x + side * 0.022, center[1], center[2]),
+            radius * 0.36,
+            0.02,
+            "blue_light",
+            None,
+            (1, 0, 0),
+        )
+        cylinder(
+            name + " axle bolt",
+            (x + side * 0.038, center[1], center[2]),
+            radius * 0.12,
+            0.018,
+            "steel",
+            None,
+            (1, 0, 0),
+            6,
+        )
         for angle in [i * math.tau / 5 for i in range(5)]:
-            ellipsoid(name + " hub rivet", (x + side * 0.035, center[1] + radius * 0.42 * math.cos(angle), center[2] + radius * 0.42 * math.sin(angle)), (0.008, 0.008, 0.008), "gold_light", None)
+            ellipsoid(
+                name + " hub rivet",
+                (
+                    x + side * 0.035,
+                    center[1] + radius * 0.42 * math.cos(angle),
+                    center[2] + radius * 0.42 * math.sin(angle),
+                ),
+                (0.008, 0.008, 0.008),
+                "gold_light",
+                None,
+            )
+        line(
+            "Sidewall pinstripe",
+            [
+                (
+                    x + side * 0.009,
+                    center[1] + radius * 0.76 * math.sin(i * math.tau / 32),
+                    center[2] + radius * 0.76 * math.cos(i * math.tau / 32),
+                )
+                for i in range(33)
+            ],
+            0.004,
+            "gold",
+            None,
+        )
+        for i in range(8):
+            a = math.tau * i / 8
+            y, z = center[1] + radius * 0.65 * math.sin(a), center[2] + radius * 0.65 * math.cos(a)
+            box(
+                "Wheel inset", (x + side * 0.008, y, z), (0.012, 0.041, 0.019), "steel", None, 0, (-a, 0, 0)
+            )
     for i in range(20):
         a = i * math.tau / 20
-        obj = box(name + " tyre tread", (center[0], center[1] + radius * math.sin(a), center[2] + radius * math.cos(a)), (width * 0.88, 0.045, 0.018), "tread", None, 0.004)
-        obj.rotation_euler.x = -a
+        obj = box(
+            name + " tyre tread",
+            (center[0], center[1] + radius * math.sin(a), center[2] + radius * math.cos(a)),
+            (width * 0.88, 0.045, 0.018),
+            "tread",
+            None,
+            0.004,
+        )
+        obj.rotation_euler = (-a, 0, (-1 if i % 2 else 1) * 0.23)
     bucket = parts
 
 
@@ -389,13 +717,13 @@ def select(objects):
 
 
 select(parts)
-bpy.ops.screen.spm_export(filepath=str(OUT / "ultramarine_trike.spm"), selection_type="selected", applymodifiers=False, export_tangent=False, static_mesh_frame=21)
+bpy.ops.screen.spm_export(filepath=str(OUT / "ultramarine_trike.spm"), selection_type="selected", applymodifiers=False, export_tangent=True, static_mesh_frame=21)
 for name, objects in wheel_parts.items():
     # Export wheels around their axle origins. Restore their display positions.
     for obj in objects:
         obj.location -= Vector(centers[name])
     select(objects)
-    bpy.ops.screen.spm_export(filepath=str(OUT / ("wheel_" + name + ".spm")), selection_type="selected", export_tangent=False)
+    bpy.ops.screen.spm_export(filepath=str(OUT / ("wheel_" + name + ".spm")), selection_type="selected", export_tangent=True)
     for obj in objects:
         obj.location += Vector(centers[name])
 
@@ -404,7 +732,9 @@ OUT.joinpath("kart.xml").write_text('''<?xml version="1.0"?>
       icon-file="icon.png" minimap-icon-file="minimap.png"
       shadow-file="shadow.png" type="heavy" groups="warhammer"
       rgb="0.08 0.25 0.80">
-  <sounds engine="small"/>
+  <sounds engine="custom" file="engine.ogg" volume="0.36" rolloff="0.25" max_dist="55">
+    <skid name="skid.ogg" volume="0.30" rolloff="0.35" max_dist="40" />
+  </sounds>
   <voices file="voices.xml"/>
   <animations left="0" straight="20" right="40" speed="25"
       start-winning="60" start-winning-loop="75" end-winning="105" end-winning-straight="120"
@@ -433,7 +763,7 @@ for node in kart_tree.iter():
 kart_tree.write(OUT / "kart.xml", encoding="utf-8", xml_declaration=True)
 OUT.joinpath("materials.xml").write_text('''<?xml version="1.0"?>
 <materials>
-  <material name="trike_palette.png" shader="solid"/>
+  <material name="trike_enamel.png" shader="solid" normal-map="trike_normal.png" gloss-map="trike_gloss.png"/>
 </materials>
 ''')
 (CODE / "data/gfx/ultramarine_trike_exhaust.xml").write_text('''<?xml version="1.0"?>
@@ -461,8 +791,9 @@ shadow.file_format = "PNG"
 shadow.save()
 
 # A studio preview is rendered from the actual game geometry.
+scene.frame_set(21)
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 40
+scene.cycles.samples = int(os.getenv("TRIKE_SAMPLES", "40"))
 scene.cycles.use_denoising = True
 scene.render.image_settings.file_format = "PNG"
 scene.world.color = (0.22, 0.22, 0.22)
@@ -493,12 +824,7 @@ for name, location, energy, size, color in (
     light.data.color = color
     light.rotation_euler = (Vector((0, 0, 1)) - light.location).to_track_quat("-Z", "Y").to_euler()
 scene.render.resolution_percentage = 100
-# The race HUD uses a flat illustrated head, not a full-kart studio photograph.
-for filename in ("icon.png", "minimap.png"):
-    subprocess.run(["inkscape", str(CODE / "mods/source/ultramarine-icon.svg"),
-                    "--export-width=128", "--export-height=128",
-                    "--export-filename=" + str(OUT / filename)], check=True)
-
+# The existing illustrated HUD icons are independent of the model.
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.035 * ASSET_SCALE))
 floor = bpy.context.object
 floor.name = "Studio floor (not exported)"
@@ -524,9 +850,9 @@ for screen in bpy.data.screens:
             area.spaces.active.region_3d.view_location = (0, 0, ASSET_SCALE)
             area.spaces.active.region_3d.view_distance = 4.5 * ASSET_SCALE
             area.spaces.active.region_3d.view_rotation = camera.rotation_euler.to_quaternion()
-palette.pack()
-bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
+bpy.context.preferences.filepaths.save_version = 0
+bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE), compress=True)
 triangles = sum(len(obj.data.polygons) for obj in parts + sum(wheel_parts.values(), []))
 print("ULTRAMARINE READY:", OUT, "source:", SOURCE, "polygons:", triangles)
 
-(OUT / "ASSET-CREDITS.txt").write_text('Ultramarine on an undersized tricycle: procedural model, rig, texture palette and SVG portrait for sthuizen / 40-K(art).\nProject-authored visual contributions: CC BY-SA 4.0, to the extent the project holds those rights.\nUnderlying Warhammer, Space Marine and Ultramarines intellectual property belongs to Games Workshop Limited / applicable rights holders; no licence to those rights is granted here.\nThird-party Dawn of War recordings are documented separately in voice-sources.json. Redistribution permission is not documented; they are not GPL or CC audio.\nSee LICENSE.md, IP_NOTICE.md and THIRD_PARTY_NOTICES.md in the project root.\n')
+(OUT / "ASSET-CREDITS.txt").write_text('Ultramarine on an undersized tricycle: procedural model, rig, painted atlas, normal and gloss maps, and SVG portrait for sthuizen / 40-K(art).\nProject-authored visual contributions: CC BY-SA 4.0, to the extent the project holds those rights.\nUnderlying Warhammer, Space Marine and Ultramarines intellectual property belongs to Games Workshop Limited / applicable rights holders; no licence to those rights is granted here.\nThird-party Dawn of War recordings are documented separately in voice-sources.json. Redistribution permission is not documented; they are not GPL or CC audio.\nSee LICENSE.md, IP_NOTICE.md and THIRD_PARTY_NOTICES.md in the project root.\n')

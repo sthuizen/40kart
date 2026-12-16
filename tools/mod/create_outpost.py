@@ -4,6 +4,7 @@ Run with the project Blender launcher. Builds original props, SVG textures and
 scene dressing; copies the licensed upstream track and retains its attribution.
 """
 from pathlib import Path
+import os
 import hashlib
 import json
 import math
@@ -22,7 +23,8 @@ OUT = CODE / "data/tracks/macragge_outpost"
 SOURCE = CODE / "mods/source/macragge-outpost"
 OUT.mkdir(parents=True, exist_ok=True)
 SOURCE.mkdir(parents=True, exist_ok=True)
-for path in BASE.iterdir():
+gate_only = os.getenv("OUTPOST_GATE_ONLY") == "1"
+for path in (() if gate_only else BASE.iterdir()):
     if path.is_file():
         shutil.copy2(path, OUT / path.name)
 runpy.run_path(str(Path(__file__).with_name("blender_init.py")))
@@ -32,6 +34,8 @@ scene = bpy.context.scene
 
 # SVGs are editable, original texture sources, not filters over upstream images.
 def texture(name, body, size=512):
+    if gate_only:
+        return
     svg = SOURCE / (name.replace(".", "_") + ".svg")
     svg.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 512 512">{body}</svg>')
     png = OUT / name if name.endswith(".png") else SOURCE / (name + ".png")
@@ -111,7 +115,8 @@ for y in range(48):
 image.pixels.foreach_set(pixels)
 image.filepath_raw = str(OUT / "outpost_palette.png")
 image.file_format = "PNG"
-image.save()
+if not gate_only:
+    image.save()
 materials = {}
 for i, (name, color) in enumerate(COLORS.items()):
     mat = bpy.data.materials.new(name)
@@ -242,10 +247,74 @@ def make_gate(name, title, subtitle):
         text(subtitle, (0, sign*.70, 6.30), .28, "gold", back)
         for x in (-6.95, 6.95):
             chapter((x, sign*.72, 6.68), .34)
+    if name == "outpost_gate_start":
+        # Keep the aperture clear. All decoration stays above the approach
+        # or inside the two existing non-colliding footings.
+        for side in (-1, 1):
+            x = 8 * side
+            for z in (2, 3.9, 5.6):
+                box("Pillar collar", (x, 0, z), (1.98, 1.87, 0.14), "steel")
+                box("Gilded edge", (x, 0, z + 0.09), (2.03, 1.9, 0.055), "yellow")
+            for tier in range(3):
+                box(
+                    "Tower crown",
+                    (x, 0, 6.85 + tier * 0.37),
+                    (1.88 - tier * 0.4, 1.7 - tier * 0.3, 0.36),
+                    "bright_blue",
+                )
+            cylinder("Beacon pedestal", (x, 0, 7.98), 0.43, 0.24, "gold")
+            cylinder("Marker light", (x, 0, 8.22), 0.25, 0.32, "cyan")
+            for back in (False, True):
+                face = 1 if back else -1
+                for edge in (-1, 1):
+                    box(
+                        "Brass fluting", (x + edge * 0.686, face * 0.82, 3.84), (0.115, 0.15, 4.1), "yellow"
+                    )
+                box("Pillar plaque", (x, face * 0.88, 2.97), (1.16, 0.13, 1.63), "bright_blue")
+                text("XIII", (x, face * 0.975, 3.28), 0.46, "white", back)
+                for j in range(3):
+                    box("Heat grille", (x, face * 0.97, 2.49 + 0.14 * j), (0.83, 0.1, 0.067), "steel")
+                for z in (6.04, 7.16):
+                    box("Sign pinstripe", (side * 3.06, face * 0.715, z), (6.06, 0.065, 0.052), "yellow")
+                for j in range(3):
+                    box(
+                        "Header wing",
+                        (side * (1.75 - 0.21 * j), face * 0.42, 7.55 + j * 0.145),
+                        (2.8 - 0.42 * j, 0.31, 0.133),
+                        "yellow" if j == 0 else "gold",
+                    )
+                for i in range(4):
+                    box(
+                        "Countdown housing",
+                        (side * (0.36 + 0.57 * i), face * 0.38, 5.745),
+                        (0.54, 0.52, 0.39),
+                        "steel",
+                    )
+                    box(
+                        "Start light",
+                        (side * (0.36 + 0.57 * i), face * 0.66, 5.745),
+                        (0.31, 0.09, 0.17),
+                        "cyan",
+                    )
+                line(
+                    "Arch brace",
+                    [(side * 7.12, face * 0.45, 4.22), (side * 5.44, face * 0.45, 5.96)],
+                    0.16,
+                    "gold",
+                )
+        box("Keystone", (0, 0, 7.85), (1.42, 1.35, 1.44), "bright_blue", 0.14)
+        for face in (-1, 1):
+            chapter((0, face * 0.72, 7.91), 0.434)
     export(name)
 
 
 make_gate("outpost_gate_start", "MACRAGGE MOTOR POOL", "COURAGE. HONOUR. TINY WHEELS.")
+if gate_only:
+    image.pack()
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "start-gate.blend"), compress=True)
+    bpy.ops.wm.quit_blender()
+    raise SystemExit(0)
 make_gate("outpost_gate_corners", "COURAGE & CORNERS", "MIND THE PAULDRONS")
 make_gate("outpost_gate_purity", "PURITY INSPECTION", "NO HERESY IN THE PIT LANE")
 make_gate("outpost_gate_apex", "HONOUR THE APEX", "THE EMPEROR APPROVES OF BRAKING")

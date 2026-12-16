@@ -1,4 +1,4 @@
 <?xml version="1.0"?>
 <materials>
-  <material name="trike_palette.png" shader="solid"/>
+  <material name="trike_enamel.png" shader="solid" normal-map="trike_normal.png" gloss-map="trike_gloss.png"/>
 </materials>

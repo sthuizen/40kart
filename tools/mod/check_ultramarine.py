@@ -11,6 +11,13 @@ code = Path(__file__).resolve().parents[2]
 asset = code / "data/karts/ultramarine_trike"
 bounds = struct.unpack_from("<6f", (asset / "ultramarine_trike.spm").read_bytes(), 4)
 assert 0.85 < bounds[4] < 1.0, f"Roster scale regressed: {bounds}"
+# KartModel truncates the body dimensions to millimetres for physics.
+dimensions = tuple(int((bounds[i + 3] - bounds[i]) * 1000) for i in range(3))
+assert dimensions == (656, 853, 573), f"Body size changed: {dimensions}"
+material = ET.parse(asset / "materials.xml").getroot().find("material")
+for field, size in (("name", 2048), ("normal-map", 1024), ("gloss-map", 1024)):
+    path = asset / material.attrib[field]
+    assert struct.unpack_from(">II", path.read_bytes(), 16) == (size, size), path
 for name in ("icon.png", "minimap.png"):
     assert struct.unpack_from(">II", (asset / name).read_bytes(), 16) == (128, 128)
 assert (asset / "icon.png").read_bytes() == (asset / "minimap.png").read_bytes()
