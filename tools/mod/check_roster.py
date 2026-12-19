@@ -22,6 +22,16 @@ parser.add_argument("--expansion",action="store_true")
 parser.add_argument("--live",action="store_true")
 args=parser.parse_args()
 selected=([args.only] if args.only else KARTS[3:] if args.expansion else KARTS)
+# The engine truncates these dimensions to millimetres for driving physics.
+BODY_MM = {
+    "chaos_minidozer": (582, 951, 525),
+    "eldar_gravbike": (536, 872, 617),
+    "guard_scoutwalker": (536, 827, 430),
+    "necron_skimmer": (485, 841, 480),
+    "ork_scrapbuggy": (582, 835, 533),
+    "sister_sidecar": (582, 876, 475),
+    "tau_monowheel": (582, 869, 450),
+}
 total=0
 for name in selected:
     out=CODE/"data/karts"/name
@@ -32,6 +42,16 @@ for name in selected:
     bounds=struct.unpack_from("<6f",model,4)
     assert .85<bounds[4]<1.0,(name,"Roster height",bounds)
     assert bounds[3]-bounds[0]<.65,(name,"Roster width",bounds)
+    dimensions = tuple(int((bounds[i+3]-bounds[i])*1000) for i in range(3))
+    assert dimensions == BODY_MM[name], (name, "body dimensions", dimensions)
+    material = ET.parse(out/"materials.xml").getroot().find("material")
+    for field, size in (("name", 1024), ("normal-map", 512), ("gloss-map", 512)):
+        texture = out/material.attrib[field]
+        assert struct.unpack_from(">II", texture.read_bytes(), 16) == (size, size), texture
+    for mesh in out.glob("*.spm"):
+        data = mesh.read_bytes()
+        assert data[3] & 4, (mesh, "missing tangents")
+        assert material.attrib["name"].encode() in data, (mesh, "wrong texture")
     for icon in ("icon.png","minimap.png"):
         data=(out/icon).read_bytes()
         assert struct.unpack_from(">II",data,16)==(128,128) and data[25]==6

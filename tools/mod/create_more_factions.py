@@ -41,7 +41,7 @@ def animated_parts(objects,bones,animate,filename,speed):
     bpy.context.scene.frame_set(1)
     def export(out):
         A.select(objects)
-        bpy.ops.screen.spm_export(filepath=str(out/filename),selection_type="selected",applymodifiers=False,export_tangent=False,static_mesh_frame=1)
+        bpy.ops.screen.spm_export(filepath=str(out/filename),selection_type="selected",applymodifiers=False,export_tangent=True,static_mesh_frame=1)
     return {"export_motion":export,"speed_objects":[{"model":filename,"speed-factor":str(speed),"strength-factor":"-1"}]}
 
 def armoured_body(primary,trim,mask=False):

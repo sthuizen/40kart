@@ -1,1 +1,1 @@
-<materials><material name="necron_skimmer_palette.png" shader="solid"/></materials>
+<materials><material name="necron_skimmer_enamel.png" shader="solid" normal-map="necron_skimmer_normal.png" gloss-map="necron_skimmer_gloss.png"/></materials>

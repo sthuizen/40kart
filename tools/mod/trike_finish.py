@@ -1,10 +1,10 @@
-"""Painted metal, rubber and fabric atlases for the combat trike. Blender Python."""
+"""Painted metal, rubber and fabric atlases for the faction racers. Blender Python."""
 
 import bpy
 import numpy as np
 
 
-def paint(out, swatches):
+def paint(out, swatches, prefix="trike", *, panels=(), lamps=(), compact=False):
     rng = np.random.default_rng(4013)
     size = 512
     y, x = np.mgrid[-1:1:512j, -1:1:512j]
@@ -24,8 +24,8 @@ def paint(out, swatches):
     gloss = normal.copy()
     for index, (name, rgb) in enumerate(swatches.items()):
         metal = name in ("gold", "gold_light", "steel", "dark_steel")
-        armour = name.startswith("blue")
-        light = name in ("lamp", "eye")
+        armour = name.startswith("blue") or name in panels
+        light = name in ("lamp", "eye") or name in lamps
         coarse, fine, fleck = grain(6), grain(45), grain(190)
         noise = rng.normal(size=x.shape)
         rim = np.exp(-(((edge - 0.897) / 0.039) ** 2))
@@ -65,8 +65,13 @@ def paint(out, swatches):
         gloss[tile][:, :, 0] -= wear[::2, ::2] * 0.3
 
     def save(name, data):
+        is_colour = data is colour
+        if compact:
+            # Filter in 2x2 blocks within each tile to keep the grid memory cost down.
+            half = len(data) // 2
+            data = data.reshape(half, 2, half, 2, 4).mean(axis=(1, 3))
         image = bpy.data.images.new(name, width=len(data), height=len(data))
-        if data is not colour:
+        if not is_colour:
             image.colorspace_settings.name = "Non-Color"
         image.pixels.foreach_set(np.clip(data, 0, 1).ravel())
         image.filepath_raw = str(out / name)
@@ -76,9 +81,9 @@ def paint(out, swatches):
         return image
 
     return (
-        save("trike_enamel.png", colour),
-        save("trike_normal.png", normal),
-        save("trike_gloss.png", gloss),
+        save(prefix + "_enamel.png", colour),
+        save(prefix + "_normal.png", normal),
+        save(prefix + "_gloss.png", gloss),
     )
 
 

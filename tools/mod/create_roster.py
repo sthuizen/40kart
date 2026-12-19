@@ -4,7 +4,10 @@ Blender +Y is forward, +Z is up; authoring scale .45 keeps every racer near
 the existing Ultramarine's .926m height. SVG portraits follow the roster's HUD.
 """
 from pathlib import Path
+import argparse
 import math
+import sys
+import os
 import runpy
 import shutil
 import subprocess
@@ -13,6 +16,9 @@ import bpy
 from mathutils import Vector
 
 CODE=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from trike_finish import paint, project
+from grid_details import detail
 SCALE=.45
 PREVIEW=CODE/"mods/previews"
 SOURCE=CODE/"mods/source"
@@ -42,8 +48,7 @@ def finish(obj,name,color,bone="Rider",bevel=0,smooth=False):
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     mat,index=materials[color]
     obj.data.materials.append(mat)
-    uv=obj.data.uv_layers.active or obj.data.uv_layers.new()
-    for loop in uv.data: loop.uv=((index%4+.5)/4,(index//4+.5)/4)
+    project(obj.data,index)
     if smooth:
         for poly in obj.data.polygons: poly.use_smooth=True
     if bone:
@@ -150,7 +155,7 @@ def make_wheel(name,center):
 
 def ork():
     box("Squashed scrap chassis",(0,0,.35),(.49,.95,.18),"red","Chassis",.06)
-    box("Mismatched bonnet",(0,.36,.52),(.46,.37,.22),"red_light","Chassis",.035)
+    box("Mismatched bonnet",(0,.36,.52),(.46,.37,.22),"red","Chassis",.035)
     box("Battered nose grille",(0,.565,.46),(.47,.055,.21),"dark_steel","Chassis")
     for x in (-.17,-.085,0,.085,.17):
         cone("Toothy front bumper",(x,.60,.52),.035,.13,"bone","Chassis")
@@ -285,6 +290,11 @@ def build(kart_id,display_name,weight,primary,make):
     global parts,bucket,wheels,materials
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
+    # A batch export must not carry the previous kart's maps or animation markers.
+    bpy.context.scene.timeline_markers.clear()
+    for image in bpy.data.images:
+        if image.name.endswith("_gloss.png"):
+            image.use_fake_user=False
     parts=[]; bucket=parts
     wheel_centers={n:p for n,p in (("front_left",(-.34,.38,.21)),("front_right",(.34,.38,.21)),("rear_left",(-.34,-.36,.21)),("rear_right",(.34,-.36,.21)))}
     wheels={n:[] for n in wheel_centers}
@@ -293,20 +303,34 @@ def build(kart_id,display_name,weight,primary,make):
     scene=bpy.context.scene
     scene.frame_start,scene.frame_end=1,240
     scene.render.fps=25
-    palette=bpy.data.images.new(kart_id+"_palette.png",width=64,height=64)
-    palette.pixels.foreach_set([v for y in range(64) for x in range(64) for v in (*list(COLORS.values())[(y//16)*4+x//16],1)])
-    palette.filepath_raw=str(out/palette.name)
-    palette.file_format="PNG"
-    palette.save()
+    panels = {"red","red_light","purple","purple_light","white","black"}
+    lamps = {"jade","neon"}
+    if kart_id in ("ork_scrapbuggy","chaos_minidozer"):
+        lamps.add("red_light")
+        panels.remove("red_light")
+    if kart_id in ("tau_monowheel","guard_scoutwalker"):
+        panels.add("green")
+    finishes = dict(COLORS)
+    if kart_id in ("guard_scoutwalker", "sister_sidecar"):
+        finishes["black"] = (.103, .135, .18)
+    palette, relief, gloss = paint(out, finishes, kart_id, panels=panels, lamps=lamps, compact=True)
+    gloss.use_fake_user=True
     materials={}
-    for i,(name,c) in enumerate(COLORS.items()):
+    for i,(name,c) in enumerate(finishes.items()):
         mat=bpy.data.materials.new(kart_id+" "+name)
         mat.diffuse_color=(*c,1)
         mat.use_nodes=True
         shader=mat.node_tree.nodes.get("Principled BSDF")
         texture=mat.node_tree.nodes.new("ShaderNodeTexImage")
         texture.image=palette
-        texture.interpolation="Closest"
+        texture.location=(-500,300)
+        bump=mat.node_tree.nodes.new("ShaderNodeTexImage")
+        bump.image=relief
+        bump.location=(-720,-40)
+        normal=mat.node_tree.nodes.new("ShaderNodeNormalMap")
+        normal.location=(-400,-40)
+        mat.node_tree.links.new(bump.outputs["Color"],normal.inputs["Color"])
+        mat.node_tree.links.new(normal.outputs["Normal"],shader.inputs["Normal"])
         mat.node_tree.links.new(texture.outputs["Color"],shader.inputs["Base Color"])
         shader.inputs["Roughness"].default_value=.45
         shader.inputs["Metallic"].default_value=.65 if name in ("steel","dark_steel","gold") else .08
@@ -315,6 +339,7 @@ def build(kart_id,display_name,weight,primary,make):
             shader.inputs["Emission Strength"].default_value=.45
         materials[name]=(mat,i)
     extras=make() or {}
+    detail(kart_id,box,ellipsoid,cylinder,rod,line)
     wheel_centers.update(extras.get("wheel_centers",{}))
     if kart_id=="ork_scrapbuggy":
         for name,center in wheel_centers.items(): make_wheel(name,center)
@@ -368,13 +393,13 @@ def build(kart_id,display_name,weight,primary,make):
             obj.scale*=SCALE
     bpy.context.view_layer.update()
     select(parts)
-    bpy.ops.screen.spm_export(filepath=str(out/(kart_id+".spm")),selection_type="selected",applymodifiers=False,export_tangent=False,static_mesh_frame=21)
+    bpy.ops.screen.spm_export(filepath=str(out/(kart_id+".spm")),selection_type="selected",applymodifiers=False,export_tangent=True,static_mesh_frame=21)
     for name,objects in wheels.items():
         if not objects: continue
         center=Vector(wheel_centers[name])*SCALE
         for obj in objects: obj.location-=center
         select(objects)
-        bpy.ops.screen.spm_export(filepath=str(out/("wheel_"+name+".spm")),selection_type="selected",export_tangent=False)
+        bpy.ops.screen.spm_export(filepath=str(out/("wheel_"+name+".spm")),selection_type="selected",export_tangent=True)
         for obj in objects: obj.location+=center
     if extras.get("export_motion"):
         extras["export_motion"](out)
@@ -396,19 +421,28 @@ def build(kart_id,display_name,weight,primary,make):
         ET.SubElement(nitro,"nitro-emitter-"+label,position=f"{side*.17*SCALE:.4f} {SCALE*.42:.4f} {-SCALE*.55:.4f}")
     if kart_id=="ork_scrapbuggy": ET.SubElement(root,"exhaust",file="ultramarine_trike_exhaust.xml")
     ET.indent(root)
-    ET.ElementTree(root).write(out/"kart.xml",encoding="utf-8",xml_declaration=True)
-    (out/"materials.xml").write_text(f'<materials><material name="{palette.name}" shader="solid"/></materials>\n')
-    shutil.copy2(CODE/"data/karts/ultramarine_trike/shadow.png",out/"shadow.png")
-    svg=SOURCE/(kart_id+"-icon.svg")
-    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><g stroke="#151c22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">'+PORTRAITS[kart_id]+'</g></svg>')
-    subprocess.run(["inkscape",str(svg),"-w","128","-h","128","--export-filename="+str(out/"icon.png")],check=True)
-    shutil.copy2(out/"icon.png",out/"minimap.png")
-    (out/"ASSET-CREDITS.txt").write_text(f"{display_name} on a deliberately undersized vehicle. Original procedural model, rig, textures and SVG portrait for sthuizen's unofficial fan mod.\nVisual assets: CC-BY-SA 4.0. Warhammer properties belong to Games Workshop.\nThird-party game audio is documented separately in voice-sources.json; it is not GPL/CC audio.\n")
-    palette.pack()
+    # Preserve the custom sound banks in the published kart definitions.
+    if (out/"kart.xml").exists():
+        sounds=ET.parse(out/"kart.xml").getroot().find("sounds")
+        if sounds is not None:
+            root.remove(root.find("sounds"))
+            root.insert(0,sounds)
+            ET.indent(root)
+    if not os.getenv("GRID_MODELS_ONLY"):
+        ET.ElementTree(root).write(out/"kart.xml",encoding="utf-8",xml_declaration=True)
+    (out/"materials.xml").write_text(f'<materials><material name="{palette.name}" shader="solid" normal-map="{relief.name}" gloss-map="{gloss.name}"/></materials>\n')
+    if not os.getenv("GRID_MODELS_ONLY"):
+        shutil.copy2(CODE/"data/karts/ultramarine_trike/shadow.png",out/"shadow.png")
+        svg=SOURCE/(kart_id+"-icon.svg")
+        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><g stroke="#151c22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">'+PORTRAITS[kart_id]+'</g></svg>')
+        subprocess.run(["inkscape",str(svg),"-w","128","-h","128","--export-filename="+str(out/"icon.png")],check=True)
+        shutil.copy2(out/"icon.png",out/"minimap.png")
+        (out/"ASSET-CREDITS.txt").write_text(f"{display_name} on a deliberately undersized vehicle. Original procedural model, rig, textures and SVG portrait for sthuizen's unofficial fan mod.\nVisual assets: CC-BY-SA 4.0. Warhammer properties belong to Games Workshop.\nThird-party game audio is documented separately in voice-sources.json; it is not GPL/CC audio.\n")
+    scene.frame_set(21)
     # Native renders are of the exported game geometry; studio objects are
     # added only after exporting and are explicitly labelled in the .blend.
     scene.render.engine="CYCLES"
-    scene.cycles.samples=24
+    scene.cycles.samples=int(os.getenv("GRID_SAMPLES","24"))
     scene.cycles.use_denoising=True
     scene.world.color=(.20,.20,.20)
     scene.view_settings.view_transform="AgX"
@@ -450,8 +484,14 @@ def build(kart_id,display_name,weight,primary,make):
                 area.spaces.active.shading.color_type="MATERIAL"
                 area.spaces.active.region_3d.view_location=(0,0,.45)
                 area.spaces.active.region_3d.view_distance=2
-    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE/(kart_id+".blend")))
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE/(kart_id+".blend")),compress=True)
     print("RACER READY:",kart_id,len(parts),"rigged parts",flush=True)
 
 if __name__=="__main__":
-    for config in CONFIGS: build(*config)
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--only", choices=[c[0] for c in CONFIGS])
+    args,_=parser.parse_known_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+    for config in CONFIGS:
+        if not args.only or config[0]==args.only:
+            build(*config)

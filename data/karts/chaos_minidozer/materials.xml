@@ -1,1 +1,1 @@
-<materials><material name="chaos_minidozer_palette.png" shader="solid"/></materials>
+<materials><material name="chaos_minidozer_enamel.png" shader="solid" normal-map="chaos_minidozer_normal.png" gloss-map="chaos_minidozer_gloss.png"/></materials>

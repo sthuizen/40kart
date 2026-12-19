@@ -1,1 +1,1 @@
-<materials><material name="eldar_gravbike_palette.png" shader="solid"/></materials>
+<materials><material name="eldar_gravbike_enamel.png" shader="solid" normal-map="eldar_gravbike_normal.png" gloss-map="eldar_gravbike_gloss.png"/></materials>

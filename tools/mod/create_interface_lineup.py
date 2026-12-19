@@ -52,6 +52,7 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.film_transparent = True
 scene.view_settings.view_transform = "AgX"
 scene.render.filepath = str(CODE / "data/skins/40kart/data/gui/icons/faction-lineup.png")
-bpy.ops.wm.save_as_mainfile(filepath=str(CODE / "mods/source/interface-lineup.blend"))
+bpy.context.preferences.filepaths.save_version = 0
+bpy.ops.wm.save_as_mainfile(filepath=str(CODE / "mods/source/interface-lineup.blend"), compress=True)
 bpy.ops.render.render(write_still=True)
 print("LINEUP READY", len(ids), "faction racers")

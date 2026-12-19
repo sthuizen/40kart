@@ -1,1 +1,1 @@
-<materials><material name="guard_scoutwalker_palette.png" shader="solid"/></materials>
+<materials><material name="guard_scoutwalker_enamel.png" shader="solid" normal-map="guard_scoutwalker_normal.png" gloss-map="guard_scoutwalker_gloss.png"/></materials>

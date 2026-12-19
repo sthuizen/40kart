@@ -1,1 +1,1 @@
-<materials><material name="tau_monowheel_palette.png" shader="solid"/></materials>
+<materials><material name="tau_monowheel_enamel.png" shader="solid" normal-map="tau_monowheel_normal.png" gloss-map="tau_monowheel_gloss.png"/></materials>

@@ -1,1 +1,1 @@
-<materials><material name="sister_sidecar_palette.png" shader="solid"/></materials>
+<materials><material name="sister_sidecar_enamel.png" shader="solid" normal-map="sister_sidecar_normal.png" gloss-map="sister_sidecar_gloss.png"/></materials>

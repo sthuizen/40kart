@@ -205,8 +205,27 @@ attributed and is not covered by the code or original-art licenses.
 
 Model sources are `mods/source/<kart_id>.blend` for each driver,
 with matching `-icon.svg` portraits. Each source contains labelled mesh pieces,
-palette materials, rig and animation markers; studio floor/lights/camera must
-not be exported. Recreate the assets and fetch/cache their recordings with:
+a rig, animation markers and packed textures. Exclude the studio floor, lights
+and camera from game exports. The seven companion racers use a 1024 × 1024
+colour atlas each, with 512 × 512 normal and gloss maps. Advanced lighting
+shows the surface relief, reflections and illuminated details.
+
+To rebuild a single racer while keeping its sound settings, HUD icons and
+game configuration, use the model-only option. For example, run
+
+```bash
+GRID_MODELS_ONLY=1 tools/mod/blender.sh -b --factory-startup --python-exit-code 1 \
+  --python tools/mod/create_roster.py -- --only ork_scrapbuggy
+python tools/mod/check_roster.py --only ork_scrapbuggy
+```
+
+Use `create_more_factions.py` for the dozer, monowheel, walker and sidecar.
+After all models have been saved, rebuild the main menu artwork with
+`tools/mod/blender.sh -b --factory-startup --python tools/mod/create_interface_lineup.py`.
+The roster checks cover body dimensions, texture sizes and tangent data.
+Run `python tools/mod/check_vehicle_motion.py` to verify the moving tracks and legs.
+
+Recreate the original three faction additions and fetch their recordings with
 
 ```bash
 ./tools/mod/blender.sh --background --factory-startup --python-exit-code 1 \
