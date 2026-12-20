@@ -10,7 +10,7 @@ TRACKS = {
         primary="#ded1ac", trim="#337b75", dark="#253446", glow="#79e7d2", sky="#39345d"),
     "necron_tombway": dict(base="sandtrack", name="Tombworld Wake-up Call", faction="Necrons",
         driver="necron_skimmer", style="necron", motto="SIXTY MILLION YEARS. STILL LATE.",
-        secondary="DO NOT WAKE THE PIT CREW", ground="#56564b", road="#353e39",
+        secondary="DO NOT WAKE THE PIT CREW", ground="#56564b", road="#abcabc",
         primary="#354b40", trim="#a8a581", dark="#172725", glow="#80ef42", sky="#55645a"),
     "chaos_warpforge": dict(base="fortmagma", name="Warpforge Wrong Turn", faction="Chaos",
         driver="chaos_minidozer", style="chaos", motto="EIGHT POINTS. FOUR TINY TYRES.",

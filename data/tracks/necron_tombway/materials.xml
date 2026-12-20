@@ -2,7 +2,7 @@
 <materials>
   <material name="oasis-water.png" shader="displace" ignore="Y" />
   <material name="pyramidwall.jpg" high-adhesion="Y" />
-  <material name="road.jpg" normal-map="road_nm.png" />
+  <material name="road.jpg" normal-map="road_nm.png" gloss-map="tomb_rail_gloss.png" />
   <material name="sand.png" slowdown-time="1.50" max-speed="0.50" normal-map="sand_nm.png" />
   <material name="seabed.jpg" reset="Y" />
   <material name="transparence2.png" shader="alphatest" collision-detect="Y" collision-reaction="reset" />

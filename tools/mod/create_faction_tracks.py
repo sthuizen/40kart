@@ -416,6 +416,8 @@ class Builder:
             self.patterns.update(road=None, girder=None)
         elif t["style"] == "eldar":
             self.patterns.update(road=None, ground=None)
+        elif t["style"] == "necron":
+            self.patterns.update(road=None, road_gloss=None)
         self.rasters={}
         for category,body in self.patterns.items():
             svg=self.source/(category+".svg")
@@ -492,6 +494,11 @@ class Builder:
                 if source.exists(): shutil.copy2(source,directory/name)
         if self.image.name not in names:
             ET.SubElement(root,"material",name=self.image.name,shader="solid")
+        if self.t["style"] == "necron" and directory == self.out:
+            # Blue controls emission. Keep both kerbs readable under the obelisks.
+            road = root.find("material[@name='road.jpg']")
+            road.set("gloss-map", "tomb_rail_gloss.png")
+            shutil.copy2(self.rasters["road_gloss"][0], directory/"tomb_rail_gloss.png")
         write_xml(root,path)
 
     def library_style(self, name):
