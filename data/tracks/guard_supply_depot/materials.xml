@@ -4,13 +4,13 @@
   <material name="cactus.png" shader="alphatest" />
   <material name="sageBrush.jpg" ignore="Y" mask="sageBrush_alpha.jpg" shader="alphablend" />
   <material name="grass.png" ignore="Y" shader="alphatest" />
-  <material name="hacienda_ground.jpg">
+  <material name="hacienda_ground.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke.xml" condition="skid" />
   </material>
-  <material name="hacienda_ground_dark.jpg">
+  <material name="hacienda_ground_dark.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke.xml" condition="skid" />
   </material>
-  <material name="hacienda_groundTodark.jpg">
+  <material name="hacienda_groundTodark.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke.xml" condition="skid" />
   </material>
   <material name="halo.png" shader="additive" />
@@ -24,17 +24,17 @@
   <material name="pix_2.png" shader="alphatest" />
   <material name="sageBrush.jpg" ignore="Y" mask="sageBrush_alpha.jpg" shader="alphatest" />
   <material name="tail.png" ignore="Y" shader="alphatest" />
-  <material name="traildust.jpg">
+  <material name="traildust.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke_brown.xml" condition="skid" />
   </material>
-  <material name="trailrock.jpg">
+  <material name="trailrock.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke.xml" condition="skid" />
   </material>
-  <material name="trailrock2dust.jpg">
+  <material name="trailrock2dust.jpg" gloss-map="raceway_gloss.png">
     <particles base="smoke_brown.xml" condition="skid" />
   </material>
   <material name="windmill_palm_detail.png" shader="alphatest" />
-  <material name="woodBridge.jpg">
+  <material name="woodBridge.jpg" gloss-map="raceway_gloss.png">
     <sfx filename="wooden_bridge.ogg" rolloff="0.60" min_speed="9.00" max_speed="22.00" min_pitch="1.00" max_pitch="1.70" positional="true" volume="1.00" />
   </material>
   <material name="yellow_dirt.jpg" slowdown-time="2.00" max-speed="0.70">

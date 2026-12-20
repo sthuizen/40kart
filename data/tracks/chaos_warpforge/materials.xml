@@ -14,12 +14,13 @@
   <material name="pix.png" reset="Y" shader="alphatest" />
   <material name="Rubis-subsea.png" shader="alphablend" />
   <material name="torch.png" shader="alphatest" />
-  <material name="wood_planks1.jpg" high-adhesion="Y" has-gravity="Y" />
-  <material name="woodBridge-subsea.jpg" high-adhesion="Y" has-gravity="Y" />
+  <material name="wood_planks1.jpg" high-adhesion="Y" has-gravity="Y" gloss-map="raceway_gloss.png" />
+  <material name="woodBridge-subsea.jpg" high-adhesion="Y" has-gravity="Y" gloss-map="raceway_gloss.png" />
   <material name="zipper.png" shader="alphablend" mirror-axis="V" />
   <material name="zipper_effect.png" shader="alphablend" />
   <material name="gfx_distord_AlphaTested.png" shader="displace" ignore="Y" />
   <material name="lava.png" shader="unlit" reset="Y" />
   <material name="metal_plates.png" />
   <material name="chaos_warpforge_palette.png" shader="solid" />
+  <material name="track_01.jpg" shader="solid" gloss-map="raceway_gloss.png" />
 </materials>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 512 512">
+<linearGradient id="deck"><stop stop-color="#875e63"/><stop offset=".5" stop-color="#bc9288"/><stop offset="1" stop-color="#875e63"/></linearGradient>
+<rect width="512" height="512" fill="url(#deck)"/>
+<path d="M0 0H512M0 256H512" stroke="#573d46" stroke-width="3"/>
+<path d="M0 3H512M0 259H512" stroke="#e6b899"/>
+<g id="edge"><path fill="#342335" d="M0 0H28V96L44 112V144L28 160V352L44 368V400L28 416V512H0Z"/>
+<path d="M16 0V512" stroke="#fa5b25" stroke-width="10"/>
+<path d="M16 0V512" stroke="#ffda83" stroke-width="4"/>
+<path d="M33 0V92L49 108V148L33 164V348L49 364V404L33 420V512" stroke="#f2ac6c" stroke-width="3" fill="none"/>
+<path fill="#ff9844" d="M34 114l6 14-6 14-6-14zM34 370l6 14-6 14-6-14z"/>
+<path d="M54 12H92L82 21H54ZM54 268H92L82 277H54Z" fill="#694550"/></g>
+<use xlink:href="#edge" transform="translate(512 0) scale(-1 1)"/>
+</svg>

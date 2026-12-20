@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 512 512">
+<linearGradient id="deck"><stop stop-color="#c3a7ae"/><stop offset=".5" stop-color="#efdcd4"/><stop offset="1" stop-color="#c3a7ae"/></linearGradient>
+<rect width="512" height="512" fill="url(#deck)"/>
+<pattern id="inlay" width="256" height="256" patternUnits="userSpaceOnUse">
+<path d="M0 0H256V256H0ZM0 128H256M128 0V256" fill="none" stroke="#836574" stroke-width="2"/>
+<path d="M128 105L151 128L128 151L105 128Z" fill="#78465b" stroke="#e1af69" stroke-width="3"/>
+<path d="M128 112L132 124L144 128L132 132L128 144L124 132L112 128L124 124Z" fill="#ffe4af"/>
+<path d="M0 35L35 0M221 0L256 35M256 221L221 256M35 256L0 221" stroke="#ad8669" stroke-width="3"/>
+</pattern>
+<rect width="512" height="512" fill="url(#inlay)"/>
+</svg>

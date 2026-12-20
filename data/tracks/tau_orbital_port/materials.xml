@@ -23,4 +23,10 @@
   </material>
   <material name="metal_plates.png" />
   <material name="tau_orbital_port_palette.png" shader="solid" />
+  <material name="tile3b.jpg" shader="solid" gloss-map="raceway_gloss.png" />
+  <material name="trak3_plate1.png" shader="solid" gloss-map="raceway_gloss.png" />
+  <material name="img_0572.png" shader="solid" gloss-map="raceway_gloss.png" />
+  <material name="trak2_holes1a.png" shader="solid" gloss-map="raceway_gloss.png" />
+  <material name="concrete_plain.png" shader="solid" gloss-map="raceway_gloss.png" />
+  <material name="concrete_plain_dark.png" shader="solid" gloss-map="raceway_gloss.png" />
 </materials>

@@ -23,6 +23,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 from faction_tracks import TRACKS
+from raceways import apply_raceway
 
 CODE = Path(__file__).resolve().parents[2]
 ASSETS = CODE.parent / "stk-assets"
@@ -705,6 +706,7 @@ class Builder:
         cover=CODE/"mods/previews"/(self.id+"-cover.jpg")
         shutil.copy2(cover if cover.exists() else self.base/ET.parse(self.base/"track.xml").getroot().get("screenshot"),self.out/"faction-cover.jpg")
         self.preserve_materials(self.out)
+        apply_raceway(self.id, self.source, self.out, self.changed_textures)
         shutil.copy2(ASSETS/"textures/licenses.txt",self.out/"SHARED-TEXTURES-LICENSES.txt")
         shutil.copy2(ASSETS/"textures/License.txt",self.out/"SHARED-TEXTURES-LEGACY-LICENSE.txt")
         hashes={name:hashlib.sha256((self.base/name).read_bytes()).hexdigest() for name in (root.find("track").get("model"),"quads.xml","graph.xml")}

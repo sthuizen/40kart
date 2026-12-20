@@ -8,6 +8,7 @@ import struct
 import xml.etree.ElementTree as ET
 
 from faction_tracks import TRACKS, ROSTER
+from raceways import ROADS
 
 CODE=Path(__file__).resolve().parents[2]
 ASSETS=CODE.parent/"stk-assets"
@@ -48,6 +49,10 @@ def check(track_id,live=False):
         name=mat.get("name")
         if (out/name).exists() and name not in original_mats and name in manifest["textures"]:
             assert name in local_mats,(track_id,name,"lost shared material")
+            if name in ROADS.get(track_id, ()):
+                # Only the local lighting map may differ from the shared material.
+                assert (out/"raceway_gloss.png").is_file()
+                mat.set("gloss-map", "raceway_gloss.png")
             assert semantic(local_mats[name])==semantic(mat),(track_id,name,"changed shared physics")
     replacements=manifest["library_replacements"]
     assert {n["library"] for n in replacements}=={n.get("name") for n in original.findall("library")}
