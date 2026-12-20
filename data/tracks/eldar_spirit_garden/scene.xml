@@ -89,7 +89,7 @@
   <object id="Clouds" type="animation" xyz="-100.74 987.65 44.22" hpr="0.0 -0.0 0.0" scale="14.39 18.81 14.39" interaction="ghost" model="Clouds.spm" skeletal-animation="false">
     <animated-texture name="dynamic_clouds.png" dx="0.01000" />
   </object>
-  <sun fog="true" fog-color="118 107 145" fog-max="0.55" fog-start="65" fog-end="420" xyz="159.18 179.51 3.16" sun-specular="255 169 84" sun-diffuse="205 197 180" ambient="125 132 139" />
+  <sun fog="true" fog-color="57 52 93" fog-max="0.55" fog-start="65" fog-end="420" xyz="159.18 179.51 3.16" sun-specular="255 169 84" sun-diffuse="205 197 180" ambient="125 132 139" />
   <sky-box texture="faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg faction_sky.jpg" sh-texture="faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg faction_ambient.jpg" />
   <camera far="5500.0" />
   <checks>
@@ -631,5 +631,5 @@
   <object id="faction-0137" type="animation" model="faction_wreck.spm" xyz="-152.496 0.258 -3.728" hpr="0 127.695 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
   <object id="faction-0138" type="animation" model="faction_wreck.spm" xyz="-128.902 0.258 -86.380" hpr="0 -127.631 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
   <object id="faction-0139" type="animation" model="faction_wreck.spm" xyz="-20.727 0.258 -21.159" hpr="0 8.006 0" scale="1.0000 1.0000 1.0000" interaction="ghost" skeletal-animation="false" />
-  <sky-color rgb="118 107 145" />
+  <sky-color rgb="57 52 93" />
 </scene>

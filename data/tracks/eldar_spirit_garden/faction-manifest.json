@@ -8,13 +8,13 @@
     "style": "eldar",
     "motto": "THE FUTURE HAS TINY WHEELS",
     "secondary": "FOLLOW THE RACING RUNE",
-    "ground": "#51576a",
-    "road": "#958d78",
+    "ground": "#393951",
+    "road": "#d6c398",
     "primary": "#ded1ac",
     "trim": "#337b75",
     "dark": "#253446",
     "glow": "#79e7d2",
-    "sky": "#766b91"
+    "sky": "#39345d"
   },
   "upstream_svn_revision": 18627,
   "route_hashes": {

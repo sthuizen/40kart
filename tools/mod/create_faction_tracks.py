@@ -411,9 +411,11 @@ class Builder:
             "arrow":arrow,"hidden":'<rect width="512" height="512" fill-opacity="0"/>',
             "normal":rect("#8080ff"),"mask":rect("#000000"),"ambient":rect("#b6bbb4"),
             "check":rect(t["dark"])+''.join(f'<rect x="{x}" y="{y}" width="64" height="64" fill="{t["trim"]}"/>' for x in range(0,512,64) for y in range(0,512,64) if (x//64+y//64)%2)}
-        # Keep the hand-drawn Speedway plates and girders editable across rebuilds.
+        # Preserve hand-drawn SVGs instead of overwriting them on rebuild.
         if t["style"] == "ork":
             self.patterns.update(road=None, girder=None)
+        elif t["style"] == "eldar":
+            self.patterns.update(road=None, ground=None)
         self.rasters={}
         for category,body in self.patterns.items():
             svg=self.source/(category+".svg")
