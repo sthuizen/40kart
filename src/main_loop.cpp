@@ -78,6 +78,9 @@
 #include "io/rich_presence.hpp"
 
 #include <thread>
+#include <array>
+#include <cstdlib>
+#include <cmath>
 
 #include <IrrlichtDevice.h>
 
@@ -422,6 +425,19 @@ void MainLoop::run()
     // happens in fixed timesteps
     double left_over_time = 0;
 
+    // Optional local diagnostics, independent of simulation and saved settings.
+    const char* timing_env = std::getenv("FORTYKART_FRAME_TIMING");
+    const bool frame_timing = timing_env && std::string(timing_env) == "1";
+    const char* cap_env = std::getenv("FORTYKART_FRAME_CAP");
+    const int frame_cap = cap_env && std::string(cap_env) == "60" ? 60 :
+                          cap_env && std::string(cap_env) == "120" ? 120 : 0;
+    // 1 ms histogram bins; final bin includes all intervals >= 1000 ms.
+    std::array<unsigned long long, 1001> frame_bins{};
+    unsigned long long frame_count = 0, slow_frames = 0;
+    double total_ms = 0.0;
+    TimePoint previous_frame;
+    bool previous_race_frame = false;
+
 #ifdef WIN32
     HANDLE parent = 0;
     if (m_parent_pid != 0)
@@ -474,6 +490,27 @@ void MainLoop::run()
 
         PROFILER_PUSH_CPU_MARKER("Main loop", 0xFF, 0x00, 0xF7);
         TimePoint frame_start = std::chrono::steady_clock::now();
+        if (frame_timing)
+        {
+            const bool race_frame = !GUIEngine::isNoGraphics() &&
+                World::getWorld() != nullptr;
+            if (race_frame && previous_race_frame)
+            {
+                const double ms = std::chrono::duration<double, std::milli>(
+                    frame_start - previous_frame).count();
+                if (ms >= 0.0)
+                {
+                    const size_t bin = ms >= 1000.0 ? 1000 :
+                        static_cast<size_t>(ms);
+                    ++frame_bins[bin];
+                    ++frame_count;
+                    total_ms += ms;
+                    if (ms > 50.0) ++slow_frames;
+                }
+            }
+            previous_frame = frame_start;
+            previous_race_frame = race_frame;
+        }
 
         left_over_time += getLimitedDt();
         int num_steps   = stk_config->time2Ticks(left_over_time);
@@ -838,18 +875,22 @@ void MainLoop::run()
             TimePoint frame_end = std::chrono::steady_clock::now();
             double frame_time = convertToTime(frame_end, frame_start) * 0.001;
             const double current_fps = 1.0 / frame_time;
-            const double max_fps =
-                (irr_driver->isRecording() && UserConfigParams::m_limit_game_fps) ?
-                UserConfigParams::m_record_fps : UserConfigParams::m_max_fps;
+            const bool recording_limit = irr_driver->isRecording() &&
+                UserConfigParams::m_limit_game_fps;
+            const bool explicit_cap = frame_cap > 0 && !recording_limit &&
+                !GUIEngine::isNoGraphics() && !NetworkConfig::get()->isNetworking();
+            const double max_fps = recording_limit ?
+                UserConfigParams::m_record_fps : explicit_cap ?
+                frame_cap : UserConfigParams::m_max_fps;
 
             // Throttle fps if more than maximum, which can reduce
             // the noise the fan on a graphics card makes.
             // No need to throttle if vsync is on (m_swap_interval == 1) as
             // endScene handles fps according to monitor refresh rate
-            if ((UserConfigParams::m_swap_interval == 0 ||
+            if ((explicit_cap || UserConfigParams::m_swap_interval == 0 ||
                 GUIEngine::isNoGraphics()) &&
                 m_throttle_fps && !ProfileWorld::isProfileMode() &&
-                current_fps > max_fps)
+                max_fps > 0 && current_fps > max_fps)
             {
                 double wait_time = 1.0 / max_fps - 1.0 / current_fps;
                 std::chrono::nanoseconds wait_time_ns(
@@ -863,6 +904,27 @@ void MainLoop::run()
         PROFILER_POP_CPU_MARKER();   // MainLoop pop
         PROFILER_SYNC_FRAME();
     }  // while !m_abort
+
+    if (frame_timing && frame_count)
+    {
+        const auto percentile = [&](double fraction) {
+            const auto target = static_cast<unsigned long long>(
+                std::ceil(fraction * frame_count));
+            unsigned long long seen = 0;
+            for (size_t i = 0; i < frame_bins.size(); ++i)
+            {
+                seen += frame_bins[i];
+                if (seen >= target) return static_cast<unsigned int>(i);
+            }
+            return 1000u;
+        };
+        Log::info("FrameTiming",
+            "frames=%llu avg_fps=%.2f p50_ms_bin=%u p95_ms_bin=%u "
+            "p99_ms_bin=%u over_50ms=%llu over_50ms_pct=%.2f",
+            frame_count, total_ms > 0.0 ? 1000.0 * frame_count / total_ms : 0.0,
+            percentile(0.50), percentile(0.95), percentile(0.99),
+            slow_frames, 100.0 * slow_frames / frame_count);
+    }
 
 #ifdef WIN32
     if (parent != 0 && parent != INVALID_HANDLE_VALUE)
