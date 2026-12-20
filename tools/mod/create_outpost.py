@@ -45,19 +45,9 @@ def texture(name, body, size=512):
         png.unlink()
 
 
-steel = '<rect width="512" height="512" fill="#4c5d6e"/>'
-for y in (0, 128, 256, 384):
-    steel += f'<rect x="4" y="{y+3}" width="504" height="122" rx="9" fill="#607384" stroke="#273646" stroke-width="5"/>'
-    for x in (17, 495):
-        for offset in (15, 110):
-            steel += f'<circle cx="{x}" cy="{y+offset}" r="4" fill="#b4bfbd"/>'
-    for x in range(40, 480, 40):
-        steel += f'<path d="m{x} {y+44} 14 14m-14 10 14 14" stroke="#7c8d99" stroke-width="4"/>'
+deck = runpy.run_path(str(Path(__file__).with_name("outpost_deck.py")))["deck"]()
 for name in ("trail_diff.png", "roadRoundBrick.jpg", "metaldirt_diff.png"):
-    weathered=steel
-    for before,after in (("#4c5d6e","#414640"),("#607384","#596059"),("#273646","#242d2c"),("#b4bfbd","#92968a"),("#7c8d99","#71796e")):
-        weathered=weathered.replace(before,after)
-    texture(name, weathered)
+    texture(name, deck, size=1024)
 armour = '<rect width="512" height="512" fill="#1f4b97"/><path d="M0 128h512M0 384h512M128 0v512M384 0v512" stroke="#10274f" stroke-width="9"/><path d="M0 143h512M0 399h512" stroke="#4f7ac3" stroke-width="5"/>'
 armour += '<path d="M0 20h512M0 492h512" stroke="#d5ab49" stroke-width="18"/>'
 armour += '<path d="M199 196v73q0 76 57 76t57-76v-73" fill="none" stroke="#edf2ec" stroke-width="25"/><path d="M180 198h38m76 0h38" stroke="#edf2ec" stroke-width="23"/>'
