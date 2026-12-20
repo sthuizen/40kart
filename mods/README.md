@@ -370,6 +370,22 @@ variants and sources; save manual edits separately before regenerating.
 Original track, shared texture and library credits are preserved, with new art
 attributed in each variant's `MOD-CREDITS.txt`.
 
+### Rebuilding the racing surfaces
+
+[Compare the eight courses](../docs/visual-update/README.md#reading-the-road)
+before choosing an edit. Macragge uses `tools/mod/outpost_deck.py` with
+`create_outpost.py`. For Speedway, Gardens and Tombworld, edit the preserved
+`road.svg` under `mods/source/<track_id>/` and rebuild the corresponding
+track. Tombworld's `road_gloss.svg` controls the kerb lighting.
+
+For Warpforge, Spaceport, Depot and Saint Celestine's, edit `raceway.svg`
+and `raceway_gloss.svg` in the corresponding source directories. The blue
+channel controls emission. Run `python tools/mod/raceways.py` from the repo
+root to refresh all four existing tracks using rsvg-convert or Inkscape
+and FFmpeg. This rewrites local surface textures, materials and manifest
+entries. The full track builder also applies these edits. Check the changes
+with `python tools/mod/check_faction_tracks.py` before committing.
+
 The graphical depot audit also exposed a shutdown lifetime bug: cached mesh
 buffers could retain shader references after the OpenGL device was destroyed.
 The shader manager now unloads its programs while the context is alive, so a

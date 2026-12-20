@@ -19,6 +19,19 @@ Limited and their respective rights holders.
 
 ## What's new in the source build
 
+All eight racers have new painted materials, and all eight courses have
+updated road surfaces. Look for the trike's worn armour, the steel deck at
+Macragge and the glowing kerbs through Tombworld's shadows.
+
+| Ultramarine trike | Tombworld Wake-up Call |
+| --- | --- |
+| ![Detailed armour and trike](docs/visual-update/ultramarine_trike-after.png) | ![Jade road and luminous kerbs](docs/visual-update/necron_tombway-after.png) |
+
+[Compare all eight racers and circuits before and after](docs/visual-update/README.md)
+or [inspect the 32-race test results](docs/visual-update/races.csv).
+
+### Training Cup and handling
+
 Try **Training Cup** for three one-lap races. Draft behind a rival as the
 Ultramarine, then swap to the Eldar and see how early you can charge a drift.
 The selection screen shows each driver's trait.

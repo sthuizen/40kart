@@ -37,7 +37,7 @@ def collect_notices(destination, assets=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(CODE / path, target)
     (destination / 'README.txt').write_text(
-        '40-K(art) supplemental source, copyright and licence notices, audit 2026-12-07.\n'
+        '40-K(art) supplemental source, copyright and licence notices, audit 2026-12-20.\n'
         'The v0.1.0 test installer predates this consolidated audit. This supplement does not\n'
         'change that binary or clear Warhammer IP / Dawn of War recording permissions.\n'
         'Read IP_NOTICE.md, LICENSE.md, THIRD_PARTY_NOTICES.md and the preserved notices.\n'

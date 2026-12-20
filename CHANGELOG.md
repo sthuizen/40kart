@@ -1,5 +1,23 @@
 # 40-K(art) changelog
 
+## 20 December 2026 · Grid and circuit visual update
+
+[Before and after gallery](docs/visual-update/README.md) · [Credits](THIRD_PARTY_NOTICES.md#grid-and-circuit-art)
+
+- **Phase 1** detailed the Ultramarine, his trike and the Macragge starting
+  gate. The trike retains its original racing dimensions.
+- **Phase 2** added painted materials, surface relief and highlights to the
+  other seven racers and refreshed the menu lineup.
+- **Phase 3** updated all eight racing surfaces. Brighter paving helps trace
+  bends in shadow, and contrasting shoulders separate the road from scenery.
+  The course layouts, pickups and hazards stay in place.
+- Added editable art, rebuild tools and checks for the new materials. All 256
+  AI entries finished in [32 short Linux races](docs/visual-update/races.csv),
+  with 78 rescues across the grid.
+
+These changes are available from source. The published Windows and Linux
+installers still contain earlier builds.
+
 ## 12 December 2026 · Source preview
 
 ### Racing

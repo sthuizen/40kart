@@ -33,7 +33,7 @@ for manifest in sorted((CODE / 'data/karts').glob('*/voice-sources.json')):
             source_url=source['url'], source_sha256=source['source_sha256'],
             processing=info['processing'], manifest=manifest.relative_to(CODE).as_posix(),
             license='LicenseRef-DawnOfWar-Permission-Unverified', permission_record=None))
-index = dict(schema_version=1, audit_date='2026-12-07', project='40-K(art)',
+index = dict(schema_version=1, audit_date="2026-12-20", project='40-K(art)',
     repository='https://github.com/sthuizen/40kart',
     code_license='GPL-3.0-or-later; third-party file notices take precedence',
     underlying_warhammer_ip='Games Workshop Limited / applicable rights holders; permission not documented',

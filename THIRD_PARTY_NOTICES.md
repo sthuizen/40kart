@@ -1,6 +1,6 @@
 # Third-party credits, provenance and redistribution notes
 
-Audit date: **7 December 2026**. This is a source/notice inventory, not a legal
+Source inventory refreshed **20 December 2026**. This is a source/notice inventory, not a legal
 clearance certificate. [LICENSE.md](LICENSE.md) defines the licence scope;
 [IP_NOTICE.md](IP_NOTICE.md) covers Warhammer IP and hobby intent. Original
 file-level notices and exceptions take precedence over the summaries below.
@@ -45,6 +45,23 @@ These changes belong to this fork. The original contributors listed in
 
 The preview adds no new voice recordings. The [source inventory](licenses/provenance.json)
 and the permission limitations below still apply.
+
+## Grid and circuit art
+
+The December visual update was developed for [sthuizen](https://github.com/sthuizen)'s
+40-K(art) project with OpenAI Codex assistance. The [gallery](docs/visual-update/README.md)
+links each of the eight racers and eight tracks to its individual notice.
+
+- [Trike materials](tools/mod/trike_finish.py), [companion racer details](tools/mod/grid_details.py)
+  and the [menu lineup](tools/mod/create_interface_lineup.py) use the project's
+  procedural models. The editable files are in [mods/source](mods/source).
+- The [Macragge deck](tools/mod/outpost_deck.py), hand-authored SVG road
+  patterns and [course lighting maps](tools/mod/raceways.py) use the original
+  courses' mesh layouts and texture coordinates. The table below identifies
+  their designers. The in-game captures show both upstream and project art.
+- Blender, Inkscape, librsvg and FFmpeg support the authoring workflow.
+  The [licence scope](LICENSE.md) and [Games Workshop IP notice](IP_NOTICE.md)
+  apply throughout. This update adds no recordings and changes no permissions.
 
 ## Track adaptations
 
