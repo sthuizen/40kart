@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <defs>
+  <pattern id="stripes" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+   <rect width="96" height="96" fill="#211e1a"/><rect width="44" height="96" fill="#e9a831"/>
+  </pattern>
+  <pattern id="weld" width="128" height="256" patternUnits="userSpaceOnUse">
+   <rect width="128" height="256" fill="#693826"/>
+   <path d="M6 3h116v250H6Z" fill="#9d4427" stroke="#332723" stroke-width="6"/>
+   <path d="M11 244V12h101" stroke="#c07b45" fill="none" stroke-width="6"/>
+   <path d="M21 45V26h82v178H21Z" fill="#513a2c"/>
+   <rect x="31" y="38" width="65" height="153" fill="url(#stripes)"/>
+   <circle cx="64" cy="226" r="16" fill="#302e27"/><circle cx="64" cy="222" r="11" fill="#988874"/>
+  </pattern>
+ </defs>
+ <rect width="512" height="512" fill="url(#weld)"/>
+</svg>

@@ -411,10 +411,14 @@ class Builder:
             "arrow":arrow,"hidden":'<rect width="512" height="512" fill-opacity="0"/>',
             "normal":rect("#8080ff"),"mask":rect("#000000"),"ambient":rect("#b6bbb4"),
             "check":rect(t["dark"])+''.join(f'<rect x="{x}" y="{y}" width="64" height="64" fill="{t["trim"]}"/>' for x in range(0,512,64) for y in range(0,512,64) if (x//64+y//64)%2)}
+        # Keep the hand-drawn Speedway plates and girders editable across rebuilds.
+        if t["style"] == "ork":
+            self.patterns.update(road=None, girder=None)
         self.rasters={}
         for category,body in self.patterns.items():
             svg=self.source/(category+".svg")
-            svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'+body+'</svg>')
+            if body is not None:
+                svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'+body+'</svg>')
             png=self.source/(category+".png")
             subprocess.run(["inkscape",str(svg),"--export-filename="+str(png)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             jpg=self.source/(category+".jpg")
@@ -423,6 +427,8 @@ class Builder:
 
     def classify(self, name):
         n=name.lower()
+        if self.t["style"] == "ork" and n in ("wood_beam.png","wood_beam2.png","wood_beam3.png","modern_mine_beam.png"):
+            return "girder"
         if any(v in n for v in ("_nm.","normal","_nr.")): return "normal"
         if "leaves_alpha" in n: return "mask"
         if any(v in n for v in ("transpar", "reset", "distord", "pix.","pix_", "shadow", "alpha.jpg")): return None

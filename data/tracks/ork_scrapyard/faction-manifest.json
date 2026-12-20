@@ -2923,7 +2923,7 @@
     "mine_road.png": "road",
     "mine_rock.png": "ground",
     "mine_rock2.jpg": "ground",
-    "modern_mine_beam.png": "metal",
+    "modern_mine_beam.png": "girder",
     "plants.png": "hidden",
     "red_sign_ao_test.png": "screen",
     "roller.png": "panel",
@@ -2934,9 +2934,9 @@
     "stop_sign.png": "screen",
     "tnt-bomb.png": "panel",
     "wall_wood1.jpg": "wall",
-    "wood_beam.png": "metal",
-    "wood_beam2.png": "metal",
-    "wood_beam3.png": "metal"
+    "wood_beam.png": "girder",
+    "wood_beam2.png": "girder",
+    "wood_beam3.png": "girder"
   },
   "note": "Original course meshes, route, checks, pickups, hazards and library instance transforms retained. Original library collision meshes preserved as hidden static bodies. All new visual dressing is non-colliding."
 }
