@@ -1,0 +1,39 @@
+name: Windows frame timing validation
+on:
+  push:
+    branches: [performance/frame-pacing]
+    paths:
+      - src/**
+      - tools/mod/tests/frame_timing.cpp
+      - .github/workflows/frame-timing-windows.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch pinned x64 dependencies
+        run: |
+          curl.exe -fLsS --retry 3 -o deps.zip https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-x86_64.zip
+          if ((Get-FileHash deps.zip).Hash -ne 'f7edd77761130019d113c829492af23a63140d71f9944a7758f8515a4ca05b2b') { throw 'Unexpected dependency archive' }
+          Expand-Archive deps.zip -DestinationPath .
+      - name: Build Release and run timing boundary tests
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /EHsc /I src tools\mod\tests\frame_timing.cpp || exit /b 1
+          frame_timing.exe || exit /b 1
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCHECK_ASSETS=OFF -DBUILD_RECORDER=OFF || exit /b 1
+          cmake --build build --config Release --parallel 3
+      - name: Fetch matching base assets
+        run: |
+          if (!(Get-Command svn -ErrorAction SilentlyContinue)) { choco install svn -y --no-progress }
+          svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets ../stk-assets
+      - name: Run a private headless LAN race
+        env:
+          FORTYKART_FRAME_TIMING: '1'
+        run: python tools/mod/check_network.py --exe build/bin/Release/supertuxkart.exe --work C:/RaceCheck
