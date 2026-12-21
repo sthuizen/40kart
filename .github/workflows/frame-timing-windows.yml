@@ -29,6 +29,12 @@ jobs:
           frame_timing.exe || exit /b 1
           cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCHECK_ASSETS=OFF -DBUILD_RECORDER=OFF || exit /b 1
           cmake --build build --config Release --parallel 3
+      - name: Supply the LLVM runtime required by OpenAL
+        run: |
+          curl.exe -fLsS --retry 3 -o llvm.tar.xz https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64.tar.xz
+          if ((Get-FileHash llvm.tar.xz).Hash -ne 'a1f7968b48ba8d949194d6dee6c76f3cd0f61cba91658599af2c2c834a55ab87') { throw 'Unexpected runtime archive' }
+          tar.exe -xf llvm.tar.xz -C build/bin/Release --strip-components 3 llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64/x86_64-w64-mingw32/bin/
+          if (!(Test-Path build/bin/Release/libc++.dll)) { throw 'Missing libc++.dll' }
       - name: Fetch matching base assets
         run: |
           if (!(Get-Command svn -ErrorAction SilentlyContinue)) { choco install svn -y --no-progress }
