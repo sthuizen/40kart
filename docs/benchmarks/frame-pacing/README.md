@@ -38,7 +38,8 @@ protocol files differ between those revisions.
 
 ## Matched Linux results
 
-These are application swap-return intervals. They cannot tell how many frames
+These are application swap-return intervals. Across all 192 Linux trials,
+none of the 99,270 intervals in the selected windows exceeded 50 ms. They cannot tell how many frames
 a monitor displayed. Each FPS and percentile column below is the median of
 the 24 runs per build for that workload, across the eight courses. The last
 column gives each course equal weight by taking the median of the eight
@@ -97,9 +98,11 @@ A single short run should not be used to rank close results.
 
 ## LAN, settings and graphics investigation
 
-One paired loopback session per course used a main server, a headless main
-peer and one rendered client. Median FPS moved from 237.3 to 243.2, p95
-from 5.4 to 5.1 ms and p99 from 6.0 to 5.6 ms. These 4.5-second samples
+Three paired loopback sessions per course used a main server, a headless
+main peer and one rendered client. The first session ran on Linux 7.3.8,
+the remaining two on 7.3.10. Each pair used one kernel and identical assets.
+Median FPS moved from 246.0 to 241.7. Median p95 went from 5.0 to 5.1 ms
+and p99 held at 5.6 ms. These 4.5-second samples
 after loading are exploratory. A separate full Macragge race completed
 across versions. No physical network or internet latency was tested.
 
@@ -115,20 +118,97 @@ submissions across passes, including repeated instances. Texture bytes
 estimate tracked GL_TEXTURE_2D image levels from upload formats and deletion
 calls, excluding other allocations and implicit mip levels. Compile and
 link times cover CPU API calls only. Deferred work can occur later.
+The final sampled view submitted 220,793 triangles on Speedway and
+1,594,686 at Saint Celestine’s. Tracked image levels ranged from 129.6 MiB
+on Tombworld to 153.1 MiB at the Spaceport. The course with the most
+triangles was different from the course with the largest texture footprint.
 The data does not justify a new shader cache or reducing mesh detail.
 
-## Validation limits
+Across paired launches, median device busy time was 74.7% solo, 75.3% with
+eight karts and 73.4% with two views. Median process CPU usage in the same
+order was 29.1%, 42.1% and 36.1% of one logical core. In split-screen the
+client produced fewer frames per second even with similar device busy time.
+The RTT and shadow experiments are useful settings for a player to try
+on a constrained GPU. No visual settings were changed for players.
+
+## Windowed timing on the laptop
+
+[Ordinary race measurements](display.csv) used the same Tombworld grid
+at 1024 × 768 under Xwayland on Linux 7.3.10 and Mesa 26.3.1. Each run
+used a 1,000 FPS menu ceiling, one process and the last three seconds of
+a five-second trace. The timing flag was enabled. Main ignores it.
+The previous PR is labelled `pr` and the revised client `fixed`.
+Requested VSync selected adaptive swap interval −1. With VSync disabled
+the experimental 60 and 120 caps reached 59.80 and 119.20 FPS.
+The first uncapped main run was slower than the subsequent warm launches,
+so these single trials should not be used to claim throughput gains.
+
+| Adaptive VSync, 59.93 Hz | FPS | p95 ms | p99 ms | Mean swap call ms |
+| --- | --- | --- | --- | --- |
+| Main | 59.89 | 17.13 | 17.45 | 15.02 |
+| Original PR, cap disabled | 59.88 | 17.00 | 17.16 | 15.08 |
+| Original PR, 60 cap | 59.88 | 16.89 | 17.15 | 2.99 |
+| Original PR, 120 cap | 59.88 | 16.94 | 17.03 | 15.05 |
+| Revised | 59.89 | 16.95 | 17.42 | 15.04 |
+
+The 60 cap shifted waiting outside the swap call with no throughput gain.
+There was no observed stutter in this short sample. The recording and menu
+conflicts and the redundancy with existing controls justify removing the
+override. At fixed 144 Hz, 60 FPS requires 2.4 refresh periods per frame
+and 120 FPS requires 1.2. Neither divides evenly. This arithmetic describes
+a pacing risk, not an observed latency measurement.
+
+## Gameplay and diagnostic validation
 
 The original 60 cap delivered about 59 loop FPS with either requested swap
 setting on Tombworld. Offscreen swaps returned immediately. A 144 Hz panel
 cannot evenly divide its refreshes into 60 or 120 FPS without variable
 refresh. Physical high-refresh pacing and input latency remain unmeasured.
 The revised build emitted summaries only for literal 1 across nine flag
-combinations. Headless gameplay tests and asset checks ran separately.
+combinations. The server-only Release build succeeded. Asset, roster, motion and track
+checks passed. In 32 one-lap headless races across the eight courses, both
+directions and both handling modes, 256 karts finished with 80 rescues.
+No headless timing summaries appeared. Three repeat Speedway races per
+binary varied in finish statistics within each build even with seed 17.
+Exact simulation equivalence cannot be inferred from those times. The
+throttle, physics and AI paths are unchanged in the diff.
 
-MSVC Release and boundary tests passed on Windows Server 2022. Native LAN
-initially failed with missing DLL status 0xc0000135. The retry includes the
-LLVM runtime. The local x64 installer uses LLVM-MinGW Release and the pinned
+## Windows validation
+
+The [native Windows Server 2022 run](https://github.com/sthuizen/40kart/actions/runs/50921458884)
+passed MSVC x64 Release compilation, timing boundary tests, a Macragge LAN
+race with two clients and Tombworld graphics checks with timing off and on.
+The job includes OpenAL’s LLVM runtime and verifies upstream asset paths
+and bytes against revision 18627. It uses the existing Linux package only
+as a source for that data. The client and faction content come from this PR.
+
+**The hosted Windows runner did not meet the 60 FPS target.** It used
+llvmpipe software rendering at 800 × 600, preset 2. Timing enabled recorded
+61 active intervals, 16.30 FPS, p95 66.6 ms and p99 96.1 ms. All 61 were
+over 50 ms. Timing disabled produced no summary. The built-in profile
+summary counted 362 updates in both trials, including multiple simulation
+updates per frame. Its apparent 72–74 FPS cannot be used as display FPS.
+This smoke test cannot establish a Windows GPU performance change.
+
+### Private test installer
+
+The local x64 installer uses LLVM-MinGW Release and the pinned
 runtime. A silent Wine installation and headless race passed on Linux.
+The installed Start-menu launcher also completed a graphical eight-kart
+Tombworld run under Wine 11 using Radeon OpenGL. Its 182 active intervals
+averaged 60.02 FPS with p95 17.2 ms and p99 17.4 ms. This is a compatibility
+check, separate from the performance matrix.
 No native Windows presentation timings were captured. Do not treat the
 offscreen numbers as Windows results or as approval to merge or release.
+
+The test installer is intentionally absent from GitHub. Its executable
+matches the game code at `27e2c9d`. Later changes affect validation,
+packaging and documentation. The local package uses a separate per-user
+directory, profile and Start shortcut, without adding firewall rules.
+Launch **40-Kart Frame Test 27e2c9d**, race, exit normally, then open
+`%LOCALAPPDATA%\40Kart-FrameTest-27e2c9d\profile\stdout.log`.
+Search for `FrameTiming`. To remove the test, delete the shortcut and
+that versioned folder after saving any logs you need.
+
+SHA-256 of the local installer is
+`82e5e65fd250fa6ba5e3d2e84c8230e2a049f37bf1cec5589a29171785bd824c`.

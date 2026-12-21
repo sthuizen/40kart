@@ -1,6 +1,6 @@
 # Linux rendering results
 
-Each cell reads **main → revised PR**. The arrows compare builds, not changes over time. Each offline cell is the median of three runs per build. LAN uses one short session per build and course. Percentiles are in milliseconds. CPU is the rendering process as a percentage of one logical CPU. GPU is device-wide busy time.
+Each cell reads **main → revised PR**. The arrows compare builds, not changes over time. Each cell is the median of three runs per build and course. Percentiles are in milliseconds. CPU is the rendering process as a percentage of one logical CPU. GPU is device-wide busy time.
 
 ## One kart
 
@@ -45,14 +45,14 @@ Each cell reads **main → revised PR**. The arrows compare builds, not changes 
 
 | Circuit | FPS | p95 | p99 | CPU % | GPU % |
 | --- | --- | --- | --- | --- | --- |
-| Macragge Motor Pool | 230.7 → 237.8 | 5.06 → 4.98 | 5.37 → 5.38 | 43 → 35 | 82 → 85 |
-| Da Scrap Speedway | 243.9 → 257.1 | 5.17 → 4.92 | 5.73 → 5.54 | 58 → 55 | 76 → 77 |
-| Tombworld Wake-up Call | 248.5 → 269.1 | 5.01 → 4.03 | 5.32 → 4.27 | 40 → 41 | 84 → 82 |
-| Spiritstone Gardens | 268.0 → 231.0 | 4.66 → 5.76 | 5.38 → 6.29 | 46 → 51 | 82 → 80 |
-| Last Ration Depot | 251.1 → 271.2 | 5.59 → 4.89 | 7.18 → 5.43 | 46 → 46 | 80 → 80 |
-| Greater Good Spaceport | 216.7 → 226.2 | 5.87 → 5.41 | 6.21 → 5.79 | 48 → 46 | 82 → 82 |
-| Warpforge Wrong Turn | 228.0 → 248.6 | 5.85 → 5.16 | 6.63 → 5.67 | 46 → 52 | 82 → 81 |
-| Saint Celestine’s School Run | 195.3 → 202.0 | 6.41 → 5.40 | 8.51 → 5.84 | 54 → 48 | 81 → 82 |
+| Macragge Motor Pool | 218.7 → 223.9 | 5.26 → 5.12 | 5.88 → 5.63 | 52 → 49 | 82 → 83 |
+| Da Scrap Speedway | 256.0 → 253.1 | 4.79 → 4.95 | 5.73 → 5.78 | 58 → 59 | 77 → 77 |
+| Tombworld Wake-up Call | 251.6 → 254.8 | 4.52 → 4.58 | 5.05 → 5.11 | 49 → 54 | 82 → 82 |
+| Spiritstone Gardens | 249.6 → 222.7 | 4.66 → 5.76 | 5.38 → 6.29 | 46 → 57 | 81 → 81 |
+| Last Ration Depot | 257.8 → 266.3 | 4.61 → 4.59 | 5.19 → 5.06 | 49 → 48 | 80 → 80 |
+| Greater Good Spaceport | 223.1 → 223.7 | 5.41 → 5.22 | 6.21 → 5.79 | 49 → 54 | 81 → 82 |
+| Warpforge Wrong Turn | 248.2 → 253.7 | 4.83 → 4.73 | 5.15 → 5.30 | 46 → 52 | 81 → 81 |
+| Saint Celestine’s School Run | 203.0 → 202.0 | 5.69 → 5.40 | 6.25 → 5.95 | 54 → 50 | 82 → 83 |
 
 ## Tombworld sensitivity checks
 
