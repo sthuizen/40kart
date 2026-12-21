@@ -78,6 +78,11 @@
 #include "io/rich_presence.hpp"
 
 #include <thread>
+#ifndef SERVER_ONLY
+#include "utils/frame_timing.hpp"
+#include <cstdlib>
+#include <string>
+#endif
 
 #include <IrrlichtDevice.h>
 
@@ -422,6 +427,13 @@ void MainLoop::run()
     // happens in fixed timesteps
     double left_over_time = 0;
 
+#ifndef SERVER_ONLY
+    const char* timing_env = std::getenv("FORTYKART_FRAME_TIMING");
+    const bool measure = timing_env && std::string(timing_env) == "1" &&
+                         !GUIEngine::isNoGraphics();
+    FrameTiming timing(measure);
+#endif
+
 #ifdef WIN32
     HANDLE parent = 0;
     if (m_parent_pid != 0)
@@ -475,6 +487,14 @@ void MainLoop::run()
         PROFILER_PUSH_CPU_MARKER("Main loop", 0xFF, 0x00, 0xF7);
         TimePoint frame_start = std::chrono::steady_clock::now();
 
+#ifndef SERVER_ONLY
+        if (measure)
+        {
+            const World* world = World::getWorld();
+            timing.sample(frame_start, world && world->isActiveRacePhase() &&
+                          !m_frame_before_loading_world && !m_paused.load());
+        }
+#endif
         left_over_time += getLimitedDt();
         int num_steps   = stk_config->time2Ticks(left_over_time);
         float dt = stk_config->ticks2Time(1);
@@ -863,6 +883,19 @@ void MainLoop::run()
         PROFILER_POP_CPU_MARKER();   // MainLoop pop
         PROFILER_SYNC_FRAME();
     }  // while !m_abort
+
+#ifndef SERVER_ONLY
+    if (timing.count())
+    {
+        Log::info("FrameTiming",
+            "intervals=%s avg_fps=%.2f p50_ms=%.1f p95_ms=%.1f "
+            "p99_ms=%.1f over_50ms=%s over_50ms_pct=%.3f",
+            std::to_string(timing.count()).c_str(), timing.fps(),
+            timing.percentile(50), timing.percentile(95), timing.percentile(99),
+            std::to_string(timing.slow()).c_str(),
+            100.0 * timing.slow() / timing.count());
+    }
+#endif
 
 #ifdef WIN32
     if (parent != 0 && parent != INVALID_HANDLE_VALUE)

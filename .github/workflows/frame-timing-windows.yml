@@ -1,0 +1,75 @@
+name: Windows frame timing validation
+on:
+  push:
+    branches: [performance/frame-pacing]
+    paths:
+      - src/**
+      - tools/mod/tests/frame_timing.cpp
+      - tools/mod/tests/windows_frame_smoke.py
+      - tools/mod/tests/extract_base_assets.py
+      - .github/workflows/frame-timing-windows.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch pinned x64 dependencies
+        run: |
+          curl.exe -fLsS --retry 3 -o deps.zip https://github.com/supertuxkart/dependencies/releases/download/preview/dependencies-win-x86_64.zip
+          if ((Get-FileHash deps.zip).Hash -ne 'f7edd77761130019d113c829492af23a63140d71f9944a7758f8515a4ca05b2b') { throw 'Unexpected dependency archive' }
+          Expand-Archive deps.zip -DestinationPath .
+      - name: Verify and unpack the runtime needed by OpenAL
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          curl -fLSs --retry 2 --max-time 90 --connect-timeout 15 -o llvm.tar.xz https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64.tar.xz
+          echo 'a1f7968b48ba8d949194d6dee6c76f3cd0f61cba91658599af2c2c834a55ab87  llvm.tar.xz' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import tarfile
+          target = Path("dependencies-win-x86_64/bin")
+          with tarfile.open("llvm.tar.xz", "r|xz") as archive:
+              for member in archive:
+                  path = PurePosixPath(member.name)
+                  if member.isfile() and path.parts[-3:-1] == ("x86_64-w64-mingw32", "bin") and path.suffix == ".dll":
+                      print(path.name)
+                      (target / path.name).write_bytes(archive.extractfile(member).read())
+          assert all((target / name).is_file() for name in ("libc++.dll", "libunwind.dll"))
+          PY
+      - name: Build Release and run timing boundary tests
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /EHsc /I src tools\mod\tests\frame_timing.cpp || exit /b 1
+          frame_timing.exe || exit /b 1
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCHECK_ASSETS=OFF -DBUILD_RECORDER=OFF || exit /b 1
+          cmake --build build --config Release --parallel 3
+      - name: Restore upstream SVN snapshot
+        id: assets
+        uses: actions/cache@v5
+        with:
+          path: ../stk-assets
+          key: frame-test-stk-assets-r18627
+      - name: Recover verified r18627 base data from the existing package
+        if: steps.assets.outputs.cache-hit != 'true'
+        timeout-minutes: 15
+        run: |
+          curl.exe -fsSL --connect-timeout 15 --max-time 300 --retry 1 -o assets.deb https://github.com/sthuizen/40kart/releases/download/40kart-linux-v0.1.1/40kart_0.1.1_amd64.deb
+          if ((Get-FileHash assets.deb).Hash -ne '1d1c7177e35b3017abc4db1da2046fb58c10f54994ec25389144b2f3ef63c1b9') { throw 'Unexpected package' }
+          python tools/mod/tests/extract_base_assets.py assets.deb
+      - name: Run a private headless LAN race
+        env:
+          FORTYKART_FRAME_TIMING: '1'
+        run: python tools/mod/check_network.py --exe build/bin/Release/supertuxkart.exe --work C:/RaceCheck
+      - name: Check graphical timing with software OpenGL on the hosted runner
+        timeout-minutes: 9
+        run: |
+          curl.exe -fLsS --max-time 90 --retry 2 -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z
+          if ((Get-FileHash mesa.7z).Hash -ne 'c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08') { throw 'Unexpected Mesa archive' }
+          7z e mesa.7z x64/opengl32.dll x64/libgallium_wgl.dll -obuild/bin/Release -y
+          python tools/mod/tests/windows_frame_smoke.py build/bin/Release/supertuxkart.exe
