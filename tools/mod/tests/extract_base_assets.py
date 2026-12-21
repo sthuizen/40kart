@@ -8,6 +8,21 @@ base = Path("../stk-assets")
 roots = {"library", "models", "music", "sfx", "textures", "tracks", "karts"}
 
 
+def open_payload(package):
+    # The pinned Debian package is an ar file. 7-Zip on Windows can
+    # transparently descend through the gzip member and skip its filename.
+    if package.read(8) != b"!<arch>\n":
+        raise ValueError("Not an ar archive")
+    while header := package.read(60):
+        if len(header) != 60 or header[58:] != b"`\n":
+            raise ValueError("Bad ar member header")
+        if header[:16].strip().rstrip(b"/") == b"data.tar.gz":
+            return tarfile.open(fileobj=package, mode="r|gz")
+        size = int(header[48:58])
+        package.seek(size + size % 2, 1)
+    raise ValueError("Missing data.tar.gz")
+
+
 def digest():
     files = sorted((p.relative_to(base).as_posix()
                     for name in roots for p in (base / name).rglob("*") if p.is_file()))
@@ -22,7 +37,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:
         print(digest())
         sys.exit()
-    with tarfile.open(sys.argv[1], "r|gz") as archive:
+    with open(sys.argv[1], "rb") as package, open_payload(package) as archive:
         for item in archive:
             path = PurePosixPath(item.name)
             if not item.isfile() or path.parts[:3] != ("opt", "40kart", "data"):

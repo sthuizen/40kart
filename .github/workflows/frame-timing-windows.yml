@@ -61,8 +61,7 @@ jobs:
         run: |
           curl.exe -fsSL --connect-timeout 15 --max-time 300 --retry 1 -o assets.deb https://github.com/sthuizen/40kart/releases/download/40kart-linux-v0.1.1/40kart_0.1.1_amd64.deb
           if ((Get-FileHash assets.deb).Hash -ne '1d1c7177e35b3017abc4db1da2046fb58c10f54994ec25389144b2f3ef63c1b9') { throw 'Unexpected package' }
-          7z e assets.deb data.tar.gz -y
-          python tools/mod/tests/extract_base_assets.py data.tar.gz
+          python tools/mod/tests/extract_base_assets.py assets.deb
       - name: Run a private headless LAN race
         env:
           FORTYKART_FRAME_TIMING: '1'
