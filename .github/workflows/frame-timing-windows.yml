@@ -48,10 +48,23 @@ jobs:
           frame_timing.exe || exit /b 1
           cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCHECK_ASSETS=OFF -DBUILD_RECORDER=OFF || exit /b 1
           cmake --build build --config Release --parallel 3
+      - name: Restore upstream SVN snapshot
+        id: assets
+        uses: actions/cache@v5
+        with:
+          path: ../stk-assets
+          key: frame-test-stk-assets-r18627
       - name: Fetch matching base assets
+        if: steps.assets.outputs.cache-hit != 'true'
+        timeout-minutes: 25
         run: |
           if (!(Get-Command svn -ErrorAction SilentlyContinue)) { choco install svn -y --no-progress }
-          svn export --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets ../stk-assets
+          for ($attempt = 1; $attempt -le 5; $attempt++) {
+            svn export --force --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets ../stk-assets
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 5) { throw 'Could not retrieve asset revision 18627' }
+            Start-Sleep -Seconds (15 * $attempt)
+          }
       - name: Run a private headless LAN race
         env:
           FORTYKART_FRAME_TIMING: '1'
