@@ -6,6 +6,7 @@ on:
       - src/**
       - tools/mod/tests/frame_timing.cpp
       - tools/mod/tests/windows_frame_smoke.py
+      - tools/mod/tests/extract_base_assets.py
       - .github/workflows/frame-timing-windows.yml
 permissions:
   contents: read
@@ -54,17 +55,14 @@ jobs:
         with:
           path: ../stk-assets
           key: frame-test-stk-assets-r18627
-      - name: Fetch matching base assets
+      - name: Recover verified r18627 base data from the existing package
         if: steps.assets.outputs.cache-hit != 'true'
-        timeout-minutes: 25
+        timeout-minutes: 15
         run: |
-          if (!(Get-Command svn -ErrorAction SilentlyContinue)) { choco install svn -y --no-progress }
-          for ($attempt = 1; $attempt -le 5; $attempt++) {
-            svn export --force --quiet --non-interactive -r 18627 https://svn.code.sf.net/p/supertuxkart/code/stk-assets ../stk-assets
-            if ($LASTEXITCODE -eq 0) { break }
-            if ($attempt -eq 5) { throw 'Could not retrieve asset revision 18627' }
-            Start-Sleep -Seconds (15 * $attempt)
-          }
+          curl.exe -fsSL --connect-timeout 15 --max-time 300 --retry 1 -o assets.deb https://github.com/sthuizen/40kart/releases/download/40kart-linux-v0.1.1/40kart_0.1.1_amd64.deb
+          if ((Get-FileHash assets.deb).Hash -ne '1d1c7177e35b3017abc4db1da2046fb58c10f54994ec25389144b2f3ef63c1b9') { throw 'Unexpected package' }
+          7z e assets.deb data.tar.gz -y
+          python tools/mod/tests/extract_base_assets.py data.tar.gz
       - name: Run a private headless LAN race
         env:
           FORTYKART_FRAME_TIMING: '1'
